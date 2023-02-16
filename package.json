@@ -45,6 +45,7 @@
     "@mui/material": "5.11.0",
     "@mui/system": "5.11.0",
     "@mui/x-date-pickers": "5.0.11",
+    "@rainbow-me/rainbowkit": "^0.11.0",
     "@react-pdf/renderer": "3.0.1",
     "@reduxjs/toolkit": "1.8.5",
     "@types/lodash": "4.14.185",
@@ -86,6 +87,7 @@
     "simplebar-react": "2.4.1",
     "stylis": "4.1.2",
     "stylis-plugin-rtl": "2.1.1",
+    "wagmi": "^0.11.5",
     "yup": "0.32.11"
   },
   "devDependencies": {
