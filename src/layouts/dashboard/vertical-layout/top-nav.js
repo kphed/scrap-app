@@ -1,19 +1,16 @@
 import PropTypes from 'prop-types';
-import Menu01Icon from '@untitled-ui/icons-react/build/esm/Menu01';
 import { Box, IconButton, Stack, SvgIcon, useMediaQuery } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
-import { AccountButton } from '../account-button';
-import { ContactsButton } from '../contacts-button';
-import { LanguageSwitch } from '../language-switch';
-import { NotificationsButton } from '../notifications-button';
-import { SearchButton } from '../search-button';
+import Menu01Icon from '@untitled-ui/icons-react/build/esm/Menu01';
+import SunIcon from '@untitled-ui/icons-react/build/esm/Sun';
+import Moon01Icon from '@untitled-ui/icons-react/build/esm/Moon01';
 
 const TOP_NAV_HEIGHT = 64;
 const SIDE_NAV_WIDTH = 280;
 
 export const TopNav = (props) => {
-  const { onMobileNavOpen, ...other } = props;
+  const { onMobileNavOpen, paletteMode, togglePaletteMode, ...other } = props;
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
 
   return (
@@ -58,7 +55,30 @@ export const TopNav = (props) => {
             </IconButton>
           )}
         </Stack>
-        <ConnectButton />
+        <Stack
+          direction="row"
+          spacing={2}
+        >
+          <ConnectButton />
+          <IconButton
+            onClick={togglePaletteMode}
+            variant="contained"
+            sx={{ border: '2px solid', borderColor: '#757575' }}
+          >
+            <SvgIcon
+              fontSize="small"
+              sx={{
+                color: '#757575',
+                '& path': {
+                  fill: 'transparent',
+                  fillOpacity: 1,
+                },
+              }}
+            >
+              {paletteMode === 'dark' ? <SunIcon /> : <Moon01Icon />}
+            </SvgIcon>
+          </IconButton>
+        </Stack>
       </Stack>
     </Box>
   );

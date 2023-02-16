@@ -17,23 +17,30 @@ export const Layout = withAuthGuard((props) => {
   const settings = useSettings();
   const sections = useTranslatedSections();
 
-  if (settings.layout === 'horizontal') {
-    return (
-      <HorizontalLayout
-        sections={sections}
-        navColor={settings.navColor}
-        {...props} />
-    );
-  }
+  // if (settings.layout === 'horizontal') {
+  //   return (
+  //     <HorizontalLayout
+  //       sections={sections}
+  //       navColor={settings.navColor}
+  //       {...props} />
+  //   );
+  // }
 
   return (
     <VerticalLayout
       sections={sections}
       navColor={settings.navColor}
-      {...props} />
+      paletteMode={settings.paletteMode}
+      togglePaletteMode={() => {
+        settings.handleUpdate({
+          paletteMode: settings.paletteMode === 'dark' ? 'light' : 'dark',
+        });
+      }}
+      {...props}
+    />
   );
 });
 
 Layout.propTypes = {
-  children: PropTypes.node
+  children: PropTypes.node,
 };

@@ -128,18 +128,12 @@ const App = (props) => {
                                 : walletLightTheme
                             }
                           >
-                            {getLayout(<Component {...pageProps} />)}
-                            <SettingsButton
-                              paletteMode={settings.paletteMode}
-                              onClick={() =>
-                                settings.handleUpdate({
-                                  paletteMode:
-                                    settings.paletteMode === 'dark'
-                                      ? 'light'
-                                      : 'dark',
-                                })
-                              }
-                            />
+                            {getLayout(
+                              <Component
+                                {...pageProps}
+                                settings={settings}
+                              />
+                            )}
                           </RainbowKitProvider>
                         </WagmiConfig>
                       )}

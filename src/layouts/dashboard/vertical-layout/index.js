@@ -19,11 +19,13 @@ const useMobileNav = () => {
     }
   }, [isOpen]);
 
-  useEffect(() => {
+  useEffect(
+    () => {
       handlePathnameChange();
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [pathname]);
+    [pathname]
+  );
 
   const handleOpen = useCallback(() => {
     setIsOpen(true);
@@ -36,7 +38,7 @@ const useMobileNav = () => {
   return {
     isOpen,
     handleOpen,
-    handleClose
+    handleClose,
   };
 };
 
@@ -45,25 +47,30 @@ const VerticalLayoutRoot = styled('div')(({ theme }) => ({
   flex: '1 1 auto',
   maxWidth: '100%',
   [theme.breakpoints.up('lg')]: {
-    paddingLeft: SIDE_NAV_WIDTH
-  }
+    paddingLeft: SIDE_NAV_WIDTH,
+  },
 }));
 
 const VerticalLayoutContainer = styled('div')({
   display: 'flex',
   flex: '1 1 auto',
   flexDirection: 'column',
-  width: '100%'
+  width: '100%',
 });
 
 export const VerticalLayout = (props) => {
-  const { children, sections, navColor } = props;
+  const { children, sections, navColor, paletteMode, togglePaletteMode } =
+    props;
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const mobileNav = useMobileNav();
 
   return (
     <>
-      <TopNav onMobileNavOpen={mobileNav.handleOpen} />
+      <TopNav
+        onMobileNavOpen={mobileNav.handleOpen}
+        paletteMode={paletteMode}
+        togglePaletteMode={togglePaletteMode}
+      />
       {lgUp && (
         <SideNav
           color={navColor}
@@ -79,14 +86,12 @@ export const VerticalLayout = (props) => {
         />
       )}
       <VerticalLayoutRoot>
-        <VerticalLayoutContainer>
-          {children}
-        </VerticalLayoutContainer>
+        <VerticalLayoutContainer>{children}</VerticalLayoutContainer>
       </VerticalLayoutRoot>
     </>
   );
 };
 
 VerticalLayout.propTypes = {
-  children: PropTypes.node
+  children: PropTypes.node,
 };
