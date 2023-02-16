@@ -4,29 +4,24 @@ import {
   Box,
   Button,
   Container,
-  Link,
   Stack,
-  SvgIcon,
   Typography,
+  SvgIcon,
   Unstable_Grid2 as Grid,
-  Card,
-  CardContent,
-  Avatar,
-  Divider,
 } from '@mui/material';
-import { Layout as DashboardLayout } from 'layouts/dashboard';
-import { paths } from 'src/paths';
-import lyraFinance from 'protocols/logos/lyra-finance.png';
 import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
 import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
 import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
+import { Layout as DashboardLayout } from 'layouts/dashboard';
+import lyraFinance from 'protocols/logos/lyra-finance.png';
+import AppCard from 'scrap/app-card';
 
 const apps = [
   {
     id: 'ROB-VAU-LYR-001',
     name: 'ROBO VAULT',
     description:
-      'Supercharges your staking yield by automatically claiming your staking rewards.',
+      'Supercharges your stkLYRA yield by increasing your reward production rate and saving you gas.',
     icon: '/protocols/logos/bot.svg',
     isAudited: false,
     apy: 4.5,
@@ -90,132 +85,7 @@ const apps = [
   },
 ];
 
-const ScrapAppOptions = (props) => {
-  const { options = [], ...other } = props;
-
-  return (
-    <Card
-      variant="outlined"
-      {...other}
-    >
-      <Stack divider={<Divider />}>
-        {options.map((option) => {
-          return (
-            <Stack
-              alignItems="center"
-              direction="row"
-              flexWrap="wrap"
-              justifyContent="space-between"
-              key={option.id}
-              sx={{
-                height: '67.5px',
-                px: 2,
-                py: 1.5,
-              }}
-            >
-              <Stack
-                alignItems="center"
-                direction="row"
-                spacing={2}
-              >
-                {option.icon}
-                <Typography variant="subtitle1">
-                  {option.title.toUpperCase()}
-                </Typography>
-              </Stack>
-              <Stack
-                alignItems="center"
-                direction="row"
-                spacing={2}
-              >
-                <Typography
-                  color="text.secondary"
-                  variant="subtitle1"
-                  style={{ fontSize: '14px' }}
-                >
-                  {option.subtitle}
-                </Typography>
-              </Stack>
-            </Stack>
-          );
-        })}
-      </Stack>
-    </Card>
-  );
-};
-
-const ScrapApp = (props) => {
-  const { app, ...other } = props;
-
-  return (
-    <Card {...other}>
-      <CardContent>
-        <Stack
-          alignItems="flex-start"
-          spacing={2}
-          direction={{
-            xs: 'column',
-            sm: 'row',
-          }}
-        >
-          <Avatar
-            component={NextLink}
-            href={paths.dashboard.jobs.companies.details}
-            variant="rounded"
-            sx={{ bgcolor: 'primary.main' }}
-          >
-            <Image
-              src={app.icon}
-              height={30}
-              width={30}
-              alt="Robo Vault icon"
-            />
-          </Avatar>
-          <div>
-            <Link
-              color="text.primary"
-              component={NextLink}
-              href={paths.dashboard.jobs.companies.details}
-              variant="h6"
-            >
-              {app.name}
-            </Link>
-            <Typography variant="body2">{app.description}</Typography>
-          </div>
-        </Stack>
-        <Box sx={{ mt: 3, mb: 3 }}>
-          <ScrapAppOptions options={app.options} />
-        </Box>
-        <Stack
-          direction="row"
-          justifyContent="end"
-          spacing={1}
-        >
-          <Button
-            color="primary"
-            component={NextLink}
-            style={{ borderRadius: 8, width: '108px' }}
-            href=""
-            variant="contained"
-          >
-            Deposit
-          </Button>
-          <Button
-            color="primary"
-            component={NextLink}
-            style={{ borderRadius: 8, width: '108px' }}
-            href=""
-            variant="outlined"
-          >
-            Withdraw
-          </Button>
-        </Stack>
-      </CardContent>
-    </Card>
-  );
-};
-
-const Page = () => {
+const LyraFinance = () => {
   return (
     <>
       <Box
@@ -280,6 +150,7 @@ const Page = () => {
                 height={200}
                 width={200}
                 alt="Lyra Finance logo"
+                priority
               />
             </Grid>
           </Grid>
@@ -290,7 +161,7 @@ const Page = () => {
             {/* <JobListSearch /> */}
             {apps.map((app) => {
               return (
-                <ScrapApp
+                <AppCard
                   key={app.id}
                   app={app}
                 />
@@ -303,6 +174,6 @@ const Page = () => {
   );
 };
 
-Page.getLayout = (page) => <DashboardLayout>{page}</DashboardLayout>;
+LyraFinance.getLayout = (page) => <DashboardLayout>{page}</DashboardLayout>;
 
-export default Page;
+export default LyraFinance;

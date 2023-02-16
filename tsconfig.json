@@ -64,6 +64,9 @@
       "src/*": [
         "./src/*"
       ],
+      "scrap/*": [
+        "./src/scrap/*"
+      ],
       "protocols/*": [
         "./public/protocols/*"
       ],
