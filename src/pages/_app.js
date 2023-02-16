@@ -7,7 +7,12 @@ import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import {
+  getDefaultWallets,
+  RainbowKitProvider,
+  darkTheme,
+  lightTheme,
+} from '@rainbow-me/rainbowkit';
 import { configureChains, createClient, WagmiConfig } from 'wagmi';
 import { mainnet } from 'wagmi/chains';
 import { alchemyProvider } from 'wagmi/providers/alchemy';
@@ -31,7 +36,6 @@ import '../libs/mapbox';
 // Remove if locales are not used
 import '../locales/i18n';
 import { SettingsButton } from '../components/settings-button';
-import { SettingsDrawer } from '../components/settings-drawer';
 
 const clientSideEmotionCache = createEmotionCache();
 
@@ -59,6 +63,9 @@ const wagmiClient = createClient({
   connectors,
   provider,
 });
+
+const walletDarkTheme = darkTheme();
+const walletLightTheme = lightTheme();
 
 const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
@@ -113,28 +120,25 @@ const App = (props) => {
                         <SplashScreen />
                       ) : (
                         <WagmiConfig client={wagmiClient}>
-                          <RainbowKitProvider chains={chains}>
+                          <RainbowKitProvider
+                            chains={chains}
+                            theme={
+                              settings.paletteMode === 'dark'
+                                ? walletDarkTheme
+                                : walletLightTheme
+                            }
+                          >
                             {getLayout(<Component {...pageProps} />)}
                             <SettingsButton
-                              onClick={settings.handleDrawerOpen}
-                            />
-                            <SettingsDrawer
-                              canReset={settings.isCustom}
-                              onClose={settings.handleDrawerClose}
-                              onReset={settings.handleReset}
-                              onUpdate={settings.handleUpdate}
-                              open={settings.openDrawer}
-                              values={{
-                                colorPreset: settings.colorPreset,
-                                contrast: settings.contrast,
-                                direction: settings.direction,
-                                paletteMode: settings.paletteMode,
-                                responsiveFontSizes:
-                                  settings.responsiveFontSizes,
-                                stretch: settings.stretch,
-                                layout: settings.layout,
-                                navColor: settings.navColor,
-                              }}
+                              paletteMode={settings.paletteMode}
+                              onClick={() =>
+                                settings.handleUpdate({
+                                  paletteMode:
+                                    settings.paletteMode === 'dark'
+                                      ? 'light'
+                                      : 'dark',
+                                })
+                              }
                             />
                           </RainbowKitProvider>
                         </WagmiConfig>

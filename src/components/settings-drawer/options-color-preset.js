@@ -9,23 +9,23 @@ export const OptionsColorPreset = (props) => {
     {
       label: 'Green',
       value: 'green',
-      color: green.main
+      color: green.main,
     },
     {
       label: 'Blue',
       value: 'blue',
-      color: blue.main
+      color: blue.main,
     },
     {
       label: 'Indigo',
       value: 'indigo',
-      color: indigo.main
+      color: indigo.main,
     },
     {
       label: 'Purple',
       value: 'purple',
-      color: purple.main
-    }
+      color: purple.main,
+    },
   ];
 
   return (
@@ -44,17 +44,17 @@ export const OptionsColorPreset = (props) => {
       >
         {options.map((option) => (
           <Chip
-            icon={(
+            icon={
               <Box
                 sx={{
                   backgroundColor: option.color,
                   borderRadius: '50%',
                   flexShrink: 0,
                   height: 24,
-                  width: 24
+                  width: 24,
                 }}
               />
-            )}
+            }
             key={option.value}
             label={option.label}
             onClick={() => onChange?.(option.value)}
@@ -64,8 +64,8 @@ export const OptionsColorPreset = (props) => {
               borderStyle: 'solid',
               borderWidth: 2,
               ...(option.value === value && {
-                borderColor: 'primary.main'
-              })
+                borderColor: 'primary.main',
+              }),
             }}
           />
         ))}
@@ -76,5 +76,5 @@ export const OptionsColorPreset = (props) => {
 
 OptionsColorPreset.propTypes = {
   onChange: PropTypes.func,
-  value: PropTypes.oneOf(['blue', 'green', 'indigo', 'purple'])
+  value: PropTypes.oneOf(['blue', 'green', 'indigo', 'purple']),
 };
