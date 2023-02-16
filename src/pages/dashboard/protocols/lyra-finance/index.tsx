@@ -16,37 +16,114 @@ import {
   Divider,
 } from '@mui/material';
 import { formatDistanceStrict } from 'date-fns';
-import { usePageView } from 'hooks/use-page-view';
 import { Layout as DashboardLayout } from 'layouts/dashboard';
-import { getInitials } from 'utils/get-initials';
 import { paths } from 'src/paths';
 import lyraFinance from 'protocols/logos/lyra-finance.png';
-import Users01Icon from '@untitled-ui/icons-react/build/esm/Users01';
-import Star01Icon from '@untitled-ui/icons-react/build/esm/Star01';
-// import Pending01 from '@untitled-ui/icons-react/build/esm/Pen';
-import AnnotationCheck from '@untitled-ui/icons-react/build/esm/AnnotationCheck';
-import AnnotationDots from '@untitled-ui/icons-react/build/esm/AnnotationDots';
+import bot from 'protocols/logos/bot.svg';
+import SafeIcon from '@untitled-ui/icons-react/build/esm/Heart';
+import BarChartSquare02Icon from 'icons/untitled-ui/duocolor/bar-chart-square-02';
+import AnnotationCheck from '@untitled-ui/icons-react/build/esm/ShieldZap';
 
-const CompanyJobs = (props) => {
-  const { jobs = [], ...other } = props;
+const apps = [
+  {
+    id: 'ROB-VAU-LYR-001',
+    name: 'ROBO VAULT',
+    description:
+      'Supercharges your staking yield by automatically claiming your staking rewards.',
+    icon: '/protocols/logos/bot.svg',
+    isAudited: false,
+    apy: 4.5,
+    deposits: '52.5K',
+    options: [
+      {
+        title: 'Audit Status',
+        subtitle: 'Pending',
+        icon: (
+          <SvgIcon
+            sx={{
+              color: 'background.paper',
+              '& path': {
+                fill: (theme) => theme.palette.success.main,
+                fillOpacity: 1,
+              },
+            }}
+          >
+            <AnnotationCheck />
+          </SvgIcon>
+        ),
+        currency: '$',
+        id: '560a3dfd48c1602f4ff5d6aca',
+        isRemote: true,
+        publishedAt: 1676565504343,
+        salaryMax: '75k',
+        salaryMin: '55k',
+      },
+      {
+        title: 'Reward APY',
+        subtitle: '4.5%',
+        icon: (
+          <SvgIcon
+            sx={{
+              color: 'background.paper',
+              '& path': {
+                fill: (theme) => theme.palette.success.main,
+                fillOpacity: 1,
+              },
+            }}
+          >
+            <BarChartSquare02Icon />
+          </SvgIcon>
+        ),
+        currency: '$',
+        id: '560a3dfd48c1602f4ff5d6acb',
+        isRemote: true,
+        publishedAt: 1676565504343,
+        salaryMax: '75k',
+        salaryMin: '55k',
+      },
+      {
+        title: 'Total Deposits',
+        subtitle: '52,658 stkLYRA',
+        icon: (
+          <SvgIcon
+            sx={{
+              color: 'background.paper',
+              '& path': {
+                fill: (theme) => theme.palette.success.main,
+                fillOpacity: 1,
+              },
+            }}
+          >
+            <SafeIcon />
+          </SvgIcon>
+        ),
+        currency: '$',
+        id: '560a3dfd48c1602f4ff5d6acc',
+        isRemote: true,
+        publishedAt: 1676565504343,
+        salaryMax: '75k',
+        salaryMin: '55k',
+      },
+    ],
+  },
+];
+
+const ScrapAppOptions = (props) => {
+  const { options = [], ...other } = props;
 
   return (
     <Card
       variant="outlined"
-      style={{ borderRadius: 1 }}
+      style={{ borderRadius: 8 }}
       {...other}
     >
       <Stack divider={<Divider />}>
-        {jobs.map((job) => {
-          const location = job.isRemote
-            ? 'Remote possible'
-            : `(${job.country}, ${job.city})`;
+        {options.map((option) => {
           const publishedAt = formatDistanceStrict(
-            job.publishedAt,
+            option.publishedAt,
             new Date(),
             { addSuffix: true }
           );
-          const salary = `${job.currency}${job.salaryMin} - ${job.currency}${job.salaryMax}`;
 
           return (
             <Stack
@@ -54,20 +131,24 @@ const CompanyJobs = (props) => {
               direction="row"
               flexWrap="wrap"
               justifyContent="space-between"
-              key={job.id}
+              key={option.id}
               sx={{
+                height: '67.5px',
                 px: 2,
                 py: 1.5,
               }}
             >
               <div>
-                <Typography variant="subtitle1">{job.title}</Typography>
-                <Typography
-                  color="text.secondary"
-                  variant="caption"
+                <Stack
+                  alignItems="center"
+                  direction="row"
+                  spacing={2}
                 >
-                  {location} • {salary}
-                </Typography>
+                  {option.icon}
+                  <Typography variant="subtitle1">
+                    {option.title.toUpperCase()}
+                  </Typography>
+                </Stack>
               </div>
               <Stack
                 alignItems="center"
@@ -76,11 +157,10 @@ const CompanyJobs = (props) => {
               >
                 <Typography
                   color="text.secondary"
-                  variant="caption"
+                  variant="subtitle1"
                 >
-                  {publishedAt}
+                  {option.subtitle.toUpperCase()}
                 </Typography>
-                <Button size="small">Apply</Button>
               </Stack>
             </Stack>
           );
@@ -90,8 +170,8 @@ const CompanyJobs = (props) => {
   );
 };
 
-const CompanyCard = (props) => {
-  const { company, ...other } = props;
+const ScrapApp = (props) => {
+  const { app, ...other } = props;
 
   return (
     <Card {...other}>
@@ -107,10 +187,15 @@ const CompanyCard = (props) => {
           <Avatar
             component={NextLink}
             href={paths.dashboard.jobs.companies.details}
-            src={company.logo}
             variant="rounded"
+            sx={{ bgcolor: 'primary.main' }}
           >
-            {getInitials(company.name)}
+            <Image
+              src={app.icon}
+              height={30}
+              width={30}
+              alt="Robo Vault icon"
+            />
           </Avatar>
           <div>
             <Link
@@ -119,49 +204,16 @@ const CompanyCard = (props) => {
               href={paths.dashboard.jobs.companies.details}
               variant="h6"
             >
-              {company.name}
+              {app.name}
             </Link>
-            <Typography variant="body2">{company.shortDescription}</Typography>
-            <Stack
+            <Typography variant="body2">{app.description}</Typography>
+            {/* <Stack
               alignItems="center"
               direction="row"
               flexWrap="wrap"
               spacing={3}
               sx={{ mt: 1 }}
             >
-              <Stack
-                alignItems="center"
-                spacing={1}
-                direction="row"
-              >
-                <SvgIcon color="action">
-                  <Users01Icon />
-                </SvgIcon>
-                <Typography
-                  color="text.secondary"
-                  noWrap
-                  variant="overline"
-                >
-                  {company.employees}
-                </Typography>
-              </Stack>
-              <Stack
-                alignItems="center"
-                spacing={1}
-                direction="row"
-              >
-                <SvgIcon color="action">
-                  <Star01Icon />
-                </SvgIcon>
-                <Typography
-                  color="text.secondary"
-                  noWrap
-                  variant="overline"
-                >
-                  {company.averageRating}
-                  /5
-                </Typography>
-              </Stack>
               <Stack
                 alignItems="center"
                 direction="row"
@@ -171,33 +223,71 @@ const CompanyCard = (props) => {
                   sx={{
                     color: 'background.paper',
                     '& path': {
-                      fill: (theme) => {
-                        return company.isVerified
-                          ? theme.palette.success.main
-                          : theme.palette.warning.main;
-                      },
-                      fillOpacity: 1,
+                      fill: (theme) => theme.palette.success.main,
+                      fillOpacity: app.isAudited ? 1 : 0.5,
                     },
                   }}
                 >
-                  {company.isVerified ? (
-                    <AnnotationCheck />
-                  ) : (
-                    <AnnotationDots />
-                  )}
+                  {app.isAudited ? <AnnotationCheck /> : <AnnotationDots />}
                 </SvgIcon>
                 <Typography
                   noWrap
                   variant="overline"
                 >
-                  {company.isVerified ? 'Audit Completed' : 'Audit Pending'}
+                  {app.isAudited ? 'Audit Complete' : 'Audit Pending'}
                 </Typography>
               </Stack>
-            </Stack>
+              <Stack
+                alignItems="center"
+                spacing={1}
+                direction="row"
+              >
+                <SvgIcon
+                  sx={{
+                    color: 'background.paper',
+                    '& path': {
+                      fill: (theme) => theme.palette.success.main,
+                      fillOpacity: 1,
+                    },
+                  }}
+                >
+                  <BarChartSquare02Icon />
+                </SvgIcon>
+                <Typography
+                  noWrap
+                  variant="overline"
+                >
+                  {app.apy}% APY
+                </Typography>
+              </Stack>
+              <Stack
+                alignItems="center"
+                spacing={1}
+                direction="row"
+              >
+                <SvgIcon
+                  sx={{
+                    color: 'background.paper',
+                    '& path': {
+                      fill: (theme) => theme.palette.success.main,
+                      fillOpacity: 1,
+                    },
+                  }}
+                >
+                  <SafeIcon />
+                </SvgIcon>
+                <Typography
+                  noWrap
+                  variant="overline"
+                >
+                  {app.deposits} DEPOSITS
+                </Typography>
+              </Stack>
+            </Stack> */}
           </div>
         </Stack>
-        <Box sx={{ mt: 2 }}>
-          <CompanyJobs jobs={company.jobs} />
+        <Box sx={{ mt: 3 }}>
+          <ScrapAppOptions options={app.options} />
         </Box>
       </CardContent>
     </Card>
@@ -205,31 +295,6 @@ const CompanyCard = (props) => {
 };
 
 const Page = () => {
-  const companies = [
-    {
-      averageRating: 4.5,
-      employees: '50-100',
-      id: 'PRO-LYR-001',
-      isVerified: true,
-      jobs: [
-        {
-          currency: '$',
-          id: '560a3dfd48c1602f4ff5d6ac',
-          isRemote: true,
-          publishedAt: 1676565504343,
-          salaryMax: '75k',
-          salaryMin: '55k',
-          title: 'Remote React / React',
-        },
-      ],
-      logo: '/assets/companies/company-logo-1.svg',
-      name: 'Augmastic Inc.',
-      shortDescription: 'Building technologies',
-    },
-  ];
-
-  usePageView();
-
   return (
     <>
       <Box
@@ -271,12 +336,12 @@ const Page = () => {
               <Button
                 color="primary"
                 component={NextLink}
-                href={paths.dashboard.jobs.create}
+                href=""
                 size="large"
                 sx={{ mt: 3 }}
-                variant="contained"
+                variant="outlined"
               >
-                Get $LYRA
+                Get LYRA
               </Button>
             </Grid>
             <Grid
@@ -302,15 +367,11 @@ const Page = () => {
             sx={{ mt: 4 }}
           >
             {/* <JobListSearch /> */}
-            {companies.map((company) => {
-              console.log('COMPANY');
-              console.log(company);
-              console.log('\n');
-
+            {apps.map((app) => {
               return (
-                <CompanyCard
-                  key={company.id}
-                  company={company}
+                <ScrapApp
+                  key={app.id}
+                  app={app}
                 />
               );
             })}
