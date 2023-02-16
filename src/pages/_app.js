@@ -30,16 +30,8 @@ import { SettingsDrawer } from '../components/settings-drawer';
 
 const clientSideEmotionCache = createEmotionCache();
 
-const useAnalytics = () => {
-  useEffect(() => {
-    gtm.initialize(gtmConfig);
-  }, []);
-};
-
 const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
-
-  useAnalytics();
 
   const getLayout = Component.getLayout ?? ((page) => page);
 
