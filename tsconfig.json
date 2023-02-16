@@ -1,0 +1,74 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "paths": {
+      "api/*": [
+        "./src/api/*"
+      ],
+      "components/*": [
+        "./src/components/*"
+      ],
+      "contexts/*": [
+        "./src/contexts/*"
+      ],
+      "guards/*": [
+        "./src/guards/*"
+      ],
+      "hocs/*": [
+        "./src/hocs/*"
+      ],
+      "hooks/*": [
+        "./src/hooks/*"
+      ],
+      "icons/*": [
+        "./src/icons/*"
+      ],
+      "layouts/*": [
+        "./src/layouts/*"
+      ],
+      "libs/*": [
+        "./src/libs/*"
+      ],
+      "locales/*": [
+        "./src/locales/*"
+      ],
+      "pages/*": [
+        "./src/pages/*"
+      ],
+      "sections/*": [
+        "./src/sections/*"
+      ],
+      "src/*": [
+        "./src/*"
+      ],
+      "protocols/*": [
+        "./public/protocols/*"
+      ],
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
