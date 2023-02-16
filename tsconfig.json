@@ -55,6 +55,9 @@
       "sections/*": [
         "./src/sections/*"
       ],
+      "store/*": [
+        "./src/store/*"
+      ],
       "utils/*": [
         "./src/utils/*"
       ],

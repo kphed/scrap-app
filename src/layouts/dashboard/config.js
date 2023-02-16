@@ -31,7 +31,7 @@ export const getSections = (t) => [
   {
     items: [
       {
-        title: t(tokens.nav.overview),
+        title: 'Overview',
         path: paths.dashboard.index,
         icon: (
           <SvgIcon fontSize="small">
@@ -40,7 +40,7 @@ export const getSections = (t) => [
         ),
       },
       {
-        title: t(tokens.nav.analytics),
+        title: 'Analytics',
         path: paths.dashboard.analytics,
         icon: (
           <SvgIcon fontSize="small">
@@ -49,7 +49,7 @@ export const getSections = (t) => [
         ),
       },
       {
-        title: t(tokens.nav.ecommerce),
+        title: 'E-Commerce',
         path: paths.dashboard.ecommerce,
         icon: (
           <SvgIcon fontSize="small">
@@ -58,7 +58,7 @@ export const getSections = (t) => [
         ),
       },
       {
-        title: t(tokens.nav.crypto),
+        title: 'Crypto',
         path: paths.dashboard.crypto,
         icon: (
           <SvgIcon fontSize="small">
@@ -74,7 +74,7 @@ export const getSections = (t) => [
         ),
       },
       {
-        title: t(tokens.nav.account),
+        title: 'Account',
         path: paths.dashboard.account,
         icon: (
           <SvgIcon fontSize="small">

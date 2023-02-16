@@ -66,20 +66,24 @@ export const SettingsContext = createContext({
 });
 
 export const SettingsProvider = (props) => {
-  const { children } = props;
+  const { showSplash, setShowSplash, children } = props;
   const [state, setState] = useState(initialState);
+
+  useEffect(() => {
+    if (showSplash && state.isInitialized) {
+      setShowSplash(false);
+    }
+  }, [showSplash, state.isInitialized]);
 
   useEffect(() => {
     const restored = restoreSettings();
 
-    if (restored) {
-      setState((prevState) => ({
-        ...prevState,
-        ...restored,
-        isInitialized: true,
-      }));
-    }
-  }, []);
+    setState((prevState) => ({
+      ...prevState,
+      ...(restored || {}),
+      isInitialized: true,
+    }));
+  }, [JSON.stringify(state)]);
 
   const handleReset = useCallback(() => {
     deleteSettings();

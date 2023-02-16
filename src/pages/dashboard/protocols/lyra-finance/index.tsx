@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -15,14 +14,12 @@ import {
   Avatar,
   Divider,
 } from '@mui/material';
-import { formatDistanceStrict } from 'date-fns';
 import { Layout as DashboardLayout } from 'layouts/dashboard';
 import { paths } from 'src/paths';
 import lyraFinance from 'protocols/logos/lyra-finance.png';
-import bot from 'protocols/logos/bot.svg';
-import SafeIcon from '@untitled-ui/icons-react/build/esm/Heart';
-import BarChartSquare02Icon from 'icons/untitled-ui/duocolor/bar-chart-square-02';
-import AnnotationCheck from '@untitled-ui/icons-react/build/esm/ShieldZap';
+import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
+import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
+import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
 
 const apps = [
   {
@@ -36,8 +33,9 @@ const apps = [
     deposits: '52.5K',
     options: [
       {
+        id: '560a3dfd48c1602f4ff5d6aca',
         title: 'Audit Status',
-        subtitle: 'Pending',
+        subtitle: 'In-Progress',
         icon: (
           <SvgIcon
             sx={{
@@ -48,19 +46,14 @@ const apps = [
               },
             }}
           >
-            <AnnotationCheck />
+            <AnnotationCheckIcon />
           </SvgIcon>
         ),
-        currency: '$',
-        id: '560a3dfd48c1602f4ff5d6aca',
-        isRemote: true,
-        publishedAt: 1676565504343,
-        salaryMax: '75k',
-        salaryMin: '55k',
       },
       {
-        title: 'Reward APY',
-        subtitle: '4.5%',
+        id: '560a3dfd48c1602f4ff5d6acb',
+        title: 'Reward Rate',
+        subtitle: '4.5% APY',
         icon: (
           <SvgIcon
             sx={{
@@ -74,14 +67,9 @@ const apps = [
             <BarChartSquare02Icon />
           </SvgIcon>
         ),
-        currency: '$',
-        id: '560a3dfd48c1602f4ff5d6acb',
-        isRemote: true,
-        publishedAt: 1676565504343,
-        salaryMax: '75k',
-        salaryMin: '55k',
       },
       {
+        id: '560a3dfd48c1602f4ff5d6acc',
         title: 'Total Deposits',
         subtitle: '52,658 stkLYRA',
         icon: (
@@ -94,15 +82,9 @@ const apps = [
               },
             }}
           >
-            <SafeIcon />
+            <HeartIcon />
           </SvgIcon>
         ),
-        currency: '$',
-        id: '560a3dfd48c1602f4ff5d6acc',
-        isRemote: true,
-        publishedAt: 1676565504343,
-        salaryMax: '75k',
-        salaryMin: '55k',
       },
     ],
   },
@@ -114,17 +96,10 @@ const ScrapAppOptions = (props) => {
   return (
     <Card
       variant="outlined"
-      style={{ borderRadius: 8 }}
       {...other}
     >
       <Stack divider={<Divider />}>
         {options.map((option) => {
-          const publishedAt = formatDistanceStrict(
-            option.publishedAt,
-            new Date(),
-            { addSuffix: true }
-          );
-
           return (
             <Stack
               alignItems="center"
@@ -138,18 +113,16 @@ const ScrapAppOptions = (props) => {
                 py: 1.5,
               }}
             >
-              <div>
-                <Stack
-                  alignItems="center"
-                  direction="row"
-                  spacing={2}
-                >
-                  {option.icon}
-                  <Typography variant="subtitle1">
-                    {option.title.toUpperCase()}
-                  </Typography>
-                </Stack>
-              </div>
+              <Stack
+                alignItems="center"
+                direction="row"
+                spacing={2}
+              >
+                {option.icon}
+                <Typography variant="subtitle1">
+                  {option.title.toUpperCase()}
+                </Typography>
+              </Stack>
               <Stack
                 alignItems="center"
                 direction="row"
@@ -158,8 +131,9 @@ const ScrapAppOptions = (props) => {
                 <Typography
                   color="text.secondary"
                   variant="subtitle1"
+                  style={{ fontSize: '14px' }}
                 >
-                  {option.subtitle.toUpperCase()}
+                  {option.subtitle}
                 </Typography>
               </Stack>
             </Stack>
@@ -207,88 +181,35 @@ const ScrapApp = (props) => {
               {app.name}
             </Link>
             <Typography variant="body2">{app.description}</Typography>
-            {/* <Stack
-              alignItems="center"
-              direction="row"
-              flexWrap="wrap"
-              spacing={3}
-              sx={{ mt: 1 }}
-            >
-              <Stack
-                alignItems="center"
-                direction="row"
-                spacing={0.5}
-              >
-                <SvgIcon
-                  sx={{
-                    color: 'background.paper',
-                    '& path': {
-                      fill: (theme) => theme.palette.success.main,
-                      fillOpacity: app.isAudited ? 1 : 0.5,
-                    },
-                  }}
-                >
-                  {app.isAudited ? <AnnotationCheck /> : <AnnotationDots />}
-                </SvgIcon>
-                <Typography
-                  noWrap
-                  variant="overline"
-                >
-                  {app.isAudited ? 'Audit Complete' : 'Audit Pending'}
-                </Typography>
-              </Stack>
-              <Stack
-                alignItems="center"
-                spacing={1}
-                direction="row"
-              >
-                <SvgIcon
-                  sx={{
-                    color: 'background.paper',
-                    '& path': {
-                      fill: (theme) => theme.palette.success.main,
-                      fillOpacity: 1,
-                    },
-                  }}
-                >
-                  <BarChartSquare02Icon />
-                </SvgIcon>
-                <Typography
-                  noWrap
-                  variant="overline"
-                >
-                  {app.apy}% APY
-                </Typography>
-              </Stack>
-              <Stack
-                alignItems="center"
-                spacing={1}
-                direction="row"
-              >
-                <SvgIcon
-                  sx={{
-                    color: 'background.paper',
-                    '& path': {
-                      fill: (theme) => theme.palette.success.main,
-                      fillOpacity: 1,
-                    },
-                  }}
-                >
-                  <SafeIcon />
-                </SvgIcon>
-                <Typography
-                  noWrap
-                  variant="overline"
-                >
-                  {app.deposits} DEPOSITS
-                </Typography>
-              </Stack>
-            </Stack> */}
           </div>
         </Stack>
-        <Box sx={{ mt: 3 }}>
+        <Box sx={{ mt: 3, mb: 3 }}>
           <ScrapAppOptions options={app.options} />
         </Box>
+        <Stack
+          direction="row"
+          justifyContent="end"
+          spacing={1}
+        >
+          <Button
+            color="primary"
+            component={NextLink}
+            style={{ borderRadius: 8, width: '108px' }}
+            href=""
+            variant="contained"
+          >
+            Deposit
+          </Button>
+          <Button
+            color="primary"
+            component={NextLink}
+            style={{ borderRadius: 8, width: '108px' }}
+            href=""
+            variant="outlined"
+          >
+            Withdraw
+          </Button>
+        </Stack>
       </CardContent>
     </Card>
   );
