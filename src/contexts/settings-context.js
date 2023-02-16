@@ -41,7 +41,7 @@ const storeSettings = (value) => {
 
 const initialSettings = {
   colorPreset: 'blue',
-  contrast: 'normal',
+  contrast: 'high',
   direction: 'ltr',
   layout: 'vertical',
   navColor: 'evident',
