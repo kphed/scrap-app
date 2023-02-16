@@ -46,7 +46,7 @@ const App = (props) => {
   return (
     <CacheProvider value={emotionCache}>
       <Head>
-        <title>Devias Kit PRO</title>
+        <title>Scrap.sh</title>
         <meta
           name="viewport"
           content="initial-scale=1, width=device-width"
@@ -54,80 +54,71 @@ const App = (props) => {
       </Head>
       <ReduxProvider store={store}>
         <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <AuthProvider>
-            <AuthConsumer>
-              {(auth) => (
-                <SettingsProvider>
-                  <SettingsConsumer>
-                    {(settings) => {
-                      // Prevent theme flicker when restoring custom settings from browser storage
-                      if (!settings.isInitialized) {
-                        // return null;
-                      }
+          <SettingsProvider>
+            <SettingsConsumer>
+              {(settings) => {
+                // Prevent theme flicker when restoring custom settings from browser storage
+                if (!settings.isInitialized) {
+                  // return null;
+                }
 
-                      const theme = createTheme({
-                        colorPreset: settings.colorPreset,
-                        contrast: settings.contrast,
-                        direction: settings.direction,
-                        paletteMode: settings.paletteMode,
-                        responsiveFontSizes: settings.responsiveFontSizes,
-                      });
+                const theme = createTheme({
+                  colorPreset: settings.colorPreset,
+                  contrast: settings.contrast,
+                  direction: settings.direction,
+                  paletteMode: settings.paletteMode,
+                  responsiveFontSizes: settings.responsiveFontSizes,
+                });
 
-                      // Prevent guards from redirecting
-                      const showSlashScreen = !auth.isInitialized;
+                // Display the loading page
+                const showSplashScreen = false;
 
-                      return (
-                        <ThemeProvider theme={theme}>
-                          <Head>
-                            <meta
-                              name="color-scheme"
-                              content={settings.paletteMode}
-                            />
-                            <meta
-                              name="theme-color"
-                              content={theme.palette.neutral[900]}
-                            />
-                          </Head>
-                          <RTL direction={settings.direction}>
-                            <CssBaseline />
-                            {showSlashScreen ? (
-                              <SplashScreen />
-                            ) : (
-                              <>
-                                {getLayout(<Component {...pageProps} />)}
-                                <SettingsButton
-                                  onClick={settings.handleDrawerOpen}
-                                />
-                                <SettingsDrawer
-                                  canReset={settings.isCustom}
-                                  onClose={settings.handleDrawerClose}
-                                  onReset={settings.handleReset}
-                                  onUpdate={settings.handleUpdate}
-                                  open={settings.openDrawer}
-                                  values={{
-                                    colorPreset: settings.colorPreset,
-                                    contrast: settings.contrast,
-                                    direction: settings.direction,
-                                    paletteMode: settings.paletteMode,
-                                    responsiveFontSizes:
-                                      settings.responsiveFontSizes,
-                                    stretch: settings.stretch,
-                                    layout: settings.layout,
-                                    navColor: settings.navColor,
-                                  }}
-                                />
-                              </>
-                            )}
-                            <Toaster />
-                          </RTL>
-                        </ThemeProvider>
-                      );
-                    }}
-                  </SettingsConsumer>
-                </SettingsProvider>
-              )}
-            </AuthConsumer>
-          </AuthProvider>
+                return (
+                  <ThemeProvider theme={theme}>
+                    <Head>
+                      <meta
+                        name="color-scheme"
+                        content={settings.paletteMode}
+                      />
+                      <meta
+                        name="theme-color"
+                        content={theme.palette.neutral[900]}
+                      />
+                    </Head>
+                    <RTL direction={settings.direction}>
+                      <CssBaseline />
+                      {showSplashScreen ? (
+                        <SplashScreen />
+                      ) : (
+                        <>
+                          {getLayout(<Component {...pageProps} />)}
+                          <SettingsButton onClick={settings.handleDrawerOpen} />
+                          <SettingsDrawer
+                            canReset={settings.isCustom}
+                            onClose={settings.handleDrawerClose}
+                            onReset={settings.handleReset}
+                            onUpdate={settings.handleUpdate}
+                            open={settings.openDrawer}
+                            values={{
+                              colorPreset: settings.colorPreset,
+                              contrast: settings.contrast,
+                              direction: settings.direction,
+                              paletteMode: settings.paletteMode,
+                              responsiveFontSizes: settings.responsiveFontSizes,
+                              stretch: settings.stretch,
+                              layout: settings.layout,
+                              navColor: settings.navColor,
+                            }}
+                          />
+                        </>
+                      )}
+                      <Toaster />
+                    </RTL>
+                  </ThemeProvider>
+                );
+              }}
+            </SettingsConsumer>
+          </SettingsProvider>
         </LocalizationProvider>
       </ReduxProvider>
     </CacheProvider>
