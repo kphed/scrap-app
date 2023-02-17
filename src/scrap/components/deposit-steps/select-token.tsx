@@ -13,10 +13,8 @@ const categoryOptions = [
   },
 ];
 
-const JobCategoryStep = (props) => {
-  const { onBack, onNext, ...other } = props;
+const SelectToken = ({ onBack, onNext, ...other }) => {
   const [category, setCategory] = useState(categoryOptions[1].value);
-
   const handleCategoryChange = useCallback((category) => {
     setCategory(category);
   }, []);
@@ -76,6 +74,7 @@ const JobCategoryStep = (props) => {
           }
           onClick={onNext}
           variant="contained"
+          style={{ height: '40px', width: '125px' }}
         >
           Continue
         </Button>
@@ -84,4 +83,4 @@ const JobCategoryStep = (props) => {
   );
 };
 
-export default JobCategoryStep;
+export default SelectToken;

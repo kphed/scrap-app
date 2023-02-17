@@ -1,15 +1,6 @@
-import CheckIcon from '@untitled-ui/icons-react/build/esm/Check';
-import {
-  Avatar,
-  Button,
-  Card,
-  Stack,
-  SvgIcon,
-  Typography,
-  Divider,
-} from '@mui/material';
+import { Button, Card, Stack, Typography, Divider } from '@mui/material';
 
-const JobPreview = () => (
+const ConfirmDeposit = ({ onBack, onNext }) => (
   <Stack spacing={3}>
     <div>
       <Typography
@@ -92,8 +83,26 @@ const JobPreview = () => (
         </Stack>
       </Stack>
     </Card>
-    <Button variant="contained">Submit</Button>
+    <Stack
+      alignItems="center"
+      direction="row"
+      spacing={2}
+    >
+      <Button
+        onClick={onNext}
+        variant="contained"
+        style={{ height: '40px', width: '125px' }}
+      >
+        Submit
+      </Button>
+      <Button
+        color="inherit"
+        onClick={onBack}
+      >
+        Back
+      </Button>
+    </Stack>
   </Stack>
 );
 
-export default JobPreview;
+export default ConfirmDeposit;

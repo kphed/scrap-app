@@ -1,51 +1,14 @@
-import { useCallback } from 'react';
-import PropTypes from 'prop-types';
-import RefreshCcw01Icon from '@untitled-ui/icons-react/build/esm/RefreshCcw01';
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
-import {
-  Badge,
-  badgeClasses,
-  Drawer,
-  IconButton,
-  Stack,
-  SvgIcon,
-  Typography,
-} from '@mui/material';
+import { Drawer, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
 import { Scrollbar } from '../../components/scrollbar';
-import { OptionsColorPreset } from '../../components/settings-drawer/options-color-preset';
-import { OptionsContrast } from '../../components/settings-drawer/options-contrast';
-import { OptionsDirection } from '../../components/settings-drawer/options-direction';
-import { OptionsLayout } from '../../components/settings-drawer/options-layout';
-import { OptionsNavColor } from '../../components/settings-drawer/options-nav-color';
-import { OptionsColorScheme } from '../../components/settings-drawer/options-color-scheme';
-import { OptionsStretch } from '../../components/settings-drawer/options-stretch';
-import Deposit from 'src/scrap/components/deposit';
 
-const MainDrawer = ({
-  title = 'Deposit',
-  canReset,
-  onClose,
-  onUpdate,
-  onReset,
-  open,
-  values = {},
-  ...other
-}) => {
-  const handleFieldUpdate = useCallback(
-    (field, value) => {
-      onUpdate?.({
-        [field]: value,
-      });
-    },
-    [onUpdate]
-  );
-
+const MainDrawer = ({ title = '', open, handleClose, contents, ...other }) => {
   return (
     <Drawer
       disableScrollLock
       anchor="right"
-      onClose={onClose}
-      open={true}
+      onClose={handleClose}
+      open={open}
       ModalProps={{
         BackdropProps: {
           invisible: true,
@@ -90,7 +53,7 @@ const MainDrawer = ({
           >
             <IconButton
               color="inherit"
-              onClick={onClose}
+              onClick={handleClose}
             >
               <SvgIcon>
                 <XIcon />
@@ -98,9 +61,7 @@ const MainDrawer = ({
             </IconButton>
           </Stack>
         </Stack>
-        <div style={{ padding: '24px 64px 24px 24px' }}>
-          <Deposit />
-        </div>
+        <div style={{ padding: '24px 64px 24px 24px' }}>{contents}</div>
       </Scrollbar>
     </Drawer>
   );

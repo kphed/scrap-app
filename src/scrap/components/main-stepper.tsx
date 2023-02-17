@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import CheckIcon from '@untitled-ui/icons-react/build/esm/Check';
 import {
   Avatar,
@@ -9,22 +9,15 @@ import {
   SvgIcon,
   Typography,
 } from '@mui/material';
-import DepositStep1 from './deposit-step-1';
-import DepositStep2 from './deposit-step-2';
-import DepositStep3 from './deposit-step-3';
 import { JobPreview } from '../../sections/dashboard/jobs/job-preview';
 
-const StepIcon = (props) => {
-  const { active, completed, icon } = props;
-
-  const highlight = active || completed;
-
+const StepIcon = ({ active, completed, icon }) => {
   return (
     <Avatar
       sx={{
         height: 40,
         width: 40,
-        ...(highlight && {
+        ...((active || completed) && {
           backgroundColor: 'primary.main',
           color: 'primary.contrastText',
         }),
@@ -42,53 +35,18 @@ const StepIcon = (props) => {
   );
 };
 
-const JobCreateForm = () => {
-  const [activeStep, setActiveStep] = useState(1);
+const MainStepper = ({ steps }) => {
+  const [activeStep, setActiveStep] = useState(0);
   const [complete, setComplete] = useState(false);
-
   const handleNext = useCallback(() => {
     setActiveStep((prevState) => prevState + 1);
   }, []);
-
   const handleBack = useCallback(() => {
     setActiveStep((prevState) => prevState - 1);
   }, []);
-
   const handleComplete = useCallback(() => {
     setComplete(true);
   }, []);
-
-  const steps = useMemo(() => {
-    return [
-      {
-        label: 'SELECT TOKEN',
-        content: (
-          <DepositStep1
-            onBack={handleBack}
-            onNext={handleNext}
-          />
-        ),
-      },
-      {
-        label: 'INPUT AMOUNT',
-        content: (
-          <DepositStep2
-            onBack={handleBack}
-            onNext={handleNext}
-          />
-        ),
-      },
-      {
-        label: 'CONFIRM DEPOSIT',
-        content: (
-          <DepositStep3
-            onBack={handleBack}
-            onNext={handleComplete}
-          />
-        ),
-      },
-    ];
-  }, [handleBack, handleNext, handleComplete]);
 
   if (complete) {
     return <JobPreview />;
@@ -129,7 +87,12 @@ const JobCreateForm = () => {
                 }),
               }}
             >
-              {step.content}
+              {
+                <step.content
+                  onBack={handleBack}
+                  onNext={handleNext}
+                />
+              }
             </StepContent>
           </Step>
         );
@@ -138,4 +101,4 @@ const JobCreateForm = () => {
   );
 };
 
-export default JobCreateForm;
+export default MainStepper;

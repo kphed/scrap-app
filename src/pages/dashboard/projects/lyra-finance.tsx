@@ -1,3 +1,4 @@
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -19,6 +20,7 @@ import lyraFinance from 'public/defi/lyra-finance.png';
 import AppCard from 'src/scrap/components/app-card';
 import PoolCard from 'src/scrap/components/pool-card';
 import Drawer from 'src/scrap/components/drawer';
+import DepositStepper from 'src/scrap/components/deposit-stepper';
 
 const apps = [
   {
@@ -83,8 +85,32 @@ const apps = [
     ],
   },
 ];
+const drawerDefaults = {
+  title: '',
+  open: false,
+  contents: null,
+};
+const drawerContents = {
+  deposit: <DepositStepper />,
+  withdraw: <DepositStepper />,
+};
 
 const LyraFinance = () => {
+  const [drawer, setDrawer]: any = useState({ ...drawerDefaults });
+
+  const openDrawer = ({ title, contentKey }) => {
+    return setDrawer({
+      ...drawerDefaults,
+      title,
+      open: true,
+      contents: drawerContents[contentKey],
+    });
+  };
+
+  const closeDrawer = () => {
+    return setDrawer({ ...drawerDefaults });
+  };
+
   return (
     <>
       <Box
@@ -157,12 +183,25 @@ const LyraFinance = () => {
             spacing={4}
             sx={{ mt: 4 }}
           >
-            <AppCard app={apps[0]} />
+            <AppCard
+              app={apps[0]}
+              appActions={{
+                deposit: () =>
+                  openDrawer({ title: 'Deposit', contentKey: 'deposit' }),
+                withdraw: () =>
+                  openDrawer({ title: 'Withdraw', contentKey: 'withdraw' }),
+              }}
+            />
             <PoolCard app={apps[1]} />
           </Stack>
         </Container>
       </Box>
-      <Drawer />
+      <Drawer
+        open={drawer.open}
+        title={drawer.title}
+        contents={drawer.contents}
+        handleClose={closeDrawer}
+      />
     </>
   );
 };

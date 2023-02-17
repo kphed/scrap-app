@@ -3,7 +3,7 @@ import { Button, Stack } from '@mui/material';
 import MainCard from './main-card';
 import MainCardOptions from './main-card-options';
 
-const AppCardButtons = () => (
+const AppCardButtons = ({ actions }) => (
   <Stack
     direction="row"
     justifyContent="end"
@@ -11,18 +11,16 @@ const AppCardButtons = () => (
   >
     <Button
       color="primary"
-      component={NextLink}
-      style={{ borderRadius: 8, width: '108px', height: '42.5px' }}
-      href=""
       variant="contained"
+      onClick={actions.deposit}
+      style={{ borderRadius: 8, width: '108px', height: '42.5px' }}
     >
       Deposit
     </Button>
     <Button
       color="primary"
-      component={NextLink}
+      onClick={actions.withdraw}
       style={{ borderRadius: 8, width: '108px', height: '42.5px' }}
-      href=""
       variant="outlined"
     >
       Withdraw
@@ -30,7 +28,7 @@ const AppCardButtons = () => (
   </Stack>
 );
 
-const AppCard = ({ app }) => {
+const AppCard = ({ app, appActions = {} }) => {
   return (
     <MainCard
       icon={app.icon}
@@ -40,7 +38,7 @@ const AppCard = ({ app }) => {
       title={app.title}
       description={app.description}
       cardOptions={<MainCardOptions options={app.options} />}
-      cardButtons={<AppCardButtons />}
+      cardButtons={<AppCardButtons actions={appActions} />}
     />
   );
 };
