@@ -8,13 +8,12 @@ const InputAmount = ({ onBack, onNext, ...other }) => {
       {...other}
     >
       <div>
-        <Typography variant="h6">How much do you want to withdraw?</Typography>
+        <Typography variant="h6">How much do you want to redeem?</Typography>
       </div>
       <Stack spacing={3}>
         <TextField
           fullWidth
           label="Amount"
-          name="jobTitle"
           placeholder="0"
         />
       </Stack>

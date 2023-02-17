@@ -65,7 +65,7 @@ const ConfirmWithdraw = ({ onBack, onNext }) => (
               variant="subtitle1"
               style={{ fontSize: '14px' }}
             >
-              Receiving
+              Withdrawing
             </Typography>
             <Typography
               color="text.secondary"

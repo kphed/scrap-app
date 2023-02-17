@@ -1,4 +1,4 @@
-import InputAmount from './deposit-steps/input-amount';
+import InputAmount from './withdraw-steps/input-amount';
 import ConfirmWithdraw from './withdraw-steps/confirm-withdraw';
 import MainStepper from './main-stepper';
 

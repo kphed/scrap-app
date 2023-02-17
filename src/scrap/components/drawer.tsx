@@ -2,7 +2,14 @@ import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import { Drawer, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
 import { Scrollbar } from '../../components/scrollbar';
 
-const MainDrawer = ({ title = '', open, handleClose, contents, ...other }) => {
+const MainDrawer = ({
+  title = '',
+  subtitle = '',
+  open = false,
+  handleClose,
+  contents,
+  ...other
+}) => {
   return (
     <Drawer
       disableScrollLock
@@ -36,32 +43,40 @@ const MainDrawer = ({ title = '', open, handleClose, contents, ...other }) => {
         }}
       >
         <Stack
-          alignItems="center"
-          direction="row"
-          justifyContent="space-between"
-          spacing={3}
           sx={{
-            px: 3,
-            pt: 2,
+            px: 4,
+            pt: 3,
           }}
         >
-          <Typography variant="h6">{title}</Typography>
-          <Stack
-            alignItems="center"
-            direction="row"
-            spacing={0.5}
-          >
-            <IconButton
-              color="inherit"
-              onClick={handleClose}
+          <Stack spacing={2}>
+            <Stack
+              alignItems="center"
+              direction="row"
+              justifyContent="space-between"
+              spacing={3}
             >
-              <SvgIcon>
-                <XIcon />
-              </SvgIcon>
-            </IconButton>
+              <Typography variant="h6">{title}</Typography>
+              <Stack
+                alignItems="center"
+                direction="row"
+                spacing={0.5}
+              >
+                <IconButton
+                  color="inherit"
+                  onClick={handleClose}
+                >
+                  <SvgIcon>
+                    <XIcon />
+                  </SvgIcon>
+                </IconButton>
+              </Stack>
+            </Stack>
+            <Stack style={{ width: '400px' }}>
+              <Typography variant="caption">{subtitle}</Typography>
+            </Stack>
           </Stack>
+          <Stack sx={{ mt: 3 }}>{contents}</Stack>
         </Stack>
-        <div style={{ padding: '24px 64px 24px 24px' }}>{contents}</div>
       </Scrollbar>
     </Drawer>
   );

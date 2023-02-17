@@ -14,7 +14,6 @@ const InputAmount = ({ onBack, onNext, ...other }) => {
         <TextField
           fullWidth
           label="Amount"
-          name="jobTitle"
           placeholder="0"
         />
       </Stack>

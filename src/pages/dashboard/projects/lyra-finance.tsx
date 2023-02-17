@@ -21,6 +21,7 @@ import AppCard from 'src/scrap/components/app-card';
 import PoolCard from 'src/scrap/components/pool-card';
 import Drawer from 'src/scrap/components/drawer';
 import DepositStepper from 'src/scrap/components/deposit-stepper';
+import WithdrawStepper from 'src/scrap/components/withdraw-stepper';
 
 const apps = [
   {
@@ -90,9 +91,14 @@ const drawerDefaults = {
   open: false,
   contents: null,
 };
+const drawerSubtitles = {
+  deposit:
+    'Deposit LYRA or stkLYRA into the Robo Vault and receive wsLYRA (wrapped-staked stkLYRA).',
+  withdraw: 'Withdraw stkLYRA from the Robo Vault by redeeming wsLYRA.',
+};
 const drawerContents = {
   deposit: <DepositStepper />,
-  withdraw: <DepositStepper />,
+  withdraw: <WithdrawStepper />,
 };
 
 const LyraFinance = () => {
@@ -102,6 +108,7 @@ const LyraFinance = () => {
     return setDrawer({
       ...drawerDefaults,
       title,
+      subtitle: drawerSubtitles[contentKey],
       open: true,
       contents: drawerContents[contentKey],
     });
@@ -199,6 +206,7 @@ const LyraFinance = () => {
       <Drawer
         open={drawer.open}
         title={drawer.title}
+        subtitle={drawer.subtitle}
         contents={drawer.contents}
         handleClose={closeDrawer}
       />
