@@ -67,9 +67,6 @@
       "scrap/*": [
         "./src/scrap/*"
       ],
-      "protocols/*": [
-        "./public/protocols/*"
-      ],
     }
   },
   "include": [

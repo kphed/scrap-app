@@ -12,74 +12,67 @@ import {
 import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
 import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
 import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
+import LiquidityProviderIcon from '@untitled-ui/icons-react/build/esm/CoinsHand';
+import PoolTokensIcon from '@untitled-ui/icons-react/build/esm/Contrast01';
+import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
 import { Layout as DashboardLayout } from 'layouts/dashboard';
-import lyraFinance from 'protocols/logos/lyra-finance.png';
+import lyraFinance from 'public/defi/lyra-finance.png';
 import AppCard from 'scrap/app-card';
+import PoolCard from 'scrap/pool-card';
 
 const apps = [
   {
     id: 'ROB-VAU-LYR-001',
     name: 'ROBO VAULT',
     description:
-      'Supercharges your stkLYRA yield by increasing your reward production rate and saving you gas.',
-    icon: '/protocols/logos/bot.svg',
-    isAudited: false,
-    apy: 4.5,
-    deposits: '52.5K',
+      'Deposit stkLYRA or LYRA into the Robo Vault for wsLYRA, which automatically maximizes your rewards.',
+    icon: '/icons/robo.svg',
     options: [
       {
         id: '560a3dfd48c1602f4ff5d6aca',
         title: 'Audit Status',
         subtitle: 'In-Progress',
-        icon: (
-          <SvgIcon
-            sx={{
-              color: 'background.paper',
-              '& path': {
-                fill: (theme) => theme.palette.success.main,
-                fillOpacity: 1,
-              },
-            }}
-          >
-            <AnnotationCheckIcon />
-          </SvgIcon>
-        ),
+        icon: <AnnotationCheckIcon />,
       },
       {
         id: '560a3dfd48c1602f4ff5d6acb',
         title: 'Reward Rate',
         subtitle: '4.5% APY',
-        icon: (
-          <SvgIcon
-            sx={{
-              color: 'background.paper',
-              '& path': {
-                fill: (theme) => theme.palette.success.main,
-                fillOpacity: 1,
-              },
-            }}
-          >
-            <BarChartSquare02Icon />
-          </SvgIcon>
-        ),
+        icon: <BarChartSquare02Icon />,
       },
       {
         id: '560a3dfd48c1602f4ff5d6acc',
         title: 'Total Deposits',
         subtitle: '52,658 stkLYRA',
-        icon: (
-          <SvgIcon
-            sx={{
-              color: 'background.paper',
-              '& path': {
-                fill: (theme) => theme.palette.success.main,
-                fillOpacity: 1,
-              },
-            }}
-          >
-            <HeartIcon />
-          </SvgIcon>
-        ),
+        icon: <HeartIcon />,
+      },
+    ],
+  },
+  {
+    id: 'STA-LIQ-LYR-001',
+    name: 'STAKED LIQUIDITY',
+    description:
+      'Instantly exchange your wsLYRA for LYRA without the usual 14-day stkLYRA unstaking period.',
+    icon: '/icons/drop.svg',
+    link: 'https://curve.fi/#/ethereum/pools/factory-crypto-211/swap',
+    options: [
+      {
+        id: '560a3dfd48c1602f4ff5d6aca',
+        title: 'Platform',
+        subtitle: 'Curve Finance',
+        icon: <LiquidityProviderIcon />,
+      },
+      {
+        id: '560a3dfd48c1602f4ff5d6acb',
+        title: 'Pool Tokens',
+        subtitle: '45,250 LYRA / 45,500 wsLYRA',
+        icon: <PoolTokensIcon />,
+      },
+      {
+        id: '560a3dfd48c1602f4ff5d6acc',
+        title: 'Exchange Rate',
+        subtitle: '1 LYRA <=> 0.95 wsLYRA',
+        icon: <ExchangeRateIcon />,
       },
     ],
   },
@@ -122,7 +115,7 @@ const LyraFinance = () => {
                 sx={{ mt: 2 }}
                 variant="body1"
               >
-                A decentralized exchange native to layer-2 Ethereum.
+                A decentralized options exchange native to Ethereum L2.
               </Typography>
               <Button
                 color="primary"
@@ -158,15 +151,8 @@ const LyraFinance = () => {
             spacing={4}
             sx={{ mt: 4 }}
           >
-            {/* <JobListSearch /> */}
-            {apps.map((app) => {
-              return (
-                <AppCard
-                  key={app.id}
-                  app={app}
-                />
-              );
-            })}
+            <AppCard app={apps[0]} />
+            <PoolCard app={apps[1]} />
           </Stack>
         </Container>
       </Box>

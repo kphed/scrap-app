@@ -63,7 +63,7 @@ export const getSections = () => [
     ],
   },
   {
-    subheader: 'Protocols',
+    subheader: 'Projects',
     items: [
       {
         title: 'Lyra Finance',

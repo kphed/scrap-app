@@ -10,10 +10,11 @@ import {
   CardContent,
   Avatar,
   Divider,
+  SvgIcon,
 } from '@mui/material';
 import { paths } from 'src/paths';
 
-const AppCardOptions = (props) => {
+const PoolCardOptions = (props) => {
   const { options = [], ...other } = props;
 
   return (
@@ -41,7 +42,7 @@ const AppCardOptions = (props) => {
                 direction="row"
                 spacing={2}
               >
-                {option.icon}
+                <SvgIcon color="success">{option.icon}</SvgIcon>
                 <Typography variant="subtitle1">
                   {option.title.toUpperCase()}
                 </Typography>
@@ -67,7 +68,7 @@ const AppCardOptions = (props) => {
   );
 };
 
-const AppCard = (props) => {
+const PoolCard = (props) => {
   const { app, ...other } = props;
 
   return (
@@ -85,16 +86,16 @@ const AppCard = (props) => {
             component={NextLink}
             href={paths.dashboard.jobs.companies.details}
             variant="rounded"
-            sx={{ bgcolor: 'primary.main' }}
+            sx={{ bgcolor: 'success.main' }}
           >
             <Image
               src={app.icon}
-              height={30}
-              width={30}
-              alt="Robo Vault icon"
+              height={25}
+              width={25}
+              alt="Stake Liquidity icon"
             />
           </Avatar>
-          <div>
+          <Stack spacing={1}>
             <Link
               color="text.primary"
               component={NextLink}
@@ -104,33 +105,25 @@ const AppCard = (props) => {
               {app.name}
             </Link>
             <Typography variant="body2">{app.description}</Typography>
-          </div>
+          </Stack>
         </Stack>
         <Box sx={{ mt: 3, mb: 3 }}>
-          <AppCardOptions options={app.options} />
+          <PoolCardOptions options={app.options} />
         </Box>
         <Stack
           direction="row"
           justifyContent="end"
-          spacing={1}
         >
           <Button
             color="primary"
             component={NextLink}
-            style={{ borderRadius: 8, width: '108px' }}
-            href=""
+            style={{ borderRadius: 8, width: '108px', height: '42.5px' }}
+            href={app.link}
             variant="contained"
+            target="_blank"
+            rel="noreferrer noopener"
           >
-            Deposit
-          </Button>
-          <Button
-            color="primary"
-            component={NextLink}
-            style={{ borderRadius: 8, width: '108px' }}
-            href=""
-            variant="outlined"
-          >
-            Withdraw
+            Swap
           </Button>
         </Stack>
       </CardContent>
@@ -138,4 +131,4 @@ const AppCard = (props) => {
   );
 };
 
-export default AppCard;
+export default PoolCard;
