@@ -1,4 +1,4 @@
-import StepperInput from '../stepper-input';
+import StepperInput from '../input';
 
 const InputAmount = ({ onBack, onNext }) => {
   return (

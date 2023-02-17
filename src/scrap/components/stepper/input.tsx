@@ -1,5 +1,5 @@
 import { Stack, TextField, Typography } from '@mui/material';
-import StepperButtons from './stepper-buttons';
+import StepperButtons from './buttons';
 
 const StepperInput = ({ text, onBack, onNext }: any) => {
   return (

@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Card, Radio, Stack, Typography } from '@mui/material';
-import StepperButtons from '../stepper-buttons';
+import StepperButtons from '../buttons';
 
 const categoryOptions = [
   {

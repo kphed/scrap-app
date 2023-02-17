@@ -1,6 +1,6 @@
-import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import { Drawer, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
-import { Scrollbar } from '../../components/scrollbar';
+import XIcon from '@untitled-ui/icons-react/build/esm/X';
+import { Scrollbar } from 'components/scrollbar';
 
 const MainDrawer = ({
   title = '',

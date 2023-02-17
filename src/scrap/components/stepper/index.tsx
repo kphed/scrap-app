@@ -9,7 +9,7 @@ import {
   SvgIcon,
   Typography,
 } from '@mui/material';
-import { JobPreview } from '../../sections/dashboard/jobs/job-preview';
+import { JobPreview } from '../../../sections/dashboard/jobs/job-preview';
 
 const StepIcon = ({ active, completed, icon }) => {
   return (

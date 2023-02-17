@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { Button, Stack } from '@mui/material';
-import MainCard from './main-card';
-import MainCardOptions from './main-card-options';
+import MainCard from '.';
+import MainCardOptions from './options';
 
 const PoolCardButtons = ({ link }) => (
   <Stack

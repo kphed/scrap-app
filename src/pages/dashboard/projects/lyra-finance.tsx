@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -9,19 +9,19 @@ import {
   Typography,
   Unstable_Grid2 as Grid,
 } from '@mui/material';
+import { Layout } from 'layouts/dashboard';
 import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
 import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
 import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
 import LiquidityProviderIcon from '@untitled-ui/icons-react/build/esm/CoinsHand';
 import PoolTokensIcon from '@untitled-ui/icons-react/build/esm/Contrast01';
 import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
-import { Layout as DashboardLayout } from 'layouts/dashboard';
-import lyraFinance from 'public/defi/lyra-finance.png';
-import AppCard from 'src/scrap/components/app-card';
-import PoolCard from 'src/scrap/components/pool-card';
+import AppCard from 'src/scrap/components/card/app-card';
+import PoolCard from 'src/scrap/components/card/pool-card';
 import Drawer from 'src/scrap/components/drawer';
-import DepositStepper from 'src/scrap/components/deposit-stepper';
-import WithdrawStepper from 'src/scrap/components/withdraw-stepper';
+import DepositStepper from 'src/scrap/components/stepper/deposit';
+import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
+import lyraFinance from 'public/defi/lyra-finance.png';
 
 const apps = [
   {
@@ -214,6 +214,6 @@ const LyraFinance = () => {
   );
 };
 
-LyraFinance.getLayout = (page) => <DashboardLayout>{page}</DashboardLayout>;
+LyraFinance.getLayout = (page) => <Layout>{page}</Layout>;
 
 export default LyraFinance;

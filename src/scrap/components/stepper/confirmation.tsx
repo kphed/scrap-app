@@ -1,5 +1,5 @@
 import { Card, Stack, Typography, Divider } from '@mui/material';
-import StepperButtons from './stepper-buttons';
+import StepperButtons from './buttons';
 
 const StepperConfirmation = ({
   subtitle,

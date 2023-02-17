@@ -1,4 +1,4 @@
-import StepperConfirmation from '../stepper-confirmation';
+import StepperConfirmation from '../confirmation';
 
 const ConfirmWithdraw = ({ onBack, onNext }) => (
   <StepperConfirmation

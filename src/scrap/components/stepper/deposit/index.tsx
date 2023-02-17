@@ -1,7 +1,7 @@
-import SelectToken from './deposit-steps/select-token';
-import InputAmount from './deposit-steps/input-amount';
-import ConfirmDeposit from './deposit-steps/confirm-deposit';
-import MainStepper from './main-stepper';
+import SelectToken from './select-token';
+import InputAmount from './input-amount';
+import ConfirmDeposit from './confirm-deposit';
+import MainStepper from '..';
 
 const DepositStepper = () => {
   const steps = [

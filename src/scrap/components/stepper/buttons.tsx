@@ -1,5 +1,5 @@
-import ArrowRightIcon from '@untitled-ui/icons-react/build/esm/ArrowRight';
 import { Button, Stack, SvgIcon } from '@mui/material';
+import ArrowRightIcon from '@untitled-ui/icons-react/build/esm/ArrowRight';
 
 const StepperButtons = ({
   onBack,
