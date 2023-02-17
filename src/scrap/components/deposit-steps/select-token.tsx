@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import ArrowRightIcon from '@untitled-ui/icons-react/build/esm/ArrowRight';
-import { Button, Card, Radio, Stack, SvgIcon, Typography } from '@mui/material';
+import { Card, Radio, Stack, Typography } from '@mui/material';
+import StepperButtons from '../stepper-buttons';
 
 const categoryOptions = [
   {
@@ -65,20 +65,7 @@ const SelectToken = ({ onBack, onNext, ...other }) => {
           </Card>
         ))}
       </Stack>
-      <div>
-        <Button
-          endIcon={
-            <SvgIcon>
-              <ArrowRightIcon />
-            </SvgIcon>
-          }
-          onClick={onNext}
-          variant="contained"
-          style={{ height: '40px', width: '125px' }}
-        >
-          Continue
-        </Button>
-      </div>
+      <StepperButtons onNext={onNext} />
     </Stack>
   );
 };
