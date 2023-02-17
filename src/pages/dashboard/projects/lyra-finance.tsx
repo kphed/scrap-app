@@ -18,6 +18,7 @@ import { Layout as DashboardLayout } from 'layouts/dashboard';
 import lyraFinance from 'public/defi/lyra-finance.png';
 import AppCard from 'src/scrap/components/app-card';
 import PoolCard from 'src/scrap/components/pool-card';
+import Drawer from 'src/scrap/components/drawer';
 
 const apps = [
   {
@@ -161,6 +162,7 @@ const LyraFinance = () => {
           </Stack>
         </Container>
       </Box>
+      <Drawer />
     </>
   );
 };

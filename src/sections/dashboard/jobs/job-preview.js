@@ -1,5 +1,12 @@
 import CheckIcon from '@untitled-ui/icons-react/build/esm/Check';
-import { Avatar, Button, Card, Stack, SvgIcon, Typography } from '@mui/material';
+import {
+  Avatar,
+  Button,
+  Card,
+  Stack,
+  SvgIcon,
+  Typography,
+} from '@mui/material';
 
 export const JobPreview = () => (
   <Stack spacing={2}>
@@ -9,7 +16,7 @@ export const JobPreview = () => (
           backgroundColor: 'success.main',
           color: 'success.contrastText',
           height: 40,
-          width: 40
+          width: 40,
         }}
       >
         <SvgIcon>
@@ -37,13 +44,11 @@ export const JobPreview = () => (
         justifyContent="space-between"
         sx={{
           px: 2,
-          py: 1.5
+          py: 1.5,
         }}
       >
         <div>
-          <Typography variant="subtitle1">
-            Senior Backend Engineer
-          </Typography>
+          <Typography variant="subtitle1">Senior Backend Engineer</Typography>
           <Typography
             color="text.secondary"
             variant="caption"
@@ -62,9 +67,7 @@ export const JobPreview = () => (
           >
             1 minute ago
           </Typography>
-          <Button size="small">
-            Apply
-          </Button>
+          <Button size="small">Apply</Button>
         </Stack>
       </Stack>
     </Card>
