@@ -6,7 +6,6 @@ import {
   Container,
   Stack,
   Typography,
-  SvgIcon,
   Unstable_Grid2 as Grid,
 } from '@mui/material';
 import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
@@ -17,16 +16,19 @@ import PoolTokensIcon from '@untitled-ui/icons-react/build/esm/Contrast01';
 import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
 import { Layout as DashboardLayout } from 'layouts/dashboard';
 import lyraFinance from 'public/defi/lyra-finance.png';
-import AppCard from 'scrap/app-card';
-import PoolCard from 'scrap/pool-card';
+import AppCard from 'src/scrap/components/app-card';
+import PoolCard from 'src/scrap/components/pool-card';
 
 const apps = [
   {
     id: 'ROB-VAU-LYR-001',
-    name: 'ROBO VAULT',
+    title: 'ROBO VAULT',
     description:
       'Deposit stkLYRA or LYRA into the Robo Vault for wsLYRA, which automatically maximizes your rewards.',
     icon: '/icons/robo.svg',
+    iconColor: 'success.main',
+    iconHeight: 27.5,
+    iconWidth: 27.5,
     options: [
       {
         id: '560a3dfd48c1602f4ff5d6aca',
@@ -50,10 +52,13 @@ const apps = [
   },
   {
     id: 'STA-LIQ-LYR-001',
-    name: 'STAKED LIQUIDITY',
+    title: 'STAKED LIQUIDITY',
     description:
-      'Instantly exchange your wsLYRA for LYRA without the usual 14-day stkLYRA unstaking period.',
+      'Instantly exchange your wsLYRA for LYRA without waiting the 14-day stkLYRA unstaking period.',
     icon: '/icons/drop.svg',
+    iconColor: 'primary.main',
+    iconHeight: 22.5,
+    iconWidth: 22.5,
     link: 'https://curve.fi/#/ethereum/pools/factory-crypto-211/swap',
     options: [
       {
