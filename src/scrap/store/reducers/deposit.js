@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   isLoading: false,
   token: null,
-  amount: 0,
+  amount: '0',
   amountError: '',
   balances: {},
 };

@@ -4,6 +4,7 @@ import Stepper from '../index';
 import StepIcon from '../step-icon';
 import SelectToken from './select-token';
 import InputAmount from './input-amount';
+import Approve from './approve';
 import ConfirmDeposit from './confirm-deposit';
 
 const steps = [
@@ -14,6 +15,10 @@ const steps = [
   {
     label: 'INPUT AMOUNT',
     content: InputAmount,
+  },
+  {
+    label: 'APPROVE VAULT',
+    content: Approve,
   },
   {
     label: 'CONFIRM DEPOSIT',

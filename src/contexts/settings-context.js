@@ -45,7 +45,7 @@ const initialSettings = {
   direction: 'ltr',
   layout: 'vertical',
   navColor: 'evident',
-  paletteMode: 'light',
+  paletteMode: 'dark',
   responsiveFontSizes: true,
   stretch: false,
 };
