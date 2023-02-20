@@ -1,23 +1,19 @@
-import { useCallback, useState } from 'react';
+import { useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { Card, Radio, Stack, Typography } from '@mui/material';
+import depositSlice from 'src/scrap/store/reducers/deposit';
 import StepperButtons from '../buttons';
 
-const categoryOptions = [
-  {
-    title: 'LYRA',
-    value: 'LYRA',
-  },
-  {
-    title: 'stkLYRA',
-    value: 'stkLYRA',
-  },
-];
+const { setToken } = depositSlice.actions;
+const tokenOptions = ['stkLYRA', 'LYRA'];
 
 const SelectToken = ({ onBack, onNext, ...other }) => {
-  const [category, setCategory] = useState(categoryOptions[1].value);
-  const handleCategoryChange = useCallback((category) => {
-    setCategory(category);
-  }, []);
+  const { token } = useSelector(({ deposit }) => deposit);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (!token) dispatch(setToken(tokenOptions[0]));
+  }, [token]);
 
   return (
     <Stack
@@ -30,20 +26,20 @@ const SelectToken = ({ onBack, onNext, ...other }) => {
         </Typography>
       </div>
       <Stack spacing={2}>
-        {categoryOptions.map((option) => (
+        {tokenOptions.map((tokenOption) => (
           <Card
-            key={option.value}
+            key={tokenOption}
             sx={{
               alignItems: 'center',
               cursor: 'pointer',
               display: 'flex',
               p: 2,
-              ...(category === option.value && {
+              ...(token === tokenOption && {
                 backgroundColor: 'primary.alpha12',
                 boxShadow: (theme) => `${theme.palette.primary.main} 0 0 0 1px`,
               }),
             }}
-            onClick={() => handleCategoryChange(option.value)}
+            onClick={() => dispatch(setToken(tokenOption))}
             variant="outlined"
           >
             <Stack
@@ -51,7 +47,7 @@ const SelectToken = ({ onBack, onNext, ...other }) => {
               spacing={2}
             >
               <Radio
-                checked={category === option.value}
+                checked={token === tokenOption}
                 color="primary"
               />
               <Stack
@@ -59,7 +55,7 @@ const SelectToken = ({ onBack, onNext, ...other }) => {
                 alignItems="center"
                 justifyContent="center"
               >
-                <Typography variant="subtitle1">{option.title}</Typography>
+                <Typography variant="subtitle1">{tokenOption}</Typography>
               </Stack>
             </Stack>
           </Card>
