@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   isLoading: false,
   token: null,
+  amount: 0,
 };
 
 const reducers = {
@@ -13,6 +14,10 @@ const reducers = {
   setToken: (state, action) => ({
     ...state,
     token: action.payload,
+  }),
+  setAmount: (state, action) => ({
+    ...state,
+    amount: action.payload,
   }),
 };
 
