@@ -1,25 +1,72 @@
+import { useCallback, useState } from 'react';
+import { Step, StepContent, StepLabel, Typography } from '@mui/material';
+import Stepper from '../index';
+import StepIcon from '../step-icon';
 import SelectToken from './select-token';
 import InputAmount from './input-amount';
 import ConfirmDeposit from './confirm-deposit';
-import MainStepper from '..';
+
+const steps = [
+  {
+    label: 'SELECT TOKEN',
+    content: SelectToken,
+  },
+  {
+    label: 'INPUT AMOUNT',
+    content: InputAmount,
+  },
+  {
+    label: 'CONFIRM DEPOSIT',
+    content: ConfirmDeposit,
+  },
+];
 
 const DepositStepper = () => {
-  const steps = [
-    {
-      label: 'SELECT TOKEN',
-      content: SelectToken,
-    },
-    {
-      label: 'INPUT AMOUNT',
-      content: InputAmount,
-    },
-    {
-      label: 'CONFIRM DEPOSIT',
-      content: ConfirmDeposit,
-    },
-  ];
+  const [activeStep, setActiveStep] = useState(0);
+  const handleNext = useCallback(() => {
+    setActiveStep((prevState) => prevState + 1);
+  }, []);
+  const handleBack = useCallback(() => {
+    setActiveStep((prevState) => prevState - 1);
+  }, []);
 
-  return <MainStepper steps={steps} />;
+  return (
+    <Stepper activeStep={activeStep}>
+      {steps.map((step, index) => {
+        const isCurrentStep = activeStep === index;
+
+        return (
+          <Step key={step.label}>
+            <StepLabel StepIconComponent={StepIcon}>
+              <Typography
+                sx={{ ml: 2 }}
+                variant="overline"
+              >
+                {step.label}
+              </Typography>
+            </StepLabel>
+            <StepContent
+              sx={{
+                borderLeftColor: 'divider',
+                borderLeftWidth: 2,
+                ml: '20px',
+                ...(isCurrentStep && {
+                  py: 4,
+                }),
+              }}
+            >
+              {
+                <step.content
+                  onBack={handleBack}
+                  onNext={handleNext}
+                />
+              }
+            </StepContent>
+          </Step>
+        );
+      })}
+    </Stepper>
+  );
 };
 
 export default DepositStepper;

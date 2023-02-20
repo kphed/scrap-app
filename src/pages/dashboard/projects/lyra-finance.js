@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { useAccount } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -22,6 +24,7 @@ import Drawer from 'src/scrap/components/drawer';
 import DepositStepper from 'src/scrap/components/stepper/deposit';
 import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
 import lyraFinance from 'public/defi/lyra-finance.png';
+import contracts from 'src/scrap/contracts';
 
 const apps = [
   {
@@ -102,8 +105,9 @@ const drawerContents = {
 };
 
 const LyraFinance = () => {
-  const [drawer, setDrawer]: any = useState({ ...drawerDefaults });
-
+  const { isLoading, address, balances } = useSelector(({ user }) => user);
+  const dispatch = useDispatch();
+  const [drawer, setDrawer] = useState({ ...drawerDefaults });
   const openDrawer = ({ title, contentKey }) => {
     return setDrawer({
       ...drawerDefaults,
@@ -113,7 +117,6 @@ const LyraFinance = () => {
       contents: drawerContents[contentKey],
     });
   };
-
   const closeDrawer = () => {
     return setDrawer({ ...drawerDefaults });
   };

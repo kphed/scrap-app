@@ -67,7 +67,7 @@ export const getSections = () => [
     items: [
       {
         title: 'Lyra Finance',
-        path: '/dashboard/protocols/lyra-finance',
+        path: '/dashboard/projects/lyra-finance',
         icon: null,
       },
     ],

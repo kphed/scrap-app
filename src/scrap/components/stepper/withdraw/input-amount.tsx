@@ -1,6 +1,6 @@
 import StepperInput from '../input';
 
-const InputAmount = ({ onNext }) => {
+const InputAmount = ({ onBack, onNext }) => {
   return (
     <StepperInput
       text="How much do you want to redeem?"

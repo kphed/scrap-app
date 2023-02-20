@@ -21,8 +21,8 @@ import { SplashScreen } from 'components/splash-screen';
 import { Toaster } from 'components/toaster';
 import { SettingsConsumer, SettingsProvider } from 'contexts/settings-context';
 import { createEmotionCache } from 'utils/create-emotion-cache';
-import { store } from '../store';
 import { createTheme } from '../theme';
+import store from 'src/scrap/store';
 
 const clientSideEmotionCache = createEmotionCache();
 
