@@ -1,6 +1,6 @@
 import '@rainbow-me/rainbowkit/styles.css';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { Provider as ReduxProvider } from 'react-redux';
 import { CacheProvider } from '@emotion/react';
@@ -23,6 +23,9 @@ import { SettingsConsumer, SettingsProvider } from 'contexts/settings-context';
 import { createEmotionCache } from 'utils/create-emotion-cache';
 import { createTheme } from '../theme';
 import store from 'src/scrap/store';
+import contracts from 'src/scrap/contracts';
+
+contracts.INIT_BASE();
 
 const clientSideEmotionCache = createEmotionCache();
 

@@ -47,6 +47,7 @@ const NEW_CONTRACT = ({ ADDRESS, ABI }) => {
 
 const INIT_LYRA_FINANCE = () => {
   if (!BASE.INITIALIZED) {
+    console.log('NOT INITIALIZED');
     INIT_BASE();
   }
 
@@ -61,11 +62,11 @@ const INIT_LYRA_FINANCE = () => {
     LYRA_FINANCE.STK_LYRA_TOKEN.CONTRACT = STK_LYRA_TOKEN;
     LYRA_FINANCE.VAULT.CONTRACT = VAULT;
     LYRA_FINANCE.LYRA_TOKEN.METHODS = {
-      ALLOWANCE: ALLOWANCE(LYRA_TOKEN),
+      ALLOWANCE: ALLOWANCE(LYRA_TOKEN, LYRA_FINANCE.VAULT.ADDRESS),
       BALANCE_OF: BALANCE_OF(LYRA_TOKEN),
     };
     LYRA_FINANCE.STK_LYRA_TOKEN.METHODS = {
-      ALLOWANCE: ALLOWANCE(STK_LYRA_TOKEN),
+      ALLOWANCE: ALLOWANCE(STK_LYRA_TOKEN, LYRA_FINANCE.VAULT.ADDRESS),
       BALANCE_OF: BALANCE_OF(STK_LYRA_TOKEN),
     };
   }
@@ -73,22 +74,14 @@ const INIT_LYRA_FINANCE = () => {
   return LYRA_FINANCE;
 };
 
-const ALLOWANCE = (contract) => async (user, spender) => {
+const ALLOWANCE = (contract, spender) => async (user) => {
   if (!BASE.INITIALIZED) {
     throw new Error('Contracts not initialized');
   }
 
-  try {
-    const symbol = await contract.symbol();
-    const allowance = await contract.allowance(user, spender);
+  const allowance = await contract.allowance(user, spender);
 
-    return {
-      symbol,
-      allowance: new BigNumber(allowance.toString()),
-    };
-  } catch (err) {
-    throw err;
-  }
+  return new BigNumber(allowance.toString());
 };
 
 const BALANCE_OF = (contract) => async (user) => {
@@ -96,20 +89,12 @@ const BALANCE_OF = (contract) => async (user) => {
     throw new Error('Contracts not initialized');
   }
 
-  try {
-    const symbol = await contract.symbol();
-    const balance = await contract.balanceOf(user);
+  const balance = await contract.balanceOf(user);
 
-    return {
-      symbol,
-      balance: new BigNumber(balance.toString()),
-    };
-  } catch (err) {
-    throw err;
-  }
+  return new BigNumber(balance.toString());
 };
 
-module.exports = {
+export default {
   INIT_BASE,
   INIT_LYRA_FINANCE,
 };

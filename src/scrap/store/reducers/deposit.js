@@ -4,6 +4,8 @@ const initialState = {
   isLoading: false,
   token: null,
   amount: 0,
+  amountError: '',
+  balances: {},
 };
 
 const reducers = {
@@ -18,6 +20,17 @@ const reducers = {
   setAmount: (state, action) => ({
     ...state,
     amount: action.payload,
+  }),
+  setBalance: (state, action) => ({
+    ...state,
+    balances: {
+      ...state.balances,
+      [action.payload.token]: action.payload.balance,
+    },
+  }),
+  setAmountError: (state, action) => ({
+    ...state,
+    amountError: action.payload,
   }),
 };
 
