@@ -9,7 +9,7 @@ import {
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import { Scrollbar } from 'components/scrollbar';
 import drawerSlice from 'src/scrap/store/reducers/drawer';
-import DepositStepper from 'src/scrap/components/stepper/deposit';
+import DepositStepper from './deposit';
 import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
 
 const DrawerContents = ({ project, app, action }) => {

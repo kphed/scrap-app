@@ -18,3 +18,20 @@ export const contents = {
     },
   },
 };
+
+export const depositContents = {
+  lyraFinance: {
+    apps: {
+      roboVault: {
+        actions: {
+          deposit: {
+            tokens: ['stkLYRA', 'LYRA'],
+          },
+        },
+      },
+    },
+  },
+};
+
+export const getDepositTokens = (project, app) =>
+  depositContents[project].apps[app].actions.deposit.tokens;

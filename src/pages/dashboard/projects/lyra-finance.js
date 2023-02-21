@@ -22,8 +22,6 @@ import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
 import AppCard from 'src/scrap/components/card/app-card';
 import PoolCard from 'src/scrap/components/card/pool-card';
 import Drawer from 'src/scrap/components/drawer';
-import DepositStepper from 'src/scrap/components/stepper/deposit';
-import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
 import lyraFinance from 'public/defi/lyra-finance.png';
 import contracts from 'src/scrap/contracts';
 

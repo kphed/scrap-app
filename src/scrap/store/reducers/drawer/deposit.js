@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
+  activeStep: 0,
   tokenIndex: 0,
   amount: '0',
   balance: '0',
@@ -8,6 +9,10 @@ const initialState = {
 };
 
 const reducers = {
+  setActiveStep: (state, action) => ({
+    ...state,
+    activeStep: action.payload,
+  }),
   setTokenIndex: (state, action) => ({
     ...state,
     tokenIndex: action.payload,

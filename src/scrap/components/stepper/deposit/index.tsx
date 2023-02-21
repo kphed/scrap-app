@@ -6,6 +6,7 @@ import SelectToken from './select-token';
 import InputAmount from './input-amount';
 import Approve from './approve';
 import ConfirmDeposit from './confirm-deposit';
+import { depositContents } from 'src/scrap/data/drawer';
 
 const steps = [
   {
