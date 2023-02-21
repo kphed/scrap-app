@@ -1,8 +1,13 @@
 import { useSelector, useDispatch } from 'react-redux';
-import { useAccount, useBalance } from 'wagmi';
+import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
-import { getDepositTokens, validateAmount } from 'src/scrap/data/drawer';
+import {
+  ALLOWANCE_PARAMS,
+  getDepositTokens,
+  validateAmount,
+  needsApproval,
+} from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import SelectorOption from './options/selector';
@@ -13,6 +18,7 @@ import ConfirmationOption from './options/confirmation';
 const {
   setTokenIndex,
   setAmount,
+  setActiveStep,
   incrementActiveStep,
   decrementActiveStep,
   setErrorMsg,
@@ -41,6 +47,13 @@ const Deposit = ({ project, app }) => {
     if (errorMsg) return dispatch(setErrorMsg(''));
   };
 
+  const { data: allowance } = useContractRead({
+    address: tokens[tokenIndex].address,
+    abi: ALLOWANCE_PARAMS.ERC20_ABI,
+    args: [address, ALLOWANCE_PARAMS.VAULT_ADDRESS],
+    functionName: 'allowance',
+  });
+
   const steps = [
     {
       title: 'SELECT TOKEN',
@@ -64,13 +77,20 @@ const Deposit = ({ project, app }) => {
           inputValue={amount}
           inputOnChange={inputOnChange}
           inputOnClick={inputOnClick}
-          formHelperText={`Balance: ${balance.formatted} ${tokenSymbol}`}
+          formHelperText={`Balance: ${
+            balance ? balance.formatted : '0'
+          } ${tokenSymbol}`}
           onBack={onBack}
           onNext={() => {
             const _errorMsg = validateAmount(amount, balance.value);
 
             if (_errorMsg) {
               return dispatch(setErrorMsg(_errorMsg));
+            }
+
+            // Skip approval step if allowance is sufficient
+            if (!needsApproval(amount, allowance)) {
+              return dispatch(setActiveStep(activeStep + 2));
             }
 
             onNext();

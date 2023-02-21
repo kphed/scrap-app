@@ -1,10 +1,16 @@
 import { BigNumber } from 'bignumber.js';
+import ERC20_ABI from 'src/scrap/contracts/abi/erc20.json';
 import { LYRA_FINANCE } from 'src/scrap/contracts';
 
 export const DEPOSIT_INPUT_ERRORS = {
   INVALID_AMOUNT: 'Amount is invalid',
   ZERO_AMOUNT: 'Amount cannot be zero',
   INSUFFICIENT_BALANCE: 'Amount exceeds balance',
+};
+
+export const ALLOWANCE_PARAMS = {
+  ERC20_ABI,
+  VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
 };
 
 export const contents = {
@@ -69,4 +75,11 @@ export const validateAmount = (amount, balance) => {
   }
 
   return amountError;
+};
+
+export const needsApproval = (amount, allowance) => {
+  const amountBN = new BigNumber(amount).multipliedBy('1e18');
+  const allowanceBN = new BigNumber(allowance.toString());
+
+  return amountBN.isGreaterThan(allowanceBN);
 };
