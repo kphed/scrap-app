@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useState } from 'react';
 import { useAccount } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
@@ -24,7 +23,6 @@ import Drawer from 'src/scrap/components/drawer';
 import DepositStepper from 'src/scrap/components/stepper/deposit';
 import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
 import lyraFinance from 'public/defi/lyra-finance.png';
-import contracts from 'src/scrap/contracts';
 
 const apps = [
   {
@@ -105,8 +103,7 @@ const drawerContents = {
 };
 
 const LyraFinance = () => {
-  const { isLoading, address, balances } = useSelector(({ user }) => user);
-  const dispatch = useDispatch();
+  const { address } = useAccount();
   const [drawer, setDrawer] = useState({ ...drawerDefaults });
   const openDrawer = ({ title, contentKey }) => {
     return setDrawer({
@@ -195,12 +192,27 @@ const LyraFinance = () => {
           >
             <AppCard
               app={apps[0]}
-              appActions={{
-                deposit: () =>
-                  openDrawer({ title: 'Deposit', contentKey: 'deposit' }),
-                withdraw: () =>
-                  openDrawer({ title: 'Withdraw', contentKey: 'withdraw' }),
-              }}
+              appActions={[
+                {
+                  action: () =>
+                    openDrawer({ title: 'Deposit', contentKey: 'deposit' }),
+                  text: 'Deposit',
+                  color: 'primary',
+                  variant: 'contained',
+                  disabled: !address,
+                },
+                {
+                  action: () =>
+                    openDrawer({
+                      title: 'Withdraw',
+                      contentKey: 'withdraw',
+                    }),
+                  text: 'Withdraw',
+                  color: 'primary',
+                  variant: 'outlined',
+                  disabled: !address,
+                },
+              ]}
             />
             <PoolCard app={apps[1]} />
           </Stack>

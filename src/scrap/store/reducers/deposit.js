@@ -6,6 +6,7 @@ const initialState = {
   amount: '0',
   amountError: '',
   balances: {},
+  allowances: {},
 };
 
 const reducers = {
@@ -26,6 +27,13 @@ const reducers = {
     balances: {
       ...state.balances,
       [action.payload.token]: action.payload.balance,
+    },
+  }),
+  setAllowance: (state, action) => ({
+    ...state,
+    allowances: {
+      ...state.allowances,
+      [action.payload.token]: action.payload.allowance,
     },
   }),
   setAmountError: (state, action) => ({

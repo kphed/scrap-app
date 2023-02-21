@@ -2,32 +2,32 @@ import { Button, Stack } from '@mui/material';
 import MainCard from '.';
 import MainCardOptions from './options';
 
+const styles = {
+  button: { borderRadius: 8, width: '108px', height: '42.5px' },
+};
+
 const AppCardButtons = ({ actions }) => (
   <Stack
     direction="row"
     justifyContent="end"
     spacing={1}
   >
-    <Button
-      color="primary"
-      variant="contained"
-      onClick={actions.deposit}
-      style={{ borderRadius: 8, width: '108px', height: '42.5px' }}
-    >
-      Deposit
-    </Button>
-    <Button
-      color="primary"
-      onClick={actions.withdraw}
-      style={{ borderRadius: 8, width: '108px', height: '42.5px' }}
-      variant="outlined"
-    >
-      Withdraw
-    </Button>
+    {actions.map(({ text, color, variant, action, disabled }) => (
+      <Button
+        key={text}
+        color={color}
+        variant={variant}
+        onClick={action}
+        disabled={disabled}
+        style={styles.button}
+      >
+        {text}
+      </Button>
+    ))}
   </Stack>
 );
 
-const AppCard = ({ app, appActions = {} }) => {
+const AppCard = ({ app, appActions = [] }) => {
   return (
     <MainCard
       icon={app.icon}
