@@ -4,8 +4,8 @@ const initialState = {
   activeStep: 0,
   tokenIndex: 0,
   amount: '0',
-  balance: '0',
   allowance: '0',
+  errorMsg: '',
 };
 
 const reducers = {
@@ -21,10 +21,6 @@ const reducers = {
     ...state,
     amount: action.payload,
   }),
-  setBalance: (state, action) => ({
-    ...state,
-    balance: action.payload,
-  }),
   setAllowance: (state, action) => ({
     ...state,
     allowance: action.payload,
@@ -36,6 +32,10 @@ const reducers = {
   decrementActiveStep: (state) => ({
     ...state,
     activeStep: state.activeStep && state.activeStep - 1,
+  }),
+  setErrorMsg: (state, action) => ({
+    ...state,
+    errorMsg: action.payload,
   }),
   clearState: () => ({ ...initialState }),
 };

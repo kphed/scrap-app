@@ -19,7 +19,7 @@ const reducers = {
       action,
     };
   },
-  clearDrawer: () => ({ ...initialState }),
+  clearState: () => ({ ...initialState }),
 };
 
 export default createSlice({

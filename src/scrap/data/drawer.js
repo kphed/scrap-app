@@ -1,3 +1,12 @@
+import { BigNumber } from 'bignumber.js';
+import { LYRA_FINANCE } from 'src/scrap/contracts';
+
+export const DEPOSIT_INPUT_ERRORS = {
+  INVALID_AMOUNT: 'Amount is invalid',
+  ZERO_AMOUNT: 'Amount cannot be zero',
+  INSUFFICIENT_BALANCE: 'Amount exceeds balance',
+};
+
 export const contents = {
   lyraFinance: {
     apps: {
@@ -25,7 +34,16 @@ export const depositContents = {
       roboVault: {
         actions: {
           deposit: {
-            tokens: ['stkLYRA', 'LYRA'],
+            tokens: [
+              {
+                symbol: 'stkLYRA',
+                address: LYRA_FINANCE.STK_LYRA_TOKEN.ADDRESS,
+              },
+              {
+                symbol: 'LYRA',
+                address: LYRA_FINANCE.LYRA_TOKEN.ADDRESS,
+              },
+            ],
           },
         },
       },
@@ -35,3 +53,20 @@ export const depositContents = {
 
 export const getDepositTokens = (project, app) =>
   depositContents[project].apps[app].actions.deposit.tokens;
+
+export const validateAmount = (amount, balance) => {
+  const amountBN = new BigNumber(amount).multipliedBy('1e18');
+  const balanceBN = new BigNumber(balance.toString());
+
+  let amountError = '';
+
+  if (amount === '') {
+    amountError = DEPOSIT_INPUT_ERRORS.INVALID_AMOUNT;
+  } else if (amountBN.isZero()) {
+    amountError = DEPOSIT_INPUT_ERRORS.ZERO_AMOUNT;
+  } else if (balanceBN.isLessThan(amountBN)) {
+    amountError = DEPOSIT_INPUT_ERRORS.INSUFFICIENT_BALANCE;
+  }
+
+  return amountError;
+};

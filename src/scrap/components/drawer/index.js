@@ -38,7 +38,7 @@ const Drawer = () => {
   const { title, description, project, app, action } = useSelector(
     ({ drawer }) => drawer
   );
-  const closeDrawer = () => dispatch(drawerSlice.actions.clearDrawer());
+  const closeDrawer = () => dispatch(drawerSlice.actions.clearState());
 
   return (
     <MuiDrawer
