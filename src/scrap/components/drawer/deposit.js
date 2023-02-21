@@ -4,32 +4,53 @@ import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import { getDepositTokens } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
-import SelectToken from './options/selector';
-import InputAmount from 'src/scrap/components/stepper/deposit/input-amount';
+import SelectorOption from './options/selector';
+import InputOption from './options/input';
 import Approve from 'src/scrap/components/stepper/deposit/approve';
 import ConfirmDeposit from 'src/scrap/components/stepper/deposit/confirm-deposit';
 
+const { setTokenIndex, setAmount, incrementActiveStep, decrementActiveStep } =
+  drawerDepositSlice.actions;
+
 const Deposit = ({ project, app }) => {
-  const { activeStep, tokenIndex } = useSelector(
+  const { activeStep, tokenIndex, amount, balance } = useSelector(
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
   const tokens = getDepositTokens(project, app);
-  const onSelect = (index) =>
-    dispatch(drawerDepositSlice.actions.setTokenIndex(index));
-  const incrementActiveStep = () =>
-    dispatch(drawerDepositSlice.actions.setActiveStep(activeStep + 1));
+  const token = tokens[tokenIndex];
+  const onSelect = (index) => dispatch(setTokenIndex(index));
+  const onNext = () => dispatch(incrementActiveStep());
+  const onBack = () => dispatch(decrementActiveStep());
+  const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
+  const inputOnClick = () => null;
 
   const steps = [
     {
       title: 'SELECT TOKEN',
       component: (
-        <SelectToken
-          selectedOption={tokens[tokenIndex]}
+        <SelectorOption
+          selectedOption={token}
           text="Which token would you like to deposit?"
           options={tokens}
           onSelect={onSelect}
-          onNext={incrementActiveStep}
+          onNext={onNext}
+        />
+      ),
+    },
+    {
+      title: 'INPUT AMOUNT',
+      component: (
+        <InputOption
+          text="How much would you like to deposit?"
+          inputError=""
+          inputLabel="Amount"
+          inputValue={amount}
+          inputOnChange={inputOnChange}
+          inputOnClick={inputOnClick}
+          formHelperText={`Balance: ${balance} ${token}`}
+          onBack={onBack}
+          onNext={onNext}
         />
       ),
     },
