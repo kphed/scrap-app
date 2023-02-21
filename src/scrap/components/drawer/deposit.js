@@ -1,7 +1,8 @@
 import { useSelector, useDispatch } from 'react-redux';
-import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
+import { useBalance } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
-import { getDepositTokens } from 'src/scrap/data/drawer';
+import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
+import { getDepositTokens, validateAmount } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import SelectorOption from './options/selector';
@@ -18,7 +19,7 @@ const Deposit = ({ project, app }) => {
   );
   const dispatch = useDispatch();
   const tokens = getDepositTokens(project, app);
-  const token = tokens[tokenIndex];
+  const tokenSymbol = tokens[tokenIndex].symbol;
   const onSelect = (index) => dispatch(setTokenIndex(index));
   const onNext = () => dispatch(incrementActiveStep());
   const onBack = () => dispatch(decrementActiveStep());
@@ -30,7 +31,7 @@ const Deposit = ({ project, app }) => {
       title: 'SELECT TOKEN',
       component: (
         <SelectorOption
-          selectedOption={token}
+          selectedOption={tokenSymbol}
           text="Which token would you like to deposit?"
           options={tokens}
           onSelect={onSelect}
@@ -43,12 +44,12 @@ const Deposit = ({ project, app }) => {
       component: (
         <InputOption
           text="How much would you like to deposit?"
-          inputError=""
+          inputError={validateAmount(amount, balance)}
           inputLabel="Amount"
           inputValue={amount}
           inputOnChange={inputOnChange}
           inputOnClick={inputOnClick}
-          formHelperText={`Balance: ${balance} ${token}`}
+          formHelperText={`Balance: ${balance} ${tokenSymbol}`}
           onBack={onBack}
           onNext={onNext}
         />
@@ -72,7 +73,7 @@ const Deposit = ({ project, app }) => {
           text="Confirm your deposit details below, then click submit to proceed with
           your deposit."
           leftTitle="Depositing"
-          leftSubtitle={token}
+          leftSubtitle={tokenSymbol}
           leftValue={amount}
           rightTitle="Receiving"
           rightSubtitle="wsLYRA"

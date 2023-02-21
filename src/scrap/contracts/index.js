@@ -7,7 +7,7 @@ const BASE = {
   INITIALIZED: false,
   DEFAULT_PROVIDER: null,
 };
-const LYRA_FINANCE = {
+export const LYRA_FINANCE = {
   INITIALIZED: false,
   LYRA_TOKEN: {
     ABI: ERC20_ABI,
