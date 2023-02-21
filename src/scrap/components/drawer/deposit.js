@@ -6,8 +6,8 @@ import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import SelectorOption from './options/selector';
 import InputOption from './options/input';
-import Approve from 'src/scrap/components/stepper/deposit/approve';
-import ConfirmDeposit from 'src/scrap/components/stepper/deposit/confirm-deposit';
+import ButtonsOption from './options/buttons';
+import ConfirmationOption from './options/confirmation';
 
 const { setTokenIndex, setAmount, incrementActiveStep, decrementActiveStep } =
   drawerDepositSlice.actions;
@@ -51,6 +51,34 @@ const Deposit = ({ project, app }) => {
           formHelperText={`Balance: ${balance} ${token}`}
           onBack={onBack}
           onNext={onNext}
+        />
+      ),
+    },
+    {
+      title: 'APPROVE VAULT',
+      component: (
+        <ButtonsOption
+          text="Enable Robo Vault to deposit your tokens"
+          onBack={onBack}
+          onNext={onNext}
+          onNextText="Approve"
+        />
+      ),
+    },
+    {
+      title: 'CONFIRM DEPOSIT',
+      component: (
+        <ConfirmationOption
+          text="Confirm your deposit details below, then click submit to proceed with
+          your deposit."
+          leftTitle="Depositing"
+          leftSubtitle={token}
+          leftValue={amount}
+          rightTitle="Receiving"
+          rightSubtitle="wsLYRA"
+          rightValue={0}
+          onBack={onBack}
+          onNext={null}
         />
       ),
     },
