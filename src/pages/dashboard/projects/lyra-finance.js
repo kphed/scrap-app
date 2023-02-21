@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useAccount } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
@@ -10,6 +11,7 @@ import {
   Typography,
   Unstable_Grid2 as Grid,
 } from '@mui/material';
+import drawerSlice from 'src/scrap/store/reducers/drawer';
 import { Layout } from 'layouts/dashboard';
 import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
 import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
@@ -23,6 +25,9 @@ import Drawer from 'src/scrap/components/drawer';
 import DepositStepper from 'src/scrap/components/stepper/deposit';
 import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
 import lyraFinance from 'public/defi/lyra-finance.png';
+import contracts from 'src/scrap/contracts';
+
+contracts.INIT_LYRA_FINANCE();
 
 const apps = [
   {
@@ -87,36 +92,10 @@ const apps = [
     ],
   },
 ];
-const drawerDefaults = {
-  title: '',
-  open: false,
-  contents: null,
-};
-const drawerSubtitles = {
-  deposit:
-    'Deposit LYRA or stkLYRA into the Robo Vault and receive wsLYRA (wrapped-staked stkLYRA).',
-  withdraw: 'Withdraw stkLYRA from the Robo Vault by redeeming wsLYRA.',
-};
-const drawerContents = {
-  deposit: <DepositStepper />,
-  withdraw: <WithdrawStepper />,
-};
 
 const LyraFinance = () => {
+  const dispatch = useDispatch();
   const { address } = useAccount();
-  const [drawer, setDrawer] = useState({ ...drawerDefaults });
-  const openDrawer = ({ title, contentKey }) => {
-    return setDrawer({
-      ...drawerDefaults,
-      title,
-      subtitle: drawerSubtitles[contentKey],
-      open: true,
-      contents: drawerContents[contentKey],
-    });
-  };
-  const closeDrawer = () => {
-    return setDrawer({ ...drawerDefaults });
-  };
 
   return (
     <>
@@ -195,7 +174,13 @@ const LyraFinance = () => {
               appActions={[
                 {
                   action: () =>
-                    openDrawer({ title: 'Deposit', contentKey: 'deposit' }),
+                    dispatch(
+                      drawerSlice.actions.setDrawer({
+                        project: 'lyraFinance',
+                        app: 'roboVault',
+                        action: 'deposit',
+                      })
+                    ),
                   text: 'Deposit',
                   color: 'primary',
                   variant: 'contained',
@@ -203,10 +188,13 @@ const LyraFinance = () => {
                 },
                 {
                   action: () =>
-                    openDrawer({
-                      title: 'Withdraw',
-                      contentKey: 'withdraw',
-                    }),
+                    dispatch(
+                      drawerSlice.actions.setDrawer({
+                        project: 'lyraFinance',
+                        app: 'roboVault',
+                        action: 'withdraw',
+                      })
+                    ),
                   text: 'Withdraw',
                   color: 'primary',
                   variant: 'outlined',
@@ -218,13 +206,7 @@ const LyraFinance = () => {
           </Stack>
         </Container>
       </Box>
-      <Drawer
-        open={drawer.open}
-        title={drawer.title}
-        subtitle={drawer.subtitle}
-        contents={drawer.contents}
-        handleClose={closeDrawer}
-      />
+      <Drawer />
     </>
   );
 };

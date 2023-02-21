@@ -26,11 +26,15 @@ const steps = [
   },
 ];
 
-const DepositStepper = () => {
+const DepositStepper = ({ project, app }) => {
   const [activeStep, setActiveStep] = useState(0);
-  const handleNext = useCallback(() => {
+  const handleNext = (step) => {
+    if (typeof step === 'number') {
+      return setActiveStep(step);
+    }
+
     setActiveStep((prevState) => prevState + 1);
-  }, []);
+  };
   const handleBack = useCallback(() => {
     setActiveStep((prevState) => prevState - 1);
   }, []);

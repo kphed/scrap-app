@@ -16,7 +16,7 @@ const steps = [
   },
 ];
 
-const WithdrawStepper = () => {
+const WithdrawStepper = ({ project, app }) => {
   const [activeStep, setActiveStep] = useState(0);
   const handleNext = useCallback(() => {
     setActiveStep((prevState) => prevState + 1);

@@ -13,7 +13,7 @@ import depositSlice from 'src/scrap/store/reducers/deposit';
 import contracts from 'src/scrap/contracts';
 import StepperButtons from '../buttons';
 
-const { STK_LYRA_TOKEN, LYRA_TOKEN } = contracts.INIT_LYRA_FINANCE();
+const { LYRA_TOKEN, STK_LYRA_TOKEN } = contracts.INIT_LYRA_FINANCE();
 const contractMethods = {
   stkLYRA: {
     ALLOWANCE: STK_LYRA_TOKEN.METHODS.ALLOWANCE,
@@ -24,11 +24,12 @@ const contractMethods = {
     BALANCE_OF: STK_LYRA_TOKEN.METHODS.BALANCE_OF,
   },
 };
-const { setAmount, setAmountError, setBalance } = depositSlice.actions;
+const { setAmount, setAmountError, setBalance, setAllowance } =
+  depositSlice.actions;
 
 const InputAmount = ({ onBack, onNext }) => {
   const { address } = useAccount();
-  const { token, amount, balances, amountError } = useSelector(
+  const { token, amount, balances, amountError, allowances } = useSelector(
     ({ deposit }) => deposit
   );
   const dispatch = useDispatch();
@@ -46,6 +47,37 @@ const InputAmount = ({ onBack, onNext }) => {
     }
   }, [balances]);
 
+  useEffect(() => {
+    if (!balances[token]) {
+      contractMethods[token].BALANCE_OF(address).then((balance) =>
+        dispatch(
+          setBalance({
+            token,
+            balance: balance.dividedBy('1e18').toFixed(6),
+          })
+        )
+      );
+    }
+  }, [balances]);
+
+  useEffect(() => {
+    if (
+      balances[token] &&
+      !new BigNumber(balances[token]).isZero() &&
+      amount &&
+      !allowances[token]
+    ) {
+      contractMethods[token].ALLOWANCE(address).then((allowance) =>
+        dispatch(
+          setAllowance({
+            token,
+            allowance: allowance.toFixed(0),
+          })
+        )
+      );
+    }
+  }, [amount]);
+
   return (
     <Stack spacing={3}>
       <div>
@@ -58,7 +90,7 @@ const InputAmount = ({ onBack, onNext }) => {
           fullWidth
           autoComplete="off"
           error={!!amountError}
-          type="tel"
+          type="number"
           label={amountError || 'Deposit amount'}
           value={amount}
           onChange={({ target }) => {
@@ -83,7 +115,17 @@ const InputAmount = ({ onBack, onNext }) => {
             return dispatch(setAmountError('Insufficient balance'));
           }
 
-          onNext();
+          // Determine next step
+          if (
+            allowances[token] &&
+            new BigNumber(allowances[token]).isGreaterThanOrEqualTo(
+              amountBN.multipliedBy('1e18')
+            )
+          ) {
+            return onNext(3);
+          }
+
+          return onNext();
         }}
       />
     </Stack>

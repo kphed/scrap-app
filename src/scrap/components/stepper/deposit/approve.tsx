@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useAccount } from 'wagmi';
-import { Stack, Typography } from '@mui/material';
+import { Stack, Typography, Button, SvgIcon } from '@mui/material';
+import { BigNumber } from 'bignumber.js';
+import ArrowRightIcon from '@untitled-ui/icons-react/build/esm/ArrowRight';
 import contracts from 'src/scrap/contracts';
-import StepperButtons from '../buttons';
+import depositSlice from 'src/scrap/store/reducers/deposit';
 
 const { STK_LYRA_TOKEN, LYRA_TOKEN } = contracts.INIT_LYRA_FINANCE();
 const contractMethods = {
@@ -14,18 +16,12 @@ const contractMethods = {
     ALLOWANCE: LYRA_TOKEN.METHODS.ALLOWANCE,
   },
 };
+const { setAllowance } = depositSlice.actions;
 
 const Approve = ({ onBack, onNext }) => {
-  const { token, amount } = useSelector(({ deposit }) => deposit);
   const { address } = useAccount();
-
-  useEffect(() => {
-    if (address && token) {
-      contractMethods[token].ALLOWANCE(address).then((allowance) => {
-        console.log(allowance);
-      });
-    }
-  }, [address, token]);
+  const { token, amount, allowances } = useSelector(({ deposit }) => deposit);
+  const dispatch = useDispatch();
 
   return (
     <Stack spacing={3}>
@@ -34,10 +30,27 @@ const Approve = ({ onBack, onNext }) => {
           Approve Robo Vault to deposit your tokens
         </Typography>
       </div>
-      <StepperButtons
-        onBack={onBack}
-        onNext={onNext}
-      />
+      <Stack
+        alignItems="center"
+        direction="row"
+        spacing={2}
+      >
+        <Button
+          onClick={onNext}
+          variant="contained"
+          style={{ height: '40px', width: '125px' }}
+        >
+          Approve
+        </Button>
+        {onBack ? (
+          <Button
+            color="inherit"
+            onClick={onBack}
+          >
+            Back
+          </Button>
+        ) : null}
+      </Stack>
     </Stack>
   );
 };
