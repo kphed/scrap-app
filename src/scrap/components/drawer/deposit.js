@@ -72,12 +72,6 @@ const Deposit = ({ project, app }) => {
     write: deposit,
   } = useContractWrite(depositConfig);
 
-  console.log('\n\n');
-  console.log('error', error);
-  console.log('isError', isError);
-  console.log('isSuccess', isSuccess);
-  console.log('\n\n');
-
   // Store
   const onSelect = (index) => dispatch(setTokenIndex(index));
   const onNext = () => dispatch(incrementActiveStep());
@@ -146,7 +140,7 @@ const Deposit = ({ project, app }) => {
       title: 'CONFIRM DEPOSIT',
       component: (
         <ConfirmationOption
-          text="Confirm your deposit details below, then click submit to proceed with
+          text="Confirm the details below, then click submit to proceed with
           your deposit."
           leftTitle="Depositing"
           leftSubtitle={tokenSymbol}
