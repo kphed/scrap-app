@@ -67,6 +67,9 @@
       "scrap/*": [
         "./src/scrap/*"
       ],
+      "icons/*": [
+        "./public/icons/*"
+      ]
     }
   },
   "include": [
