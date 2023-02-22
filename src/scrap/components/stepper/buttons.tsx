@@ -6,6 +6,10 @@ const StepperButtons = ({
   onNext,
   backText = 'Back',
   nextText = 'Continue',
+  backVariant = null,
+  nextVariant = 'contained',
+  backColor = 'inherit',
+  nextColor = 'primary',
   showNextIcon = true,
 }: any) => {
   return (
@@ -14,23 +18,27 @@ const StepperButtons = ({
       direction="row"
       spacing={2}
     >
-      <Button
-        endIcon={
-          showNextIcon ? (
-            <SvgIcon>
-              <ArrowRightIcon />
-            </SvgIcon>
-          ) : null
-        }
-        onClick={onNext}
-        variant="contained"
-        style={{ height: '40px', width: '125px' }}
-      >
-        {nextText}
-      </Button>
+      {onNext ? (
+        <Button
+          endIcon={
+            showNextIcon ? (
+              <SvgIcon>
+                <ArrowRightIcon />
+              </SvgIcon>
+            ) : null
+          }
+          color={nextColor}
+          onClick={onNext}
+          variant={nextVariant}
+          style={{ height: '40px', width: '125px' }}
+        >
+          {nextText}
+        </Button>
+      ) : null}
       {onBack ? (
         <Button
-          color="inherit"
+          color={backColor}
+          variant={backVariant}
           onClick={onBack}
         >
           {backText}

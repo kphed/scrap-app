@@ -1,0 +1,133 @@
+import ErrorIcon from 'icons/error.svg';
+import PendingIcon from 'icons/pending.svg';
+import SuccessIcon from 'icons/confetti.svg';
+import { Avatar, Stack, SvgIcon, Typography } from '@mui/material';
+import StepperButtons from 'src/scrap/components/stepper/buttons';
+
+const interpretErrorCode = (errorCode) => {
+  if (errorCode === 'ACTION_REJECTED') {
+    return 'The transaction was rejected.';
+  }
+};
+
+const TransactionIcon = ({ isError, isSuccess }) => {
+  let icon = <PendingIcon />;
+  let iconBackgroundColor = 'warning.main';
+  let iconColor = 'warning.contrastText';
+  let fontSize = 'medium';
+
+  if (isError) {
+    icon = <ErrorIcon />;
+    iconBackgroundColor = 'error.main';
+    iconColor = 'error.contrastText';
+    fontSize = 'large';
+  } else if (isSuccess) {
+    icon = <SuccessIcon />;
+    iconBackgroundColor = 'success.main';
+    iconColor = 'success.contrastText';
+  }
+
+  return (
+    <Avatar
+      sx={{
+        backgroundColor: iconBackgroundColor,
+        color: iconColor,
+        height: 50,
+        width: 50,
+      }}
+    >
+      <SvgIcon fontSize={fontSize}>{icon}</SvgIcon>
+    </Avatar>
+  );
+};
+
+const TransactionTitle = ({ isError, isSuccess }) => {
+  let text = 'Pending';
+
+  if (isError) {
+    text = 'Error';
+  } else if (isSuccess) {
+    text = 'Success';
+  }
+
+  return (
+    <Typography
+      variant="h6"
+      sx={{ mt: 2 }}
+    >
+      {text}
+    </Typography>
+  );
+};
+
+const TransactionSubtitle = ({ isError, isSuccess, errorMsg }) => {
+  let text = 'Please confirm in your wallet.';
+
+  if (isError) {
+    text = errorMsg;
+  } else if (isSuccess) {
+    text = 'Your deposit was successful!';
+  }
+
+  return (
+    <Typography
+      color="text.secondary"
+      variant="body2"
+    >
+      {text}
+    </Typography>
+  );
+};
+
+const TransactionOption = ({
+  data,
+  error,
+  isError,
+  isSuccess,
+  onBack,
+  onNext,
+}) => {
+  if (isError) {
+    console.log('ERROR\n');
+    console.log(error.cause.code);
+    console.log('ERROR\n');
+  } else if (isSuccess) {
+    console.log('SUCCESS\n');
+    console.log(JSON.stringify(data));
+    console.log(data);
+    console.log('SUCCESS\n');
+  }
+
+  return (
+    <Stack spacing={2}>
+      <TransactionIcon
+        isError={isError}
+        isSuccess={isSuccess}
+      />
+      <TransactionTitle
+        isError={isError}
+        isSuccess={isSuccess}
+      />
+      <TransactionSubtitle
+        isError={isError}
+        isSuccess={isSuccess}
+        errorMsg={error && interpretErrorCode(error.cause.code)}
+      />
+      {data ? (
+        <StepperButtons
+          onNext={onNext}
+          showNextIcon={false}
+          nextText="Details"
+        />
+      ) : (
+        <StepperButtons
+          onBack={onBack}
+          backVariant="outlined"
+          backColor="primary"
+        />
+      )}
+    </Stack>
+  );
+};
+
+export default TransactionOption;

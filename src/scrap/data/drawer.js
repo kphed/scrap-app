@@ -1,5 +1,6 @@
 import { BigNumber } from 'bignumber.js';
 import ERC20_ABI from 'src/scrap/contracts/abi/erc20.json';
+import VAULT_ABI from 'src/scrap/contracts/abi/vault.json';
 import { LYRA_FINANCE } from 'src/scrap/contracts';
 
 export const DEPOSIT_INPUT_ERRORS = {
@@ -10,6 +11,11 @@ export const DEPOSIT_INPUT_ERRORS = {
 
 export const ALLOWANCE_PARAMS = {
   ERC20_ABI,
+  VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
+};
+
+export const DEPOSIT_PARAMS = {
+  VAULT_ABI,
   VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
 };
 
@@ -44,10 +50,12 @@ export const depositContents = {
               {
                 symbol: 'stkLYRA',
                 address: LYRA_FINANCE.STK_LYRA_TOKEN.ADDRESS,
+                depositFunctionName: 'deposit',
               },
               {
                 symbol: 'LYRA',
                 address: LYRA_FINANCE.LYRA_TOKEN.ADDRESS,
+                depositFunctionName: 'depositLYRA',
               },
             ],
           },
@@ -82,4 +90,8 @@ export const needsApproval = (amount, allowance) => {
   const allowanceBN = new BigNumber(allowance.toString());
 
   return amountBN.isGreaterThan(allowanceBN);
+};
+
+export const formatAmount = (amount) => {
+  return new BigNumber(amount).multipliedBy('1e18').toFixed(0);
 };

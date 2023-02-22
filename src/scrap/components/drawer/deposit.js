@@ -1,12 +1,20 @@
 import { useSelector, useDispatch } from 'react-redux';
-import { useAccount, useBalance, useContractRead } from 'wagmi';
+import {
+  useAccount,
+  useBalance,
+  useContractRead,
+  usePrepareContractWrite,
+  useContractWrite,
+} from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
 import {
   ALLOWANCE_PARAMS,
+  DEPOSIT_PARAMS,
   getDepositTokens,
   validateAmount,
   needsApproval,
+  formatAmount,
 } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
@@ -14,6 +22,7 @@ import SelectorOption from './options/selector';
 import InputOption from './options/input';
 import ButtonsOption from './options/buttons';
 import ConfirmationOption from './options/confirmation';
+import TransactionOption from './options/transaction';
 
 const {
   setTokenIndex,
@@ -30,15 +39,46 @@ const Deposit = ({ project, app }) => {
   );
   const dispatch = useDispatch();
   const tokens = getDepositTokens(project, app);
-  const tokenSymbol = tokens[tokenIndex].symbol;
+  const {
+    symbol: tokenSymbol,
+    address: tokenAddress,
+    depositFunctionName,
+  } = tokens[tokenIndex];
+
+  // Wagmi
   const { address } = useAccount();
   const { data: balance } = useBalance({
     address,
-    token: tokens[tokenIndex].address,
+    token: tokenAddress,
     watch: true,
-    cacheTime: 10000,
-    staleTime: 10000,
   });
+  const { data: allowance } = useContractRead({
+    address: tokenAddress,
+    abi: ALLOWANCE_PARAMS.ERC20_ABI,
+    args: [address, ALLOWANCE_PARAMS.VAULT_ADDRESS],
+    functionName: 'allowance',
+  });
+  const { config: depositConfig } = usePrepareContractWrite({
+    address: DEPOSIT_PARAMS.VAULT_ADDRESS,
+    abi: DEPOSIT_PARAMS.VAULT_ABI,
+    functionName: depositFunctionName,
+    args: [formatAmount(amount), address],
+  });
+  const {
+    data,
+    error,
+    isError,
+    isSuccess,
+    write: deposit,
+  } = useContractWrite(depositConfig);
+
+  console.log('\n\n');
+  console.log('error', error);
+  console.log('isError', isError);
+  console.log('isSuccess', isSuccess);
+  console.log('\n\n');
+
+  // Store
   const onSelect = (index) => dispatch(setTokenIndex(index));
   const onNext = () => dispatch(incrementActiveStep());
   const onBack = () => dispatch(decrementActiveStep());
@@ -46,13 +86,6 @@ const Deposit = ({ project, app }) => {
   const inputOnClick = () => {
     if (errorMsg) return dispatch(setErrorMsg(''));
   };
-
-  const { data: allowance } = useContractRead({
-    address: tokens[tokenIndex].address,
-    abi: ALLOWANCE_PARAMS.ERC20_ABI,
-    args: [address, ALLOWANCE_PARAMS.VAULT_ADDRESS],
-    functionName: 'allowance',
-  });
 
   const steps = [
     {
@@ -122,7 +155,23 @@ const Deposit = ({ project, app }) => {
           rightSubtitle="wsLYRA"
           rightValue={0}
           onBack={onBack}
-          onNext={null}
+          onNext={() => {
+            deposit();
+            onNext();
+          }}
+        />
+      ),
+    },
+    {
+      title: 'TRANSACTION DETAILS',
+      component: (
+        <TransactionOption
+          data={data}
+          error={error}
+          isError={isError}
+          isSuccess={isSuccess}
+          onBack={onBack}
+          onNext={deposit}
         />
       ),
     },
