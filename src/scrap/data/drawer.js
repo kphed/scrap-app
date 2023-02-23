@@ -100,23 +100,6 @@ export const formatReceive = (receive) => {
   return new BigNumber(receive).dividedBy('1e18').toFixed(4);
 };
 
-export const contractCallStatic = async (
-  contract,
-  functionName,
-  args,
-  userAddress
-) => {
-  const result = await contract.callStatic[functionName](...args, {
-    from: userAddress,
-  });
-
-  console.log('\n');
-  console.log('RESULT', result);
-  console.log('\n');
-
-  return result;
-};
-
 export const callStaticDepositLYRA = (amount, user) => {
   if (!LYRA_FINANCE.VAULT.CONTRACT) {
     INIT_LYRA_FINANCE();
