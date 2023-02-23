@@ -1,7 +1,7 @@
 import { BigNumber } from 'bignumber.js';
 import ERC20_ABI from 'src/scrap/contracts/abi/erc20.json';
 import VAULT_ABI from 'src/scrap/contracts/abi/vault.json';
-import { LYRA_FINANCE } from 'src/scrap/contracts';
+import { LYRA_FINANCE, INIT_LYRA_FINANCE } from 'src/scrap/contracts';
 
 export const DEPOSIT_INPUT_ERRORS = {
   INVALID_AMOUNT: 'Amount is invalid',
@@ -119,9 +119,7 @@ export const contractCallStatic = async (
 
 export const callStaticDepositLYRA = (amount, user) => {
   if (!LYRA_FINANCE.VAULT.CONTRACT) {
-    console.log('NOT INITIALIZED');
-
-    return;
+    INIT_LYRA_FINANCE();
   }
 
   return LYRA_FINANCE.VAULT.CONTRACT.callStatic.depositLYRA(amount, user, {
@@ -131,9 +129,7 @@ export const callStaticDepositLYRA = (amount, user) => {
 
 export const callStaticDepositStkLYRA = (amount, user) => {
   if (!LYRA_FINANCE.VAULT.CONTRACT) {
-    console.log('NOT INITIALIZED');
-
-    return;
+    INIT_LYRA_FINANCE();
   }
 
   return LYRA_FINANCE.VAULT.CONTRACT.callStatic.deposit(amount, user, {
