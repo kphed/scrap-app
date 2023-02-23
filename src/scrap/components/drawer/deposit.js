@@ -11,7 +11,7 @@ import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
 import {
   ALLOWANCE_PARAMS,
-  DEPOSIT_PARAMS,
+  VAULT_PARAMS,
   getDepositTokens,
   validateAmount,
   needsApproval,
@@ -64,8 +64,8 @@ const Deposit = ({ project, app }) => {
     functionName: 'allowance',
   });
   const { config: depositConfig } = usePrepareContractWrite({
-    address: DEPOSIT_PARAMS.VAULT_ADDRESS,
-    abi: DEPOSIT_PARAMS.VAULT_ABI,
+    address: VAULT_PARAMS.VAULT_ADDRESS,
+    abi: VAULT_PARAMS.VAULT_ABI,
     functionName: depositFunctionName,
     args: [formatAmount(amount), address],
   });

@@ -14,7 +14,7 @@ export const ALLOWANCE_PARAMS = {
   VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
 };
 
-export const DEPOSIT_PARAMS = {
+export const VAULT_PARAMS = {
   VAULT_ABI,
   VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
 };
@@ -59,6 +59,15 @@ export const depositContents = {
               },
             ],
           },
+          redeem: {
+            tokens: [
+              {
+                symbol: 'wsLYRA',
+                address: LYRA_FINANCE.VAULT.ADDRESS,
+                redeemFunctionName: 'redeem',
+              },
+            ],
+          },
         },
       },
     },
@@ -67,6 +76,9 @@ export const depositContents = {
 
 export const getDepositTokens = (project, app) =>
   depositContents[project].apps[app].actions.deposit.tokens;
+
+export const getRedeemTokens = (project, app) =>
+  depositContents[project].apps[app].actions.redeem.tokens;
 
 export const validateAmount = (amount, balance) => {
   const amountBN = new BigNumber(amount).multipliedBy('1e18');
@@ -116,6 +128,18 @@ export const callStaticDepositStkLYRA = (amount, user) => {
   }
 
   return LYRA_FINANCE.VAULT.CONTRACT.callStatic.deposit(amount, user, {
+    from: user,
+  });
+};
+
+export const callStaticRedeemWsLYRA = (amount, user) => {
+  if (!LYRA_FINANCE.VAULT.CONTRACT) {
+    INIT_LYRA_FINANCE();
+  }
+
+  console.log('CALLING THIS', amount);
+
+  return LYRA_FINANCE.VAULT.CONTRACT.callStatic.redeem(amount, user, user, {
     from: user,
   });
 };

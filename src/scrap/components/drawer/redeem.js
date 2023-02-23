@@ -3,52 +3,43 @@ import { useSelector, useDispatch } from 'react-redux';
 import {
   useAccount,
   useBalance,
-  useContractRead,
   usePrepareContractWrite,
   useContractWrite,
 } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
-import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
+import drawerRedeemSlice from 'src/scrap/store/reducers/drawer/redeem';
 import {
-  ALLOWANCE_PARAMS,
-  DEPOSIT_PARAMS,
-  getDepositTokens,
+  VAULT_PARAMS,
+  getRedeemTokens,
   validateAmount,
-  needsApproval,
   formatAmount,
   formatReceive,
-  callStaticDepositLYRA,
-  callStaticDepositStkLYRA,
+  callStaticRedeemWsLYRA,
 } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
-import SelectorOption from './options/selector';
 import InputOption from './options/input';
-import ButtonsOption from './options/buttons';
 import ConfirmationOption from './options/confirmation';
 import TransactionOption from './options/transaction';
 
 const {
-  setTokenIndex,
   setAmount,
   setReceive,
-  setActiveStep,
   incrementActiveStep,
   decrementActiveStep,
   setErrorMsg,
-} = drawerDepositSlice.actions;
+} = drawerRedeemSlice.actions;
 
 const Redeem = ({ project, app }) => {
-  const { activeStep, tokenIndex, amount, receive, errorMsg } = useSelector(
-    ({ drawerDeposit }) => drawerDeposit
+  const { activeStep, amount, receive, errorMsg } = useSelector(
+    ({ drawerRedeem }) => drawerRedeem
   );
   const dispatch = useDispatch();
-  const tokens = getDepositTokens(project, app);
   const {
     symbol: tokenSymbol,
     address: tokenAddress,
-    depositFunctionName,
-  } = tokens[tokenIndex];
+    redeemFunctionName,
+  } = getRedeemTokens(project, app)[0];
 
   // Wagmi
   const { address } = useAccount();
@@ -57,17 +48,11 @@ const Redeem = ({ project, app }) => {
     token: tokenAddress,
     watch: true,
   });
-  const { data: allowance } = useContractRead({
-    address: tokenAddress,
-    abi: ALLOWANCE_PARAMS.ERC20_ABI,
-    args: [address, ALLOWANCE_PARAMS.VAULT_ADDRESS],
-    functionName: 'allowance',
-  });
-  const { config: depositConfig } = usePrepareContractWrite({
-    address: DEPOSIT_PARAMS.VAULT_ADDRESS,
-    abi: DEPOSIT_PARAMS.VAULT_ABI,
-    functionName: depositFunctionName,
-    args: [formatAmount(amount), address],
+  const { config: redeemConfig } = usePrepareContractWrite({
+    address: VAULT_PARAMS.VAULT_ADDRESS,
+    abi: VAULT_PARAMS.VAULT_ABI,
+    functionName: redeemFunctionName,
+    args: [formatAmount(amount), address, address],
   });
   const {
     data,
@@ -75,10 +60,9 @@ const Redeem = ({ project, app }) => {
     isError,
     isSuccess,
     write: deposit,
-  } = useContractWrite(depositConfig);
+  } = useContractWrite(redeemConfig);
 
   // Store
-  const onSelect = (index) => dispatch(setTokenIndex(index));
   const onNext = () => dispatch(incrementActiveStep());
   const onBack = () => dispatch(decrementActiveStep());
   const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
@@ -87,18 +71,12 @@ const Redeem = ({ project, app }) => {
   };
 
   useEffect(() => {
-    if (address && activeStep === 1 && amount !== '0') {
+    if (address && activeStep === 0 && amount !== '0') {
       const formattedAmount = formatAmount(amount);
 
-      if (tokenSymbol === 'LYRA') {
-        callStaticDepositLYRA(formattedAmount, address).then((shares) =>
-          dispatch(setReceive(shares.toString()))
-        );
-      } else {
-        callStaticDepositStkLYRA(formattedAmount, address).then((shares) =>
-          dispatch(setReceive(shares.toString()))
-        );
-      }
+      callStaticRedeemWsLYRA(formattedAmount, address).then((assets) =>
+        dispatch(setReceive(assets.toString()))
+      );
     }
   }, [address, activeStep, amount, receive]);
 
@@ -124,27 +102,22 @@ const Redeem = ({ project, app }) => {
               return dispatch(setErrorMsg(_errorMsg));
             }
 
-            // Skip approval step if allowance is sufficient
-            if (!needsApproval(amount, allowance)) {
-              return dispatch(setActiveStep(activeStep + 2));
-            }
-
             onNext();
           }}
         />
       ),
     },
     {
-      title: 'CONFIRM WITHDRAW',
+      title: 'CONFIRM REDEMPTION',
       component: (
         <ConfirmationOption
           text="Confirm the details below, then click submit to proceed with
-          your deposit."
-          leftTitle="Depositing"
+          your redemption."
+          leftTitle="Redeeming"
           leftSubtitle={tokenSymbol}
           leftValue={amount}
           rightTitle="Receiving"
-          rightSubtitle="wsLYRA"
+          rightSubtitle="stkLYRA"
           rightValue={formatReceive(receive)}
           onBack={onBack}
           onNext={() => {
