@@ -6,68 +6,68 @@ import LineChartUp04Icon from '../../icons/untitled-ui/duocolor/line-chart-up-04
 import { paths } from '../../paths';
 
 export const getSections = () => [
-  {
-    items: [
-      {
-        title: 'Overview',
-        path: paths.dashboard.index,
-        icon: (
-          <SvgIcon fontSize="small">
-            <HomeSmileIcon />
-          </SvgIcon>
-        ),
-      },
-      {
-        title: 'Analytics',
-        path: paths.dashboard.analytics,
-        icon: (
-          <SvgIcon fontSize="small">
-            <BarChartSquare02Icon />
-          </SvgIcon>
-        ),
-      },
-      {
-        title: 'E-Commerce',
-        path: paths.dashboard.ecommerce,
-        icon: (
-          <SvgIcon fontSize="small">
-            <LineChartUp04Icon />
-          </SvgIcon>
-        ),
-      },
-      {
-        title: 'Crypto',
-        path: paths.dashboard.crypto,
-        icon: (
-          <SvgIcon fontSize="small">
-            <CurrencyBitcoinCircleIcon />
-          </SvgIcon>
-        ),
-        label: (
-          <Chip
-            color="primary"
-            label="New"
-            size="small"
-          />
-        ),
-      },
-      {
-        title: 'Account',
-        path: paths.dashboard.account,
-        icon: (
-          <SvgIcon fontSize="small">
-            <HomeSmileIcon />
-          </SvgIcon>
-        ),
-      },
-    ],
-  },
+  // {
+  //   items: [
+  //     {
+  //       title: 'Overview',
+  //       path: paths.dashboard.index,
+  //       icon: (
+  //         <SvgIcon fontSize="small">
+  //           <HomeSmileIcon />
+  //         </SvgIcon>
+  //       ),
+  //     },
+  //     {
+  //       title: 'Analytics',
+  //       path: paths.dashboard.analytics,
+  //       icon: (
+  //         <SvgIcon fontSize="small">
+  //           <BarChartSquare02Icon />
+  //         </SvgIcon>
+  //       ),
+  //     },
+  //     {
+  //       title: 'E-Commerce',
+  //       path: paths.dashboard.ecommerce,
+  //       icon: (
+  //         <SvgIcon fontSize="small">
+  //           <LineChartUp04Icon />
+  //         </SvgIcon>
+  //       ),
+  //     },
+  //     {
+  //       title: 'Crypto',
+  //       path: paths.dashboard.crypto,
+  //       icon: (
+  //         <SvgIcon fontSize="small">
+  //           <CurrencyBitcoinCircleIcon />
+  //         </SvgIcon>
+  //       ),
+  //       label: (
+  //         <Chip
+  //           color="primary"
+  //           label="New"
+  //           size="small"
+  //         />
+  //       ),
+  //     },
+  //     {
+  //       title: 'Account',
+  //       path: paths.dashboard.account,
+  //       icon: (
+  //         <SvgIcon fontSize="small">
+  //           <HomeSmileIcon />
+  //         </SvgIcon>
+  //       ),
+  //     },
+  //   ],
+  // },
   {
     subheader: 'Projects',
     items: [
       {
         title: 'Lyra Finance',
-        path: '/dashboard/projects/lyra-finance',
+        path: '/projects/lyra-finance',
         icon: null,
       },
     ],

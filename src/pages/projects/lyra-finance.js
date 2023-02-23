@@ -179,12 +179,14 @@ const LyraFinance = () => {
               <Button
                 color="primary"
                 component={NextLink}
-                href=""
+                href="https://lyra.finance"
+                target="_blank"
+                rel="noopener noreferrer"
                 size="large"
                 sx={{ mt: 3 }}
                 variant="outlined"
               >
-                Get LYRA
+                Learn More
               </Button>
             </Grid>
             <Grid

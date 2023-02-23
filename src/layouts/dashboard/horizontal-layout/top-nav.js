@@ -37,7 +37,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[700],
             '--nav-item-chevron-color': theme.palette.neutral[700],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         } else {
           return {
@@ -56,7 +56,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[400],
             '--nav-item-chevron-color': theme.palette.neutral[400],
-            '--nav-scrollbar-color': theme.palette.neutral[900]
+            '--nav-scrollbar-color': theme.palette.neutral[900],
           };
         }
 
@@ -77,7 +77,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[700],
             '--nav-item-chevron-color': theme.palette.neutral[700],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         } else {
           return {
@@ -96,7 +96,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[400],
             '--nav-item-chevron-color': theme.palette.neutral[400],
-            '--nav-scrollbar-color': theme.palette.neutral[900]
+            '--nav-scrollbar-color': theme.palette.neutral[900],
           };
         }
 
@@ -117,7 +117,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[500],
             '--nav-item-chevron-color': theme.palette.neutral[600],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         } else {
           return {
@@ -135,7 +135,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[500],
             '--nav-item-chevron-color': theme.palette.neutral[600],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         }
 
@@ -164,7 +164,7 @@ export const TopNav = (props) => {
         left: 0,
         position: 'sticky',
         top: 0,
-        zIndex: (theme) => theme.zIndex.appBar
+        zIndex: (theme) => theme.zIndex.appBar,
       }}
     >
       <Stack
@@ -174,7 +174,7 @@ export const TopNav = (props) => {
         spacing={2}
         sx={{
           px: 3,
-          py: 1
+          py: 1,
         }}
       >
         <Stack
@@ -200,7 +200,7 @@ export const TopNav = (props) => {
               display: 'inline-flex',
               height: 40,
               p: '4px',
-              width: 40
+              width: 40,
             }}
           >
             <Logo />
@@ -223,14 +223,14 @@ export const TopNav = (props) => {
           sx={{
             borderTopWidth: 1,
             borderTopStyle: 'solid',
-            borderTopColor: 'var(--nav-divider-color)'
+            borderTopColor: 'var(--nav-divider-color)',
           }}
         >
           <Scrollbar
             sx={{
               '& .simplebar-scrollbar:before': {
-                background: 'var(--nav-scrollbar-color)'
-              }
+                background: 'var(--nav-scrollbar-color)',
+              },
             }}
           >
             <Stack
@@ -240,7 +240,7 @@ export const TopNav = (props) => {
               spacing={1}
               sx={{
                 px: 2,
-                py: 1.5
+                py: 1.5,
               }}
             >
               {sections.map((section, index) => (
@@ -262,5 +262,5 @@ export const TopNav = (props) => {
 TopNav.propTypes = {
   color: PropTypes.oneOf(['blend-in', 'discreet', 'evident']),
   onMobileNav: PropTypes.func,
-  sections: PropTypes.array
+  sections: PropTypes.array,
 };

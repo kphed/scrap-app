@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import File04Icon from '@untitled-ui/icons-react/build/esm/File04';
 import { Box, Button, Drawer, Stack, SvgIcon, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { Logo } from '../../../components/logo';
+import Logo from 'icons/temp-logo.svg';
 import { Scrollbar } from '../../../components/scrollbar';
 import { paths } from '../../../paths';
 import { TenantSwitch } from '../tenant-switch';
@@ -69,17 +69,21 @@ export const SideNav = (props) => {
               component={NextLink}
               href={paths.index}
               sx={{
+                bgcolor: 'primary.main',
                 borderColor: 'var(--nav-logo-border)',
                 borderRadius: 1,
                 borderStyle: 'solid',
                 borderWidth: 1,
                 display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
                 height: 40,
-                p: '4px',
                 width: 40,
               }}
             >
-              <Logo />
+              <SvgIcon sx={{ color: '#FFFFFF' }}>
+                <Logo />
+              </SvgIcon>
             </Box>
             <TenantSwitch sx={{ flexGrow: 1 }} />
           </Stack>
@@ -100,7 +104,7 @@ export const SideNav = (props) => {
               />
             ))}
           </Stack>
-          <Box sx={{ p: 3 }}>
+          {/* <Box sx={{ p: 3 }}>
             <Typography variant="subtitle1">Need help?</Typography>
             <Typography
               color="neutral.400"
@@ -122,7 +126,7 @@ export const SideNav = (props) => {
             >
               Documentation
             </Button>
-          </Box>
+          </Box> */}
         </Stack>
       </Scrollbar>
     </Drawer>
