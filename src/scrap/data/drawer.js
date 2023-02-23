@@ -95,3 +95,48 @@ export const needsApproval = (amount, allowance) => {
 export const formatAmount = (amount) => {
   return new BigNumber(amount).multipliedBy('1e18').toFixed(0);
 };
+
+export const formatReceive = (receive) => {
+  return new BigNumber(receive).dividedBy('1e18').toFixed(4);
+};
+
+export const contractCallStatic = async (
+  contract,
+  functionName,
+  args,
+  userAddress
+) => {
+  const result = await contract.callStatic[functionName](...args, {
+    from: userAddress,
+  });
+
+  console.log('\n');
+  console.log('RESULT', result);
+  console.log('\n');
+
+  return result;
+};
+
+export const callStaticDepositLYRA = (amount, user) => {
+  if (!LYRA_FINANCE.VAULT.CONTRACT) {
+    console.log('NOT INITIALIZED');
+
+    return;
+  }
+
+  return LYRA_FINANCE.VAULT.CONTRACT.callStatic.depositLYRA(amount, user, {
+    from: user,
+  });
+};
+
+export const callStaticDepositStkLYRA = (amount, user) => {
+  if (!LYRA_FINANCE.VAULT.CONTRACT) {
+    console.log('NOT INITIALIZED');
+
+    return;
+  }
+
+  return LYRA_FINANCE.VAULT.CONTRACT.callStatic.deposit(amount, user, {
+    from: user,
+  });
+};
