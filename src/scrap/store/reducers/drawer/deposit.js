@@ -4,6 +4,7 @@ const initialState = {
   activeStep: 0,
   tokenIndex: 0,
   amount: '0',
+  receive: '0',
   allowance: '0',
   errorMsg: '',
 };
@@ -20,6 +21,10 @@ const reducers = {
   setAmount: (state, action) => ({
     ...state,
     amount: action.payload,
+  }),
+  setReceive: (state, action) => ({
+    ...state,
+    receive: action.payload,
   }),
   setAllowance: (state, action) => ({
     ...state,

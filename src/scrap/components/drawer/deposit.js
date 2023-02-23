@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import {
   useAccount,
@@ -15,6 +16,9 @@ import {
   validateAmount,
   needsApproval,
   formatAmount,
+  formatReceive,
+  callStaticDepositLYRA,
+  callStaticDepositStkLYRA,
 } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
@@ -27,6 +31,7 @@ import TransactionOption from './options/transaction';
 const {
   setTokenIndex,
   setAmount,
+  setReceive,
   setActiveStep,
   incrementActiveStep,
   decrementActiveStep,
@@ -34,7 +39,7 @@ const {
 } = drawerDepositSlice.actions;
 
 const Deposit = ({ project, app }) => {
-  const { activeStep, tokenIndex, amount, errorMsg } = useSelector(
+  const { activeStep, tokenIndex, amount, receive, errorMsg } = useSelector(
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
@@ -80,6 +85,22 @@ const Deposit = ({ project, app }) => {
   const inputOnClick = () => {
     if (errorMsg) return dispatch(setErrorMsg(''));
   };
+
+  useEffect(() => {
+    if (address && activeStep === 1 && amount !== '0') {
+      const formattedAmount = formatAmount(amount);
+
+      if (tokenSymbol === 'LYRA') {
+        callStaticDepositLYRA(formattedAmount, address).then((shares) =>
+          dispatch(setReceive(shares.toString()))
+        );
+      } else {
+        callStaticDepositStkLYRA(formattedAmount, address).then((shares) =>
+          dispatch(setReceive(shares.toString()))
+        );
+      }
+    }
+  }, [address, activeStep, amount, receive]);
 
   const steps = [
     {
@@ -147,7 +168,7 @@ const Deposit = ({ project, app }) => {
           leftValue={amount}
           rightTitle="Receiving"
           rightSubtitle="wsLYRA"
-          rightValue={0}
+          rightValue={formatReceive(receive)}
           onBack={onBack}
           onNext={() => {
             deposit();
