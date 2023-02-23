@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import {
   useAccount,
@@ -15,23 +16,30 @@ import {
   validateAmount,
   needsApproval,
   formatAmount,
+  formatReceive,
+  callStaticDepositLYRA,
+  callStaticDepositStkLYRA,
 } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
+import SelectorOption from './options/selector';
 import InputOption from './options/input';
+import ButtonsOption from './options/buttons';
 import ConfirmationOption from './options/confirmation';
 import TransactionOption from './options/transaction';
 
 const {
+  setTokenIndex,
   setAmount,
+  setReceive,
   setActiveStep,
   incrementActiveStep,
   decrementActiveStep,
   setErrorMsg,
 } = drawerDepositSlice.actions;
 
-const Withdraw = ({ project, app }) => {
-  const { activeStep, tokenIndex, amount, errorMsg } = useSelector(
+const Redeem = ({ project, app }) => {
+  const { activeStep, tokenIndex, amount, receive, errorMsg } = useSelector(
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
@@ -69,12 +77,30 @@ const Withdraw = ({ project, app }) => {
     write: deposit,
   } = useContractWrite(depositConfig);
 
+  // Store
+  const onSelect = (index) => dispatch(setTokenIndex(index));
   const onNext = () => dispatch(incrementActiveStep());
   const onBack = () => dispatch(decrementActiveStep());
   const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
   const inputOnClick = () => {
     if (errorMsg) return dispatch(setErrorMsg(''));
   };
+
+  useEffect(() => {
+    if (address && activeStep === 1 && amount !== '0') {
+      const formattedAmount = formatAmount(amount);
+
+      if (tokenSymbol === 'LYRA') {
+        callStaticDepositLYRA(formattedAmount, address).then((shares) =>
+          dispatch(setReceive(shares.toString()))
+        );
+      } else {
+        callStaticDepositStkLYRA(formattedAmount, address).then((shares) =>
+          dispatch(setReceive(shares.toString()))
+        );
+      }
+    }
+  }, [address, activeStep, amount, receive]);
 
   const steps = [
     {
@@ -109,17 +135,17 @@ const Withdraw = ({ project, app }) => {
       ),
     },
     {
-      title: 'CONFIRM REDEMPTION',
+      title: 'CONFIRM WITHDRAW',
       component: (
         <ConfirmationOption
           text="Confirm the details below, then click submit to proceed with
-          your redemption."
-          leftTitle="Redeeming"
-          leftSubtitle="wsLYRA"
+          your deposit."
+          leftTitle="Depositing"
+          leftSubtitle={tokenSymbol}
           leftValue={amount}
           rightTitle="Receiving"
-          rightSubtitle="stkLYRA"
-          rightValue={0}
+          rightSubtitle="wsLYRA"
+          rightValue={formatReceive(receive)}
           onBack={onBack}
           onNext={() => {
             deposit();
@@ -177,4 +203,4 @@ const Withdraw = ({ project, app }) => {
   );
 };
 
-export default Withdraw;
+export default Redeem;

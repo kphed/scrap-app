@@ -36,7 +36,7 @@ const reducers = {
 };
 
 export default createSlice({
-  name: 'drawerWithdraw',
+  name: 'drawerRedeem',
   initialState,
   reducers,
 });

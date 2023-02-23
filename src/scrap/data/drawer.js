@@ -29,10 +29,10 @@ export const contents = {
             description:
               'Deposit LYRA or stkLYRA into the Robo Vault and receive wsLYRA (wrapped-staked stkLYRA).',
           },
-          withdraw: {
-            title: 'Withdraw',
+          redeem: {
+            title: 'Redeem',
             description:
-              'Withdraw stkLYRA from the Robo Vault by redeeming wsLYRA.',
+              'Redeem wsLYRA and receive stkLYRA from the Robo Vault.',
           },
         },
       },

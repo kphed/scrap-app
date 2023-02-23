@@ -10,7 +10,7 @@ import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import { Scrollbar } from 'components/scrollbar';
 import drawerSlice from 'src/scrap/store/reducers/drawer';
 import DepositStepper from './deposit';
-import WithdrawStepper from 'src/scrap/components/stepper/withdraw';
+import RedeemStepper from './redeem';
 
 const DrawerContents = ({ project, app, action }) => {
   switch (action) {
@@ -21,9 +21,9 @@ const DrawerContents = ({ project, app, action }) => {
           app={app}
         />
       );
-    case 'withdraw':
+    case 'redeem':
       return (
-        <WithdrawStepper
+        <RedeemStepper
           project={project}
           app={app}
         />

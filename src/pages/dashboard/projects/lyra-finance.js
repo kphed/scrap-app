@@ -190,10 +190,10 @@ const LyraFinance = () => {
                       drawerSlice.actions.setDrawer({
                         project: 'lyraFinance',
                         app: 'roboVault',
-                        action: 'withdraw',
+                        action: 'redeem',
                       })
                     ),
-                  text: 'Withdraw',
+                  text: 'Redeem',
                   color: 'primary',
                   variant: 'outlined',
                   disabled: !address,
