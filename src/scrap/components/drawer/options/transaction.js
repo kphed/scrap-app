@@ -61,7 +61,7 @@ const TransactionTitle = ({ isError, isSuccess }) => {
 };
 
 const TransactionSubtitle = ({ isError, isSuccess, errorMsg }) => {
-  let text = 'Please confirm in your wallet.';
+  let text = 'Please complete the transaction in your wallet.';
 
   if (isError) {
     text = errorMsg;
