@@ -1,7 +1,9 @@
 import { BigNumber } from 'bignumber.js';
 import ERC20_ABI from 'src/scrap/contracts/abi/erc20.json';
 import VAULT_ABI from 'src/scrap/contracts/abi/vault.json';
-import { LYRA_FINANCE, INIT_LYRA_FINANCE } from 'src/scrap/contracts';
+import contracts from 'src/scrap/contracts';
+
+const { LYRA_FINANCE, INIT_LYRA_FINANCE } = contracts;
 
 export const DEPOSIT_INPUT_ERRORS = {
   INVALID_AMOUNT: 'Amount is invalid',

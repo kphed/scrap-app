@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useAccount } from 'wagmi';
+import { useAccount, useBalance } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -11,6 +10,7 @@ import {
   Typography,
   Unstable_Grid2 as Grid,
 } from '@mui/material';
+import { BigNumber } from 'bignumber.js';
 import drawerSlice from 'src/scrap/store/reducers/drawer';
 import { Layout } from 'layouts/dashboard';
 import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
@@ -25,75 +25,88 @@ import Drawer from 'src/scrap/components/drawer';
 import lyraFinance from 'public/defi/lyra-finance.png';
 import contracts from 'src/scrap/contracts';
 
-contracts.INIT_LYRA_FINANCE();
+const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 
-const apps = [
-  {
-    id: 'ROB-VAU-LYR-001',
-    title: 'ROBO VAULT',
-    description:
-      'Deposit stkLYRA or LYRA into the Robo Vault for wsLYRA, which automatically maximizes your rewards.',
-    icon: '/icons/robo.svg',
-    iconColor: 'success.main',
-    iconHeight: 27.5,
-    iconWidth: 27.5,
-    options: [
-      {
-        id: '560a3dfd48c1602f4ff5d6aca',
-        title: 'Audit Status',
-        subtitle: 'In-Progress',
-        icon: <AnnotationCheckIcon />,
-      },
-      {
-        id: '560a3dfd48c1602f4ff5d6acb',
-        title: 'Reward Rate',
-        subtitle: '4.5% APY',
-        icon: <BarChartSquare02Icon />,
-      },
-      {
-        id: '560a3dfd48c1602f4ff5d6acc',
-        title: 'Total Deposits',
-        subtitle: '52,658 stkLYRA',
-        icon: <HeartIcon />,
-      },
-    ],
-  },
-  {
-    id: 'STA-LIQ-LYR-001',
-    title: 'STAKED LIQUIDITY',
-    description:
-      'Instantly exchange your wsLYRA for LYRA without waiting the 14-day stkLYRA unstaking period.',
-    icon: '/icons/drop.svg',
-    iconColor: 'primary.main',
-    iconHeight: 22.5,
-    iconWidth: 22.5,
-    link: 'https://curve.fi/#/ethereum/pools/factory-crypto-211/swap',
-    options: [
-      {
-        id: '560a3dfd48c1602f4ff5d6aca',
-        title: 'Platform',
-        subtitle: 'Curve Finance',
-        icon: <LiquidityProviderIcon />,
-      },
-      {
-        id: '560a3dfd48c1602f4ff5d6acb',
-        title: 'Pool Tokens',
-        subtitle: '45,250 LYRA / 45,500 wsLYRA',
-        icon: <PoolTokensIcon />,
-      },
-      {
-        id: '560a3dfd48c1602f4ff5d6acc',
-        title: 'Exchange Rate',
-        subtitle: '1 LYRA <=> 0.95 wsLYRA',
-        icon: <ExchangeRateIcon />,
-      },
-    ],
-  },
-];
+INIT_LYRA_FINANCE();
+
+const { STK_LYRA_TOKEN, VAULT } = LYRA_FINANCE;
 
 const LyraFinance = () => {
   const dispatch = useDispatch();
   const { address } = useAccount();
+  const { data: vaultBalance } = useBalance({
+    address: VAULT.ADDRESS,
+    token: STK_LYRA_TOKEN.ADDRESS,
+    watch: true,
+  });
+
+  console.log('vaultBalance', vaultBalance);
+
+  const apps = [
+    {
+      id: 'ROB-VAU-LYR-001',
+      title: 'ROBO VAULT',
+      description:
+        'Deposit stkLYRA or LYRA into the Robo Vault for wsLYRA, which automatically maximizes your rewards.',
+      icon: '/icons/robo.svg',
+      iconColor: 'success.main',
+      iconHeight: 27.5,
+      iconWidth: 27.5,
+      options: [
+        {
+          id: '560a3dfd48c1602f4ff5d6aca',
+          title: 'Audit Status',
+          subtitle: 'In-Progress',
+          icon: <AnnotationCheckIcon />,
+        },
+        {
+          id: '560a3dfd48c1602f4ff5d6acb',
+          title: 'Reward Rate',
+          subtitle: '4.5% APY',
+          icon: <BarChartSquare02Icon />,
+        },
+        {
+          id: '560a3dfd48c1602f4ff5d6acc',
+          title: 'Total Deposits',
+          subtitle: `${new BigNumber(vaultBalance.value.toString())
+            .dividedBy('1e18')
+            .toFormat(0)} stkLYRA`,
+          icon: <HeartIcon />,
+        },
+      ],
+    },
+    {
+      id: 'STA-LIQ-LYR-001',
+      title: 'STAKED LIQUIDITY',
+      description:
+        'Instantly exchange your wsLYRA for LYRA without waiting the 14-day stkLYRA unstaking period.',
+      icon: '/icons/drop.svg',
+      iconColor: 'primary.main',
+      iconHeight: 22.5,
+      iconWidth: 22.5,
+      link: 'https://curve.fi/#/ethereum/pools/factory-crypto-211/swap',
+      options: [
+        {
+          id: '560a3dfd48c1602f4ff5d6aca',
+          title: 'Platform',
+          subtitle: 'Curve Finance',
+          icon: <LiquidityProviderIcon />,
+        },
+        {
+          id: '560a3dfd48c1602f4ff5d6acb',
+          title: 'Pool Tokens',
+          subtitle: '45,250 LYRA / 45,500 wsLYRA',
+          icon: <PoolTokensIcon />,
+        },
+        {
+          id: '560a3dfd48c1602f4ff5d6acc',
+          title: 'Exchange Rate',
+          subtitle: '1 LYRA <=> 0.95 wsLYRA',
+          icon: <ExchangeRateIcon />,
+        },
+      ],
+    },
+  ];
 
   return (
     <>

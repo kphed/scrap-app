@@ -7,7 +7,8 @@ const BASE = {
   INITIALIZED: false,
   DEFAULT_PROVIDER: null,
 };
-export const LYRA_FINANCE = {
+
+const LYRA_FINANCE = {
   INITIALIZED: false,
   LYRA_TOKEN: {
     ABI: ERC20_ABI,
@@ -97,4 +98,5 @@ const BALANCE_OF = (contract) => async (user) => {
 export default {
   INIT_BASE,
   INIT_LYRA_FINANCE,
+  LYRA_FINANCE,
 };
