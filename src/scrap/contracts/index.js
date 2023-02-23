@@ -2,6 +2,7 @@ import { ethers } from 'ethers';
 import { BigNumber } from 'bignumber.js';
 import VAULT_ABI from './abi/vault.json';
 import ERC20_ABI from './abi/erc20.json';
+import CRYPTO_POOL_ABI from './abi/crypto-pool.json';
 
 const BASE = {
   INITIALIZED: false,
@@ -25,6 +26,12 @@ const LYRA_FINANCE = {
   VAULT: {
     ABI: VAULT_ABI,
     ADDRESS: '0x8D8802c567e70ccADAF730263aecc60A91AC163D',
+    CONTRACT: null,
+    METHODS: null,
+  },
+  WS_LYRA_POOL: {
+    ABI: CRYPTO_POOL_ABI,
+    ADDRESS: '0xCa6cF273AB17073248654363Aa00b102540aa5Ea',
     CONTRACT: null,
     METHODS: null,
   },
@@ -62,6 +69,9 @@ const INIT_LYRA_FINANCE = () => {
     LYRA_FINANCE.LYRA_TOKEN.CONTRACT = LYRA_TOKEN;
     LYRA_FINANCE.STK_LYRA_TOKEN.CONTRACT = STK_LYRA_TOKEN;
     LYRA_FINANCE.VAULT.CONTRACT = VAULT;
+    LYRA_FINANCE.WS_LYRA_POOL.CONTRACT = NEW_CONTRACT(
+      LYRA_FINANCE.WS_LYRA_POOL
+    );
     LYRA_FINANCE.LYRA_TOKEN.METHODS = {
       ALLOWANCE: ALLOWANCE(LYRA_TOKEN, LYRA_FINANCE.VAULT.ADDRESS),
       BALANCE_OF: BALANCE_OF(LYRA_TOKEN),

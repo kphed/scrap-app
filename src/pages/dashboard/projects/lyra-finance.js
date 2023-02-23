@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useAccount, useBalance } from 'wagmi';
 import Image from 'next/image';
@@ -24,23 +25,44 @@ import PoolCard from 'src/scrap/components/card/pool-card';
 import Drawer from 'src/scrap/components/drawer';
 import lyraFinance from 'public/defi/lyra-finance.png';
 import contracts from 'src/scrap/contracts';
+import { callStaticExchangeLyraForWsLyra } from 'src/scrap/data/drawer.js';
 
 const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 
 INIT_LYRA_FINANCE();
 
-const { STK_LYRA_TOKEN, VAULT } = LYRA_FINANCE;
+const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } = LYRA_FINANCE;
+
+const formatBalance = (balance) => {
+  return new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
+};
 
 const LyraFinance = () => {
+  const [exchangeRate, setExchangeRate] = useState(0);
   const dispatch = useDispatch();
   const { address } = useAccount();
   const { data: vaultBalance } = useBalance({
     address: VAULT.ADDRESS,
     token: STK_LYRA_TOKEN.ADDRESS,
-    watch: true,
+  });
+  const { data: poolLyraBalance } = useBalance({
+    address: WS_LYRA_POOL.ADDRESS,
+    token: LYRA_TOKEN.ADDRESS,
+  });
+  const { data: poolWsLyraBalance } = useBalance({
+    address: WS_LYRA_POOL.ADDRESS,
+    token: VAULT.ADDRESS,
   });
 
-  console.log('vaultBalance', vaultBalance);
+  useEffect(() => {
+    if (address) {
+      callStaticExchangeLyraForWsLyra(1e18, address).then((data) =>
+        setExchangeRate(
+          new BigNumber(data.toString()).dividedBy('1e18').toFixed(2)
+        )
+      );
+    }
+  }, [address]);
 
   const apps = [
     {
@@ -68,9 +90,9 @@ const LyraFinance = () => {
         {
           id: '560a3dfd48c1602f4ff5d6acc',
           title: 'Total Deposits',
-          subtitle: `${new BigNumber(vaultBalance.value.toString())
-            .dividedBy('1e18')
-            .toFormat(0)} stkLYRA`,
+          subtitle: `${
+            vaultBalance ? formatBalance(vaultBalance.value.toString()) : '0'
+          } stkLYRA`,
           icon: <HeartIcon />,
         },
       ],
@@ -95,13 +117,21 @@ const LyraFinance = () => {
         {
           id: '560a3dfd48c1602f4ff5d6acb',
           title: 'Pool Tokens',
-          subtitle: '45,250 LYRA / 45,500 wsLYRA',
+          subtitle: `${
+            poolLyraBalance
+              ? formatBalance(poolLyraBalance.value.toString())
+              : '0'
+          } LYRA / ${
+            poolWsLyraBalance
+              ? formatBalance(poolWsLyraBalance.value.toString())
+              : '0'
+          } wsLYRA`,
           icon: <PoolTokensIcon />,
         },
         {
           id: '560a3dfd48c1602f4ff5d6acc',
           title: 'Exchange Rate',
-          subtitle: '1 LYRA <=> 0.95 wsLYRA',
+          subtitle: `1 LYRA <=> ${exchangeRate} wsLYRA`,
           icon: <ExchangeRateIcon />,
         },
       ],
