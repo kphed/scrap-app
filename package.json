@@ -5,8 +5,9 @@
   "homepage": "https://devias.io",
   "private": true,
   "scripts": {
+    "clean": "rimraf \"{.next,out,build,.cache}\"",
     "dev": "next",
-    "build": "next build",
+    "build": "yarn clean && next build && next export",
     "start": "next start",
     "export": "next export",
     "build-export": "next build && next export",

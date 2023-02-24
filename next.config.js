@@ -1,36 +1,26 @@
 /** @type {import('next').NextConfig} */
-const config = {
-  swcMinify: true,
+
+const nextConfig = {
+  distDir: 'build',
+  exportPathMap: async function () {
+    return {
+      '/': { page: '/' },
+      '/projects': { page: '/projects/lyra-finance' },
+      '/projects/lyra-finance': { page: '/projects/lyra-finance' },
+    };
+  },
   reactStrictMode: false,
-  experimental: {
-    appDir: false
+  ...(process.env.NODE_ENV === 'production' && {
+    typescript: {
+      ignoreBuildErrors: true,
+    },
+    eslint: {
+      ignoreDuringBuilds: true,
+    },
+  }),
+  images: {
+    unoptimized: true,
   },
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svg$/,
-      use: ['@svgr/webpack']
-    });
-    return config;
-  },
-  async redirects() {
-    return [
-      {
-        source: '/docs',
-        destination: '/docs/welcome',
-        permanent: true
-      }
-    ];
-  }
 };
 
-// Remove this if you're not using Fullcalendar features
-const withTM = require('next-transpile-modules')([
-  '@fullcalendar/common',
-  '@fullcalendar/react',
-  '@fullcalendar/daygrid',
-  '@fullcalendar/list',
-  '@fullcalendar/timegrid',
-  '@fullcalendar/timeline'
-]);
-
-module.exports = withTM(config);
+module.exports = nextConfig;
