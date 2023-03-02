@@ -8,7 +8,6 @@ import { useTheme } from '@mui/material/styles';
 import { Logo } from '../../../components/logo';
 import { Scrollbar } from '../../../components/scrollbar';
 import { paths } from '../../../paths';
-import { TenantSwitch } from '../tenant-switch';
 import { SideNavSection } from '../vertical-layout/side-nav-section';
 
 const MOBILE_NAV_WIDTH = 280;
@@ -37,7 +36,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[700],
             '--nav-item-chevron-color': theme.palette.neutral[700],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         } else {
           return {
@@ -54,7 +53,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[400],
             '--nav-item-chevron-color': theme.palette.neutral[400],
-            '--nav-scrollbar-color': theme.palette.neutral[900]
+            '--nav-scrollbar-color': theme.palette.neutral[900],
           };
         }
 
@@ -74,7 +73,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[500],
             '--nav-item-chevron-color': theme.palette.neutral[600],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         } else {
           return {
@@ -91,7 +90,7 @@ const useCssVars = (color) => {
             '--nav-item-icon-active-color': theme.palette.primary.main,
             '--nav-item-icon-disabled-color': theme.palette.neutral[500],
             '--nav-item-chevron-color': theme.palette.neutral[600],
-            '--nav-scrollbar-color': theme.palette.neutral[400]
+            '--nav-scrollbar-color': theme.palette.neutral[400],
           };
         }
 
@@ -116,8 +115,8 @@ export const MobileNav = (props) => {
           ...cssVars,
           backgroundColor: 'var(--nav-bg)',
           color: 'var(--nav-color)',
-          width: MOBILE_NAV_WIDTH
-        }
+          width: MOBILE_NAV_WIDTH,
+        },
       }}
       variant="temporary"
     >
@@ -125,11 +124,11 @@ export const MobileNav = (props) => {
         sx={{
           height: '100%',
           '& .simplebar-content': {
-            height: '100%'
+            height: '100%',
           },
           '& .simplebar-scrollbar:before': {
-            background: 'var(--nav-scrollbar-color)'
-          }
+            background: 'var(--nav-scrollbar-color)',
+          },
         }}
       >
         <Stack sx={{ height: '100%' }}>
@@ -150,19 +149,41 @@ export const MobileNav = (props) => {
                 display: 'flex',
                 height: 40,
                 p: '4px',
-                width: 40
+                width: 40,
               }}
             >
               <Logo />
             </Box>
-            <TenantSwitch sx={{ flexGrow: 1 }} />
+            <Stack
+              alignItems="center"
+              direction="row"
+              spacing={2}
+            >
+              <Stack
+                sx={{ flexGrow: 1 }}
+                spacing={0.5}
+              >
+                <Typography
+                  color="inherit"
+                  variant="h6"
+                >
+                  Wrap.sh
+                </Typography>
+                <Typography
+                  color="neutral.400"
+                  variant="body2"
+                >
+                  BETA
+                </Typography>
+              </Stack>
+            </Stack>
           </Stack>
           <Stack
             component="nav"
             spacing={2}
             sx={{
               flexGrow: 1,
-              px: 2
+              px: 2,
             }}
           >
             {sections.map((section, index) => (
@@ -192,11 +213,11 @@ export const MobileNav = (props) => {
               component={NextLink}
               fullWidth
               href={paths.docs.welcome}
-              startIcon={(
+              startIcon={
                 <SvgIcon>
                   <File04Icon />
                 </SvgIcon>
-              )}
+              }
               variant="contained"
             >
               Documentation
@@ -212,5 +233,5 @@ MobileNav.propTypes = {
   color: PropTypes.oneOf(['blend-in', 'discreet', 'evident']),
   onClose: PropTypes.func,
   open: PropTypes.bool,
-  sections: PropTypes.array
+  sections: PropTypes.array,
 };

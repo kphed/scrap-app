@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { usePathname } from 'next/navigation';
 import NextLink from 'next/link';
 import PropTypes from 'prop-types';
@@ -8,7 +7,6 @@ import { useTheme } from '@mui/material/styles';
 import { Logo } from '../../../components/logo';
 import { Scrollbar } from '../../../components/scrollbar';
 import { paths } from '../../../paths';
-import { TenantSwitch } from '../tenant-switch';
 import { SideNavSection } from './side-nav-section';
 
 export const SideNav = (props) => {
@@ -81,7 +79,29 @@ export const SideNav = (props) => {
             >
               <Logo />
             </Box>
-            <TenantSwitch sx={{ flexGrow: 1 }} />
+            <Stack
+              alignItems="center"
+              direction="row"
+              spacing={2}
+            >
+              <Stack
+                sx={{ flexGrow: 1 }}
+                spacing={0.5}
+              >
+                <Typography
+                  color="inherit"
+                  variant="h6"
+                >
+                  Wrap.sh
+                </Typography>
+                <Typography
+                  color="neutral.400"
+                  variant="body2"
+                >
+                  BETA
+                </Typography>
+              </Stack>
+            </Stack>
           </Stack>
           <Stack
             component="nav"

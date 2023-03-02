@@ -1,8 +1,8 @@
 {
-  "name": "@devias/kit-pro-react",
-  "version": "6.0.0",
-  "author": "Devias",
-  "homepage": "https://devias.io",
+  "name": "kphed/scrap-app",
+  "version": "1.0.0",
+  "author": "kphed",
+  "homepage": "https://wrap.sh",
   "private": true,
   "scripts": {
     "clean": "rimraf \"{.next,out,build,.cache}\"",

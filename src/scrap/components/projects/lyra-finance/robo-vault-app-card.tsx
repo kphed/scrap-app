@@ -45,7 +45,7 @@ const RoboVaultAppCard = ({
         </Avatar>
       }
       title="Robo Vault"
-      subheader="Deposit stkLYRA or LYRA for wsLYRA (wrapped stkLYRA), which automatically maximizes your rewards."
+      subheader="Deposit stkLYRA or LYRA and receive wsLYRA, which automatically maximizes your rewards."
     />
     <CardContent style={styles.cardContent}>
       <Card
