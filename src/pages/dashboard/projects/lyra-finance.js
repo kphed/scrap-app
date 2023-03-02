@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useAccount, useBalance } from 'wagmi';
+import { useAccount, useBalance, useContractRead } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -33,9 +33,8 @@ INIT_LYRA_FINANCE();
 
 const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } = LYRA_FINANCE;
 
-const formatBalance = (balance) => {
-  return new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
-};
+const formatBalance = (balance) =>
+  new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
 
 const LyraFinance = () => {
   const [exchangeRate, setExchangeRate] = useState(0);
@@ -52,6 +51,11 @@ const LyraFinance = () => {
   const { data: poolWsLyraBalance } = useBalance({
     address: WS_LYRA_POOL.ADDRESS,
     token: VAULT.ADDRESS,
+  });
+  const { data: totalsAfterRewards } = useContractRead({
+    address: VAULT.ADDRESS,
+    abi: VAULT.ABI,
+    functionName: 'totalsAfterRewards',
   });
 
   useEffect(() => {
@@ -91,7 +95,7 @@ const LyraFinance = () => {
           id: '560a3dfd48c1602f4ff5d6acc',
           title: 'Total Deposits',
           subtitle: `${
-            vaultBalance ? formatBalance(vaultBalance.value.toString()) : '0'
+            vaultBalance ? formatBalance(vaultBalance.value) : '0'
           } stkLYRA`,
           icon: <HeartIcon />,
         },
@@ -118,13 +122,9 @@ const LyraFinance = () => {
           id: '560a3dfd48c1602f4ff5d6acb',
           title: 'Pool Tokens',
           subtitle: `${
-            poolLyraBalance
-              ? formatBalance(poolLyraBalance.value.toString())
-              : '0'
+            poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
           } LYRA / ${
-            poolWsLyraBalance
-              ? formatBalance(poolWsLyraBalance.value.toString())
-              : '0'
+            poolWsLyraBalance ? formatBalance(poolWsLyraBalance.value) : '0'
           } wsLYRA`,
           icon: <PoolTokensIcon />,
         },
@@ -211,37 +211,9 @@ const LyraFinance = () => {
             sx={{ mt: 4 }}
           >
             <RoboVaultAppCard
-              app={apps[0]}
-              appActions={[
-                {
-                  action: () =>
-                    dispatch(
-                      drawerSlice.actions.setDrawer({
-                        project: 'lyraFinance',
-                        app: 'roboVault',
-                        action: 'deposit',
-                      })
-                    ),
-                  text: 'Deposit',
-                  color: 'primary',
-                  variant: 'contained',
-                  disabled: !address,
-                },
-                {
-                  action: () =>
-                    dispatch(
-                      drawerSlice.actions.setDrawer({
-                        project: 'lyraFinance',
-                        app: 'roboVault',
-                        action: 'redeem',
-                      })
-                    ),
-                  text: 'Redeem',
-                  color: 'primary',
-                  variant: 'outlined',
-                  disabled: !address,
-                },
-              ]}
+              address={address}
+              rewardRate={0}
+              totalDeposits={formatBalance(totalsAfterRewards.assets)}
             />
             <PoolCard app={apps[1]} />
           </Stack>
