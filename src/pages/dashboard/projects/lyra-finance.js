@@ -20,7 +20,7 @@ import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
 import LiquidityProviderIcon from '@untitled-ui/icons-react/build/esm/CoinsHand';
 import PoolTokensIcon from '@untitled-ui/icons-react/build/esm/Contrast01';
 import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
-import AppCard from 'src/scrap/components/card/app-card';
+import RoboVaultAppCard from 'src/scrap/components/projects/lyra-finance/robo-vault-app-card';
 import PoolCard from 'src/scrap/components/card/pool-card';
 import Drawer from 'src/scrap/components/drawer';
 import lyraFinance from 'public/defi/lyra-finance.png';
@@ -210,7 +210,7 @@ const LyraFinance = () => {
             spacing={4}
             sx={{ mt: 4 }}
           >
-            <AppCard
+            <RoboVaultAppCard
               app={apps[0]}
               appActions={[
                 {

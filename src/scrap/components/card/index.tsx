@@ -1,15 +1,12 @@
 import Image from 'next/image';
 import NextLink from 'next/link';
-import {
-  Box,
-  Link,
-  Stack,
-  Typography,
-  Card,
-  CardContent,
-  Avatar,
-} from '@mui/material';
+import { Box, Card, CardHeader, CardContent, Avatar } from '@mui/material';
 import { paths } from 'src/paths';
+
+const styles = {
+  cardHeader: { paddingBottom: 0 },
+  cardContent: { paddingTop: 0 },
+};
 
 const MainCard = ({
   icon,
@@ -24,15 +21,9 @@ const MainCard = ({
 }) => {
   return (
     <Card {...other}>
-      <CardContent>
-        <Stack
-          alignItems="flex-start"
-          spacing={2}
-          direction={{
-            xs: 'column',
-            sm: 'row',
-          }}
-        >
+      <CardHeader
+        style={styles.cardHeader}
+        avatar={
           <Avatar
             component={NextLink}
             href={paths.dashboard.jobs.companies.details}
@@ -46,18 +37,11 @@ const MainCard = ({
               alt="Robo Vault icon"
             />
           </Avatar>
-          <Stack spacing={1}>
-            <Link
-              color="text.primary"
-              component={NextLink}
-              href={paths.dashboard.jobs.companies.details}
-              variant="h6"
-            >
-              {title}
-            </Link>
-            <Typography variant="body2">{description}</Typography>
-          </Stack>
-        </Stack>
+        }
+        title={title}
+        subheader={description}
+      />
+      <CardContent style={styles.cardContent}>
         <Box sx={{ mt: 3, mb: 3 }}>{cardOptions}</Box>
         {cardButtons}
       </CardContent>
