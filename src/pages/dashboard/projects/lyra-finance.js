@@ -1,24 +1,14 @@
 import { useDispatch } from 'react-redux';
 import { useAccount, useBalance, useContractRead } from 'wagmi';
-import Image from 'next/image';
-import NextLink from 'next/link';
-import {
-  Box,
-  Button,
-  Container,
-  Stack,
-  Typography,
-  Unstable_Grid2 as Grid,
-} from '@mui/material';
 import { BigNumber } from 'bignumber.js';
+import { Box, Container, Stack } from '@mui/material';
 import drawerSlice from 'src/scrap/store/reducers/drawer';
 import { Layout } from 'layouts/dashboard';
+import Hero from 'src/scrap/components/projects/lyra-finance/hero';
 import RoboVaultAppCard from 'src/scrap/components/projects/lyra-finance/robo-vault-app-card';
 import StakedLiquidityAppCard from 'src/scrap/components/projects/lyra-finance/staked-liquidity-app-card';
 import Drawer from 'src/scrap/components/drawer';
-import lyraFinance from 'public/defi/lyra-finance.png';
 import contracts from 'src/scrap/contracts';
-
 const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 
 INIT_LYRA_FINANCE();
@@ -81,64 +71,7 @@ const LyraFinance = () => {
         }}
       >
         <Container maxWidth="lg">
-          <Grid
-            alignItems="center"
-            container
-            sx={{
-              backgroundColor: 'neutral.900',
-              borderRadius: 1,
-              color: 'common.white',
-              px: 4,
-              py: 8,
-            }}
-          >
-            <Grid
-              xs={12}
-              sm={7}
-            >
-              <Typography
-                color="inherit"
-                variant="h3"
-              >
-                Lyra Finance
-              </Typography>
-              <Typography
-                color="neutral.500"
-                sx={{ mt: 2 }}
-                variant="body1"
-              >
-                A decentralized options exchange native to Ethereum L2.
-              </Typography>
-              <Button
-                color="primary"
-                component={NextLink}
-                href=""
-                size="large"
-                sx={{ mt: 3 }}
-                variant="outlined"
-              >
-                Get LYRA
-              </Button>
-            </Grid>
-            <Grid
-              sm={5}
-              sx={{
-                display: {
-                  xs: 'none',
-                  sm: 'flex',
-                },
-                justifyContent: 'center',
-              }}
-            >
-              <Image
-                src={lyraFinance}
-                height={200}
-                width={200}
-                alt="Lyra Finance logo"
-                priority
-              />
-            </Grid>
-          </Grid>
+          <Hero />
           <Stack
             spacing={4}
             sx={{ mt: 4 }}
