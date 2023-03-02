@@ -1,4 +1,4 @@
-import { Stack, Typography, SvgIcon } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 
 const styles = {
   container: {
@@ -25,7 +25,7 @@ const CardOption = ({ icon, title, subtitle }) => {
         direction="row"
         spacing={2}
       >
-        <SvgIcon color="success">{icon}</SvgIcon>
+        {icon}
         <Typography variant="subtitle1">{title}</Typography>
       </Stack>
       <Stack

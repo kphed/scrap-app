@@ -7,9 +7,10 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
-import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
-import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
-import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
+import ShieldIcon from 'public/icons/shield.png';
+import RewardsIcon from 'public/icons/rewards.png';
+import RobotIcon from 'public/icons/robot.png';
+import DepositsIcon from 'public/icons/deposits.png';
 import CardOption from '../card-option';
 import CardButton from '../card-button';
 
@@ -30,7 +31,7 @@ const RoboVaultAppCard = ({ address, rewardRate, totalDeposits }) => (
           sx={styles.cardHeaderIcon}
         >
           <Image
-            src="/icons/robo.svg"
+            src={RobotIcon}
             height={27.5}
             width={27.5}
             alt="Robo Vault icon"
@@ -49,17 +50,38 @@ const RoboVaultAppCard = ({ address, rewardRate, totalDeposits }) => (
           <CardOption
             title="Audit Status"
             subtitle="In-Progress"
-            icon={<AnnotationCheckIcon />}
+            icon={
+              <Image
+                src={ShieldIcon}
+                height={24}
+                width={24}
+                alt="Shield icon"
+              />
+            }
           />
           <CardOption
             title="Reward Rate"
             subtitle={`${rewardRate}% APY`}
-            icon={<BarChartSquare02Icon />}
+            icon={
+              <Image
+                src={RewardsIcon}
+                height={24}
+                width={24}
+                alt="Rewards icon"
+              />
+            }
           />
           <CardOption
             title="Total Deposits"
             subtitle={`${totalDeposits} stkLYRA`}
-            icon={<HeartIcon />}
+            icon={
+              <Image
+                src={DepositsIcon}
+                height={24}
+                width={24}
+                alt="Deposits icon"
+              />
+            }
           />
         </Stack>
       </Card>
