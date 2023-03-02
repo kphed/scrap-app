@@ -21,7 +21,13 @@ const styles = {
   cardOptions: { mt: 3, mb: 3 },
 };
 
-const RoboVaultAppCard = ({ address, rewardRate, totalDeposits }) => (
+const RoboVaultAppCard = ({
+  address,
+  rewardRate,
+  totalDeposits,
+  depositOnClick,
+  redeemOnClick,
+}) => (
   <Card>
     <CardHeader
       style={styles.cardHeader}
@@ -88,20 +94,20 @@ const RoboVaultAppCard = ({ address, rewardRate, totalDeposits }) => (
       <Stack
         direction="row"
         justifyContent="end"
-        spacing={1}
+        spacing={1.5}
       >
         <CardButton
           text="Deposit"
           color="primary"
           variant="contained"
-          action={null}
+          action={depositOnClick}
           disabled={!address}
         />
         <CardButton
           text="Redeem"
           color="primary"
           variant="outlined"
-          action={null}
+          action={redeemOnClick}
           disabled={!address}
         />
       </Stack>

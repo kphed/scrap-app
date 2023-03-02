@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useAccount, useBalance, useContractRead } from 'wagmi';
+import { useAccount, useBalance } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -14,9 +14,6 @@ import {
 import { BigNumber } from 'bignumber.js';
 import drawerSlice from 'src/scrap/store/reducers/drawer';
 import { Layout } from 'layouts/dashboard';
-import AnnotationCheckIcon from '@untitled-ui/icons-react/build/esm/ShieldZap';
-import BarChartSquare02Icon from '@untitled-ui/icons-react/build/esm/BankNote01';
-import HeartIcon from '@untitled-ui/icons-react/build/esm/Heart';
 import LiquidityProviderIcon from '@untitled-ui/icons-react/build/esm/CoinsHand';
 import PoolTokensIcon from '@untitled-ui/icons-react/build/esm/Contrast01';
 import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
@@ -36,6 +33,19 @@ const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } = LYRA_FINANCE;
 const formatBalance = (balance) =>
   new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
 
+const setDrawerParams = {
+  deposit: {
+    project: 'lyraFinance',
+    app: 'roboVault',
+    action: 'deposit',
+  },
+  redeem: {
+    project: 'lyraFinance',
+    app: 'roboVault',
+    action: 'redeem',
+  },
+};
+
 const LyraFinance = () => {
   const [exchangeRate, setExchangeRate] = useState(0);
   const dispatch = useDispatch();
@@ -52,11 +62,10 @@ const LyraFinance = () => {
     address: WS_LYRA_POOL.ADDRESS,
     token: VAULT.ADDRESS,
   });
-  const { data: totalsAfterRewards } = useContractRead({
-    address: VAULT.ADDRESS,
-    abi: VAULT.ABI,
-    functionName: 'totalsAfterRewards',
-  });
+  const depositOnClick = () =>
+    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
+  const redeemOnClick = () =>
+    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
 
   useEffect(() => {
     if (address) {
@@ -69,38 +78,6 @@ const LyraFinance = () => {
   }, [address]);
 
   const apps = [
-    {
-      id: 'ROB-VAU-LYR-001',
-      title: 'ROBO VAULT',
-      description:
-        'Deposit stkLYRA or LYRA into the Robo Vault for wsLYRA, which automatically maximizes your rewards.',
-      icon: '/icons/robo.svg',
-      iconColor: 'success.main',
-      iconHeight: 27.5,
-      iconWidth: 27.5,
-      options: [
-        {
-          id: '560a3dfd48c1602f4ff5d6aca',
-          title: 'Audit Status',
-          subtitle: 'In-Progress',
-          icon: <AnnotationCheckIcon />,
-        },
-        {
-          id: '560a3dfd48c1602f4ff5d6acb',
-          title: 'Reward Rate',
-          subtitle: '4.5% APY',
-          icon: <BarChartSquare02Icon />,
-        },
-        {
-          id: '560a3dfd48c1602f4ff5d6acc',
-          title: 'Total Deposits',
-          subtitle: `${
-            vaultBalance ? formatBalance(vaultBalance.value) : '0'
-          } stkLYRA`,
-          icon: <HeartIcon />,
-        },
-      ],
-    },
     {
       id: 'STA-LIQ-LYR-001',
       title: 'STAKED LIQUIDITY',
@@ -213,9 +190,11 @@ const LyraFinance = () => {
             <RoboVaultAppCard
               address={address}
               rewardRate={0}
-              totalDeposits={formatBalance(totalsAfterRewards.assets)}
+              totalDeposits={formatBalance(vaultBalance.value)}
+              depositOnClick={depositOnClick}
+              redeemOnClick={redeemOnClick}
             />
-            <PoolCard app={apps[1]} />
+            <PoolCard app={apps[0]} />
           </Stack>
         </Container>
       </Box>
