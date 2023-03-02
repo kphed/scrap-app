@@ -38,7 +38,7 @@ const { chains, provider } = configureChains(
   ]
 );
 const { connectors } = getDefaultWallets({
-  appName: 'Scrap.sh',
+  appName: 'Wrap.sh',
   chains,
 });
 const wagmiClient = createClient({
@@ -57,7 +57,7 @@ const App = (props) => {
   return (
     <CacheProvider value={emotionCache}>
       <Head>
-        <title>Scrap.sh</title>
+        <title>Wrap.sh</title>
         <meta
           name="viewport"
           content="initial-scale=1, width=device-width"

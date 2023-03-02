@@ -1,31 +1,124 @@
-import Head from 'next/head';
-import { usePageView } from '../hooks/use-page-view';
-import { Layout as MarketingLayout } from '../layouts/marketing';
-import { HomeCta } from '../sections/home/home-cta';
-import { HomeFaqs } from '../sections/home/home-faqs';
-import { HomeFeatures } from '../sections/home/home-features';
-import { HomeHero } from '../sections/home/home-hero';
-import { HomeReviews } from '../sections/home/home-reviews';
+import Link from 'next/link';
+import LightningIcon from '@untitled-ui/icons-react/build/esm/Lightning02';
+import {
+  Box,
+  Button,
+  Container,
+  Stack,
+  SvgIcon,
+  Typography,
+} from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { HomeCodeSamples } from '../sections/home/home-code-samples';
 
-const Page = () => {
-  usePageView();
+const Home = () => {
+  const theme = useTheme();
 
   return (
-    <>
-      <Head>
-        <title>Scrap.sh</title>
-      </Head>
-      <main>
-        <HomeHero />
-        <HomeFeatures />
-        <HomeReviews />
-        <HomeCta />
-        <HomeFaqs />
-      </main>
-    </>
+    <Box
+      sx={{
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'top center',
+        backgroundImage: 'url("/assets/gradient-bg.svg")',
+        pt: '120px',
+      }}
+    >
+      <Container maxWidth="lg">
+        <Box maxWidth="sm">
+          <Typography
+            variant="h1"
+            sx={{ mb: 2 }}
+          >
+            Supercharge Your Favorite DeFi Apps
+          </Typography>
+          <Typography
+            color="text.secondary"
+            sx={{
+              fontSize: 20,
+              fontWeight: 500,
+            }}
+          >
+            Wrap injects your DeFi tokens with new utility; getting you higher
+            reward rates, liquidity for staked tokens, and more.
+          </Typography>
+          <Stack
+            alignItems="center"
+            direction="row"
+            spacing={2}
+            style={{ marginTop: 20 }}
+          >
+            <Button
+              component={Link}
+              href=""
+              startIcon={
+                <SvgIcon fontSize="small">
+                  <LightningIcon />
+                </SvgIcon>
+              }
+              sx={{
+                backgroundColor: 'primary.main',
+                color: 'neutral.50',
+                '&:hover': {
+                  color: 'neutral.900',
+                },
+              }}
+              variant="contained"
+            >
+              Use Wrap
+            </Button>
+          </Stack>
+        </Box>
+        <Box
+          sx={{
+            pt: '120px',
+            position: 'relative',
+          }}
+        >
+          <Box
+            sx={{
+              overflow: 'hidden',
+              width: '90%',
+              fontSize: 0,
+              mt: -2,
+              mx: -2,
+              pt: 2,
+              px: 2,
+              '& img': {
+                borderTopLeftRadius: (theme) => theme.shape.borderRadius * 2.5,
+                borderTopRightRadius: (theme) => theme.shape.borderRadius * 2.5,
+                boxShadow: 16,
+                width: '100%',
+              },
+            }}
+          >
+            <img
+              src={
+                theme.palette.mode === 'dark'
+                  ? '/assets/home-thumbnail-dark.png'
+                  : '/assets/home-thumbnail-light.png'
+              }
+            />
+          </Box>
+          <Box
+            sx={{
+              maxHeight: '100%',
+              maxWidth: '100%',
+              overflow: 'hidden',
+              position: 'absolute',
+              right: 0,
+              top: 40,
+              '& > div': {
+                height: 460,
+                width: 560,
+              },
+            }}
+          >
+            <HomeCodeSamples />
+          </Box>
+        </Box>
+      </Container>
+    </Box>
   );
 };
 
-Page.getLayout = (page) => <MarketingLayout>{page}</MarketingLayout>;
-
-export default Page;
+export default Home;
