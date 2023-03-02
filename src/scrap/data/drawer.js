@@ -143,15 +143,3 @@ export const callStaticRedeemWsLYRA = (amount, user) => {
     from: user,
   });
 };
-
-export const callStaticExchangeLyraForWsLyra = (amount, user) => {
-  if (!LYRA_FINANCE.WS_LYRA_POOL.CONTRACT) {
-    INIT_LYRA_FINANCE();
-  }
-
-  return LYRA_FINANCE.WS_LYRA_POOL.CONTRACT.callStatic[
-    'exchange_underlying(uint256,uint256,uint256,uint256)'
-  ](0, 1, new BigNumber(amount).toFixed(0), 0, {
-    from: user,
-  });
-};

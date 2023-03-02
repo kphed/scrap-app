@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useAccount, useBalance } from 'wagmi';
+import { useAccount, useBalance, useContractRead } from 'wagmi';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import {
@@ -14,15 +13,11 @@ import {
 import { BigNumber } from 'bignumber.js';
 import drawerSlice from 'src/scrap/store/reducers/drawer';
 import { Layout } from 'layouts/dashboard';
-import LiquidityProviderIcon from '@untitled-ui/icons-react/build/esm/CoinsHand';
-import PoolTokensIcon from '@untitled-ui/icons-react/build/esm/Contrast01';
-import ExchangeRateIcon from '@untitled-ui/icons-react/build/esm/CoinsSwap02';
 import RoboVaultAppCard from 'src/scrap/components/projects/lyra-finance/robo-vault-app-card';
-import PoolCard from 'src/scrap/components/card/pool-card';
+import StakedLiquidityAppCard from 'src/scrap/components/projects/lyra-finance/staked-liquidity-app-card';
 import Drawer from 'src/scrap/components/drawer';
 import lyraFinance from 'public/defi/lyra-finance.png';
 import contracts from 'src/scrap/contracts';
-import { callStaticExchangeLyraForWsLyra } from 'src/scrap/data/drawer.js';
 
 const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 
@@ -32,6 +27,9 @@ const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } = LYRA_FINANCE;
 
 const formatBalance = (balance) =>
   new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
+
+const formatDecimal = (value) =>
+  new BigNumber(value.toString()).dividedBy('1e18').toFixed(6);
 
 const setDrawerParams = {
   deposit: {
@@ -47,7 +45,6 @@ const setDrawerParams = {
 };
 
 const LyraFinance = () => {
-  const [exchangeRate, setExchangeRate] = useState(0);
   const dispatch = useDispatch();
   const { address } = useAccount();
   const { data: vaultBalance } = useBalance({
@@ -62,58 +59,17 @@ const LyraFinance = () => {
     address: WS_LYRA_POOL.ADDRESS,
     token: VAULT.ADDRESS,
   });
+  const { data: lyraToWsLyraExchangeRate } = useContractRead({
+    address: WS_LYRA_POOL.ADDRESS,
+    abi: WS_LYRA_POOL.ABI,
+    functionName: 'get_dy',
+    args: [0, 1, '1000000000000000000'],
+  });
+
   const depositOnClick = () =>
     dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
   const redeemOnClick = () =>
     dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
-
-  useEffect(() => {
-    if (address) {
-      callStaticExchangeLyraForWsLyra(1e18, address).then((data) =>
-        setExchangeRate(
-          new BigNumber(data.toString()).dividedBy('1e18').toFixed(2)
-        )
-      );
-    }
-  }, [address]);
-
-  const apps = [
-    {
-      id: 'STA-LIQ-LYR-001',
-      title: 'STAKED LIQUIDITY',
-      description:
-        'Instantly exchange your wsLYRA for LYRA without waiting the 14-day stkLYRA unstaking period.',
-      icon: '/icons/drop.svg',
-      iconColor: 'primary.main',
-      iconHeight: 22.5,
-      iconWidth: 22.5,
-      link: 'https://curve.fi/#/ethereum/pools/factory-crypto-211/swap',
-      options: [
-        {
-          id: '560a3dfd48c1602f4ff5d6aca',
-          title: 'Platform',
-          subtitle: 'Curve Finance',
-          icon: <LiquidityProviderIcon />,
-        },
-        {
-          id: '560a3dfd48c1602f4ff5d6acb',
-          title: 'Pool Tokens',
-          subtitle: `${
-            poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
-          } LYRA / ${
-            poolWsLyraBalance ? formatBalance(poolWsLyraBalance.value) : '0'
-          } wsLYRA`,
-          icon: <PoolTokensIcon />,
-        },
-        {
-          id: '560a3dfd48c1602f4ff5d6acc',
-          title: 'Exchange Rate',
-          subtitle: `1 LYRA <=> ${exchangeRate} wsLYRA`,
-          icon: <ExchangeRateIcon />,
-        },
-      ],
-    },
-  ];
 
   return (
     <>
@@ -194,7 +150,11 @@ const LyraFinance = () => {
               depositOnClick={depositOnClick}
               redeemOnClick={redeemOnClick}
             />
-            <PoolCard app={apps[0]} />
+            <StakedLiquidityAppCard
+              poolLyraBalance={formatBalance(poolLyraBalance.value)}
+              poolWsLyraBalance={formatBalance(poolWsLyraBalance.value)}
+              lyraToWsLyraExchangeRate={formatDecimal(lyraToWsLyraExchangeRate)}
+            />
           </Stack>
         </Container>
       </Box>

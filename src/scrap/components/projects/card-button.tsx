@@ -1,7 +1,7 @@
 import { Button } from '@mui/material';
 
 const styles = {
-  button: { borderRadius: 8, width: 108, height: 42 },
+  button: { borderRadius: 8, width: 108, height: 42.5 },
 };
 
 const CardButton = ({ text, color, variant, action, disabled }) => (

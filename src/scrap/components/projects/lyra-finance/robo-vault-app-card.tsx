@@ -7,9 +7,9 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
+import RobotIcon from 'public/icons/robot.png';
 import ShieldIcon from 'public/icons/shield.png';
 import RewardsIcon from 'public/icons/rewards.png';
-import RobotIcon from 'public/icons/robot.png';
 import DepositsIcon from 'public/icons/deposits.png';
 import CardOption from '../card-option';
 import CardButton from '../card-button';
@@ -45,7 +45,7 @@ const RoboVaultAppCard = ({
         </Avatar>
       }
       title="Robo Vault"
-      subheader="Deposit stkLYRA or LYRA into the Robo Vault for wsLYRA, which automatically maximizes your rewards."
+      subheader="Deposit stkLYRA or LYRA for wsLYRA (wrapped stkLYRA), which automatically maximizes your rewards."
     />
     <CardContent style={styles.cardContent}>
       <Card
