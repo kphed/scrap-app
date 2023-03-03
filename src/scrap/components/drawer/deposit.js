@@ -17,7 +17,7 @@ import {
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import {
-  tokens,
+  depositTokens,
   useBalanceParams,
   useContractReadAllowanceParams,
   usePrepareContractWriteDepositParams,
@@ -39,12 +39,21 @@ const {
   setErrorMsg,
 } = drawerDepositSlice.actions;
 
+const getStepContentStyle = (activeStep, step) => ({
+  borderLeftColor: 'divider',
+  borderLeftWidth: 2,
+  ml: '20px',
+  ...(activeStep === step && {
+    py: 4,
+  }),
+});
+
 const Deposit = () => {
   const { activeStep, tokenIndex, amount, receive, errorMsg } = useSelector(
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
-  const tokenSymbol = tokens[tokenIndex];
+  const tokenSymbol = depositTokens[tokenIndex];
 
   // Wagmi
   const { address } = useAccount();
@@ -82,126 +91,130 @@ const Deposit = () => {
     }
   }, [address, activeStep, amount, receive]);
 
-  const steps = [
-    {
-      title: 'SELECT TOKEN',
-      component: (
-        <SelectorOption
-          selectedOption={tokenSymbol}
-          text="Which token would you like to deposit?"
-          options={tokens}
-          onSelect={onSelect}
-          onNext={onNext}
-        />
-      ),
-    },
-    {
-      title: 'INPUT AMOUNT',
-      component: (
-        <InputOption
-          text="How much would you like to deposit?"
-          inputError={errorMsg}
-          inputLabel="Amount"
-          inputValue={amount}
-          inputOnChange={inputOnChange}
-          inputOnClick={inputOnClick}
-          formHelperText={`Balance: ${
-            balance ? balance.formatted : '0'
-          } ${tokenSymbol}`}
-          onBack={onBack}
-          onNext={() => {
-            const _errorMsg = validateAmount(amount, balance.value);
-
-            if (_errorMsg) {
-              return dispatch(setErrorMsg(_errorMsg));
-            }
-
-            // Skip approval step if allowance is sufficient
-            if (!needsApproval(amount, allowance)) {
-              return dispatch(setActiveStep(activeStep + 2));
-            }
-
-            onNext();
-          }}
-        />
-      ),
-    },
-    {
-      title: 'APPROVE VAULT',
-      component: (
-        <ButtonsOption
-          text="Enable Robo Vault to deposit your tokens"
-          onBack={onBack}
-          onNext={onNext}
-          onNextText="Approve"
-        />
-      ),
-    },
-    {
-      title: 'CONFIRM DEPOSIT',
-      component: (
-        <ConfirmationOption
-          text="Confirm the details below, then click submit to proceed with
-          your deposit."
-          leftTitle="Depositing"
-          leftSubtitle={tokenSymbol}
-          leftValue={amount}
-          rightTitle="Receiving"
-          rightSubtitle="wsLYRA"
-          rightValue={formatReceive(receive)}
-          onBack={onBack}
-          onNext={() => {
-            deposit();
-            onNext();
-          }}
-        />
-      ),
-    },
-    {
-      title: 'TRANSACTION DETAILS',
-      component: (
-        <TransactionOption
-          data={data}
-          error={error}
-          isError={isError}
-          isSuccess={isSuccess}
-          onBack={onBack}
-          onNext={deposit}
-        />
-      ),
-    },
-  ];
-
   return (
     <Stepper activeStep={activeStep}>
-      {steps.map((step, index) => {
-        const isCurrentStep = activeStep === index;
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            SELECT TOKEN
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 0)}>
+          <SelectorOption
+            selectedOption={tokenSymbol}
+            text="Which token would you like to deposit?"
+            options={depositTokens}
+            onSelect={onSelect}
+            onNext={onNext}
+          />
+        </StepContent>
+      </Step>
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            INPUT AMOUNT
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 1)}>
+          <InputOption
+            text="How much would you like to deposit?"
+            inputError={errorMsg}
+            inputLabel="Amount"
+            inputValue={amount}
+            inputOnChange={inputOnChange}
+            inputOnClick={inputOnClick}
+            formHelperText={`Balance: ${
+              balance ? balance.formatted : '0'
+            } ${tokenSymbol}`}
+            onBack={onBack}
+            onNext={() => {
+              const _errorMsg = validateAmount(amount, balance.value);
 
-        return (
-          <Step key={step.title}>
-            <StepLabel StepIconComponent={StepIcon}>
-              <Typography
-                sx={{ ml: 2 }}
-                variant="overline"
-              >
-                {step.title}
-              </Typography>
-            </StepLabel>
-            <StepContent
-              sx={{
-                borderLeftColor: 'divider',
-                borderLeftWidth: 2,
-                ml: '20px',
-                ...(isCurrentStep && {
-                  py: 4,
-                }),
-              }}
-            >
-              {step.component}
-            </StepContent>
-          </Step>
-        );
-      })}
+              if (_errorMsg) {
+                return dispatch(setErrorMsg(_errorMsg));
+              }
+
+              // Skip approval step if allowance is sufficient
+              if (!needsApproval(amount, allowance)) {
+                return dispatch(setActiveStep(activeStep + 2));
+              }
+
+              onNext();
+            }}
+          />
+        </StepContent>
+      </Step>
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            APPROVE VAULT
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 2)}>
+          <ButtonsOption
+            text="Enable Robo Vault to deposit your tokens"
+            onBack={onBack}
+            onNext={onNext}
+            onNextText="Approve"
+          />
+        </StepContent>
+      </Step>
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            CONFIRM DEPOSIT
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 3)}>
+          <ConfirmationOption
+            text="Confirm the details below, then click submit to proceed with
+          your deposit."
+            leftTitle="Depositing"
+            leftSubtitle={tokenSymbol}
+            leftValue={amount}
+            rightTitle="Receiving"
+            rightSubtitle="wsLYRA"
+            rightValue={formatReceive(receive)}
+            onBack={onBack}
+            onNext={() => {
+              deposit();
+              onNext();
+            }}
+          />
+        </StepContent>
+      </Step>
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            TRANSACTION DETAILS
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 4)}>
+          <TransactionOption
+            data={data}
+            error={error}
+            isError={isError}
+            isSuccess={isSuccess}
+            onBack={onBack}
+            onNext={deposit}
+          />
+        </StepContent>
+      </Step>
     </Stepper>
   );
 };

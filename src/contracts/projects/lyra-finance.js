@@ -7,7 +7,7 @@ contracts.INIT_LYRA_FINANCE();
 
 const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT } = contracts.LYRA_FINANCE;
 
-export const tokens = ['stkLYRA', 'LYRA'];
+export const depositTokens = ['stkLYRA', 'LYRA'];
 
 export const useBalanceParams = (tokenIndex, address) => ({
   address,
