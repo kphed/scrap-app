@@ -1,46 +1,17 @@
-import { Chip, SvgIcon } from '@mui/material';
-import { paths } from '../../paths';
+import { SvgIcon } from '@mui/material';
+import XIcon from '@untitled-ui/icons-react/build/esm/Activity';
 
 export const getSections = () => [
   {
     items: [
       {
-        title: 'Overview',
-        path: paths.dashboard.index,
-        icon: <SvgIcon fontSize="small">{/* <HomeSmileIcon /> */}</SvgIcon>,
-      },
-      {
-        title: 'Analytics',
-        path: paths.dashboard.analytics,
-        icon: (
-          <SvgIcon fontSize="small">{/* <BarChartSquare02Icon /> */}</SvgIcon>
-        ),
-      },
-      {
-        title: 'E-Commerce',
-        path: paths.dashboard.ecommerce,
-        icon: <SvgIcon fontSize="small">{/* <LineChartUp04Icon /> */}</SvgIcon>,
-      },
-      {
-        title: 'Crypto',
-        path: paths.dashboard.crypto,
+        title: 'Dashboard',
+        path: '/dashboard',
         icon: (
           <SvgIcon fontSize="small">
-            {/* <CurrencyBitcoinCircleIcon /> */}
+            <XIcon />
           </SvgIcon>
         ),
-        label: (
-          <Chip
-            color="primary"
-            label="New"
-            size="small"
-          />
-        ),
-      },
-      {
-        title: 'Account',
-        path: paths.dashboard.account,
-        icon: <SvgIcon fontSize="small">{/* <HomeSmileIcon /> */}</SvgIcon>,
       },
     ],
   },

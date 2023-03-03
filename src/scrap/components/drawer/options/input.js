@@ -27,6 +27,7 @@ const InputOption = ({
       <FormControl>
         <TextField
           fullWidth
+          min="0"
           type="number"
           autoComplete="off"
           error={!!inputError}

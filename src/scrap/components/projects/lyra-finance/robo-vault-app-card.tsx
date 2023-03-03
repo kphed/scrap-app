@@ -44,6 +44,9 @@ const RoboVaultAppCard = ({
           />
         </Avatar>
       }
+      titleTypographyProps={{
+        sx: { fontSize: '18px', fontWeight: 600, paddingBottom: '2px' },
+      }}
       title="Robo Vault"
       subheader="Safely boosts your staked LYRA reward rate by automatically claiming rewards and compounding the principal."
     />
