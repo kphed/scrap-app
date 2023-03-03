@@ -13,6 +13,7 @@ import {
   useRedeemBalanceParams,
   usePrepareContractWriteRedeemParams,
   callStaticRedeem,
+  validateCallStaticRedeem,
 } from 'src/contracts/projects/lyra-finance';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
@@ -67,14 +68,18 @@ const Redeem = ({ project, app }) => {
   };
 
   useEffect(() => {
-    if (address && activeStep === 0 && amount !== '0') {
+    if (
+      address &&
+      balance &&
+      validateCallStaticRedeem(address, activeStep, amount, balance.value)
+    ) {
       (async function () {
         const assets = await callStaticRedeem(amount, address);
 
         dispatch(setReceive(assets));
       })();
     }
-  }, [address, activeStep, amount]);
+  }, [address, activeStep, amount, balance]);
 
   return (
     <Stepper activeStep={activeStep}>

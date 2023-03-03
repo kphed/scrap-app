@@ -1,3 +1,4 @@
+import { BigNumber } from 'bignumber.js';
 import contracts from '../';
 import erc20Abi from '../abi/erc20.json';
 import vaultAbi from '../abi/vault.json';
@@ -69,4 +70,46 @@ export const callStaticRedeem = async (shares, user) => {
   );
 
   return assets.toString();
+};
+
+export const validateCallStaticDeposit = (
+  address,
+  activeStep,
+  amount,
+  balance
+) => {
+  const amountBN = new BigNumber(toWei(amount));
+  const balanceBN =
+    typeof balance === 'string' || typeof balance === 'number'
+      ? new BigNumber(balance)
+      : new BigNumber(balance.toString());
+
+  if (!address) return false;
+  if (activeStep !== 1) return false;
+  if (amountBN.isZero() || amountBN.isNaN()) return false;
+  if (balanceBN.isZero() || balanceBN.isNaN()) return false;
+  if (amountBN.isGreaterThan(balanceBN)) return false;
+
+  return true;
+};
+
+export const validateCallStaticRedeem = (
+  address,
+  activeStep,
+  amount,
+  balance
+) => {
+  const amountBN = new BigNumber(toWei(amount));
+  const balanceBN =
+    typeof balance === 'string' || typeof balance === 'number'
+      ? new BigNumber(balance)
+      : new BigNumber(balance.toString());
+
+  if (!address) return false;
+  if (activeStep !== 0) return false;
+  if (amountBN.isZero() || amountBN.isNaN()) return false;
+  if (balanceBN.isZero() || balanceBN.isNaN()) return false;
+  if (amountBN.isGreaterThan(balanceBN)) return false;
+
+  return true;
 };

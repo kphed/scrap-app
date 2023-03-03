@@ -22,6 +22,7 @@ import {
   useContractReadAllowanceParams,
   usePrepareContractWriteDepositParams,
   callStaticDeposit,
+  validateCallStaticDeposit,
 } from 'src/contracts/projects/lyra-finance';
 import SelectorOption from './options/selector';
 import InputOption from './options/input';
@@ -84,14 +85,18 @@ const Deposit = () => {
   };
 
   useEffect(() => {
-    if (address && activeStep === 1 && amount !== '0') {
+    if (
+      address &&
+      balance &&
+      validateCallStaticDeposit(address, activeStep, amount, balance.value)
+    ) {
       (async function () {
         const shares = await callStaticDeposit(tokenIndex, amount, address);
 
         dispatch(setReceive(shares));
       })();
     }
-  }, [address, activeStep, amount, receive]);
+  }, [address, activeStep, amount, balance]);
 
   return (
     <Stepper activeStep={activeStep}>
