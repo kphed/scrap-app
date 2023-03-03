@@ -9,15 +9,36 @@ import {
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import { Scrollbar } from 'components/scrollbar';
 import drawerSlice from 'store/reducers/drawer';
+import drawerDepositSlice from 'store/reducers/drawer/deposit';
+import drawerRedeemSlice from 'store/reducers/drawer/redeem';
 import DepositStepper from './deposit';
 import RedeemStepper from './redeem';
 
-const DrawerContents = ({ action }) => {
+const DrawerContents = ({
+  action,
+  activeStep,
+  setActiveStep,
+  incrementActiveStep,
+  decrementActiveStep,
+}) => {
   switch (action) {
     case 'deposit':
-      return <DepositStepper />;
+      return (
+        <DepositStepper
+          activeStep={activeStep}
+          setActiveStep={setActiveStep}
+          onNext={incrementActiveStep}
+          onBack={decrementActiveStep}
+        />
+      );
     case 'redeem':
-      return <RedeemStepper />;
+      return (
+        <RedeemStepper
+          activeStep={activeStep}
+          onNext={incrementActiveStep}
+          onBack={decrementActiveStep}
+        />
+      );
     default:
       return null;
   }
@@ -25,8 +46,20 @@ const DrawerContents = ({ action }) => {
 
 const Drawer = () => {
   const dispatch = useDispatch();
-  const { title, description, action } = useSelector(({ drawer }) => drawer);
-  const closeDrawer = () => dispatch(drawerSlice.actions.clearState());
+  const { title, description, action, activeStep } = useSelector(
+    ({ drawer }) => drawer
+  );
+  const setActiveStep = (step) =>
+    dispatch(drawerSlice.actions.setActiveStep(step));
+  const incrementActiveStep = () =>
+    dispatch(drawerSlice.actions.incrementActiveStep());
+  const decrementActiveStep = () =>
+    dispatch(drawerSlice.actions.decrementActiveStep());
+  const closeDrawer = () => {
+    dispatch(drawerSlice.actions.clearState());
+    dispatch(drawerDepositSlice.actions.clearState());
+    dispatch(drawerRedeemSlice.actions.clearState());
+  };
 
   return (
     <MuiDrawer
@@ -93,7 +126,13 @@ const Drawer = () => {
             </Stack>
           </Stack>
           <Stack sx={{ mt: 3 }}>
-            <DrawerContents action={action} />
+            <DrawerContents
+              action={action}
+              activeStep={activeStep}
+              setActiveStep={setActiveStep}
+              incrementActiveStep={incrementActiveStep}
+              decrementActiveStep={decrementActiveStep}
+            />
           </Stack>
         </Stack>
       </Scrollbar>

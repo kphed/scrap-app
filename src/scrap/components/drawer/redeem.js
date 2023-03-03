@@ -40,8 +40,8 @@ const getStepContentStyle = (activeStep, step) => ({
   }),
 });
 
-const Redeem = () => {
-  const { activeStep, amount, receive, errorMsg } = useSelector(
+const Redeem = ({ activeStep, onNext, onBack }) => {
+  const { amount, receive, errorMsg } = useSelector(
     ({ drawerRedeem }) => drawerRedeem
   );
   const dispatch = useDispatch();
@@ -62,8 +62,6 @@ const Redeem = () => {
   } = useContractWrite(redeemConfig);
 
   // Store
-  const onNext = () => dispatch(incrementActiveStep());
-  const onBack = () => dispatch(decrementActiveStep());
   const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
   const inputOnClick = () => {
     if (errorMsg) return dispatch(setErrorMsg(''));

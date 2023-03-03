@@ -28,15 +28,8 @@ import ButtonsOption from './options/buttons';
 import ConfirmationOption from './options/confirmation';
 import TransactionOption from './options/transaction';
 
-const {
-  setTokenIndex,
-  setAmount,
-  setReceive,
-  setActiveStep,
-  incrementActiveStep,
-  decrementActiveStep,
-  setErrorMsg,
-} = drawerDepositSlice.actions;
+const { setTokenIndex, setAmount, setReceive, setErrorMsg } =
+  drawerDepositSlice.actions;
 
 const getStepContentStyle = (activeStep, step) => ({
   borderLeftColor: 'divider',
@@ -47,8 +40,8 @@ const getStepContentStyle = (activeStep, step) => ({
   }),
 });
 
-const Deposit = () => {
-  const { activeStep, tokenIndex, amount, receive, errorMsg } = useSelector(
+const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
+  const { tokenIndex, amount, receive, errorMsg } = useSelector(
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
@@ -75,8 +68,6 @@ const Deposit = () => {
 
   // Store
   const onSelect = (index) => dispatch(setTokenIndex(index));
-  const onNext = () => dispatch(incrementActiveStep());
-  const onBack = () => dispatch(decrementActiveStep());
   const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
   const inputOnBlur = () => dispatch(setAmount(formatInputValue(amount)));
   const inputOnClick = () => {
@@ -194,7 +185,14 @@ const Deposit = () => {
             bottomTitle="Receiving"
             bottomSubtitle="wsLYRA"
             bottomValue={formatDisplayValue(receive)}
-            onBack={onBack}
+            onBack={() => {
+              // Skip approval step if allowance is sufficient
+              if (!needsApproval(amount, allowance)) {
+                return dispatch(setActiveStep(1));
+              }
+
+              onBack();
+            }}
             onNext={() => {
               deposit();
               onNext();
