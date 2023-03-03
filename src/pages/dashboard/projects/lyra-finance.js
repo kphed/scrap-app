@@ -59,7 +59,7 @@ const LyraFinance = () => {
   const depositOnClick = () =>
     dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
   const redeemOnClick = () =>
-    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
+    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.redeem));
 
   return (
     <>

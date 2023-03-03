@@ -45,7 +45,7 @@ const RoboVaultAppCard = ({
         </Avatar>
       }
       title="Robo Vault"
-      subheader="Deposit stkLYRA or LYRA and receive wsLYRA, which automatically compounds your rewards and is instantly exchangeable for LYRA."
+      subheader="Safely boosts your staked LYRA reward rate by automatically claiming rewards and compounding the principal."
     />
     <CardContent style={styles.cardContent}>
       <Card

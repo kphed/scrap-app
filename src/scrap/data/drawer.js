@@ -29,7 +29,7 @@ export const contents = {
           deposit: {
             title: 'Deposit',
             description:
-              'Deposit stkLYRA or LYRA and receive wsLYRA, which auto-claims your rewards and is exchangeable for LYRA.',
+              'Deposit stkLYRA or LYRA and receive wsLYRA, which automatically claims your rewards and is exchangeable for LYRA.',
           },
           redeem: {
             title: 'Redeem',
