@@ -45,7 +45,7 @@ const RoboVaultAppCard = ({
         </Avatar>
       }
       title="Robo Vault"
-      subheader="Deposit stkLYRA or LYRA and receive wsLYRA, which automatically maximizes your rewards."
+      subheader="Deposit stkLYRA or LYRA and receive wsLYRA, which automatically compounds your rewards and is instantly exchangeable for LYRA."
     />
     <CardContent style={styles.cardContent}>
       <Card
@@ -54,7 +54,7 @@ const RoboVaultAppCard = ({
       >
         <Stack divider={<Divider />}>
           <CardOption
-            title="Audit Status"
+            title="Contract Audit Status"
             subtitle="In-Progress"
             icon={
               <Image
@@ -66,8 +66,8 @@ const RoboVaultAppCard = ({
             }
           />
           <CardOption
-            title="Reward Rate"
-            subtitle={`${rewardRate}% APY`}
+            title="Annual Reward Rate"
+            subtitle={`${rewardRate}%`}
             icon={
               <Image
                 src={RewardsIcon}

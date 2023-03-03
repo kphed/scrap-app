@@ -45,7 +45,7 @@ const StakedLiquidityAppCard = ({
         </Avatar>
       }
       title="Staked Liquidity"
-      subheader="Instantly exchange your wsLYRA for LYRA without waiting the 14-day stkLYRA unstaking period."
+      subheader="Exchange your wsLYRA for LYRA without waiting the 14-day stkLYRA unstaking period."
     />
     <CardContent style={styles.cardContent}>
       <Card

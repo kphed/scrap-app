@@ -29,7 +29,7 @@ export const contents = {
           deposit: {
             title: 'Deposit',
             description:
-              'Deposit LYRA or stkLYRA into the Robo Vault and receive wsLYRA (wrapped-staked stkLYRA).',
+              'Deposit stkLYRA or LYRA and receive wsLYRA, which auto-claims your rewards and is exchangeable for LYRA.',
           },
           redeem: {
             title: 'Redeem',
