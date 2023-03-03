@@ -8,14 +8,12 @@ import {
 } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerRedeemSlice from 'store/reducers/drawer/redeem';
+import { validateAmount, formatReceive } from 'src/scrap/data/drawer';
 import {
-  VAULT_PARAMS,
-  getRedeemTokens,
-  validateAmount,
-  formatAmount,
-  formatReceive,
-  callStaticRedeemWsLYRA,
-} from 'src/scrap/data/drawer';
+  useRedeemBalanceParams,
+  usePrepareContractWriteRedeemParams,
+  callStaticRedeem,
+} from 'src/contracts/projects/lyra-finance';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import InputOption from './options/input';
@@ -30,30 +28,28 @@ const {
   setErrorMsg,
 } = drawerRedeemSlice.actions;
 
+const getStepContentStyle = (activeStep, step) => ({
+  borderLeftColor: 'divider',
+  borderLeftWidth: 2,
+  ml: '20px',
+  ...(activeStep === step && {
+    py: 4,
+  }),
+});
+
 const Redeem = ({ project, app }) => {
   const { activeStep, amount, receive, errorMsg } = useSelector(
     ({ drawerRedeem }) => drawerRedeem
   );
   const dispatch = useDispatch();
-  const {
-    symbol: tokenSymbol,
-    address: tokenAddress,
-    redeemFunctionName,
-  } = getRedeemTokens(project, app)[0];
+  const tokenSymbol = 'wsLYRA';
 
   // Wagmi
   const { address } = useAccount();
-  const { data: balance } = useBalance({
-    address,
-    token: tokenAddress,
-    watch: true,
-  });
-  const { config: redeemConfig } = usePrepareContractWrite({
-    address: VAULT_PARAMS.VAULT_ADDRESS,
-    abi: VAULT_PARAMS.VAULT_ABI,
-    functionName: redeemFunctionName,
-    args: [formatAmount(amount), address, address],
-  });
+  const { data: balance } = useBalance(useRedeemBalanceParams(address));
+  const { config: redeemConfig } = usePrepareContractWrite(
+    usePrepareContractWriteRedeemParams(amount, address)
+  );
   const {
     data,
     error,
@@ -72,106 +68,96 @@ const Redeem = ({ project, app }) => {
 
   useEffect(() => {
     if (address && activeStep === 0 && amount !== '0') {
-      const formattedAmount = formatAmount(amount);
+      (async function () {
+        const assets = await callStaticRedeem(amount, address);
 
-      callStaticRedeemWsLYRA(formattedAmount, address).then((assets) =>
-        dispatch(setReceive(assets.toString()))
-      );
+        dispatch(setReceive(assets));
+      })();
     }
-  }, [address, activeStep, amount, receive]);
-
-  const steps = [
-    {
-      title: 'INPUT AMOUNT',
-      component: (
-        <InputOption
-          text="How much would you like to redeem?"
-          inputError={errorMsg}
-          inputLabel="Amount"
-          inputValue={amount}
-          inputOnChange={inputOnChange}
-          inputOnClick={inputOnClick}
-          formHelperText={`Balance: ${
-            balance ? balance.formatted : '0'
-          } ${tokenSymbol}`}
-          onBack={onBack}
-          onNext={() => {
-            const _errorMsg = validateAmount(amount, balance.value);
-
-            if (_errorMsg) {
-              return dispatch(setErrorMsg(_errorMsg));
-            }
-
-            onNext();
-          }}
-        />
-      ),
-    },
-    {
-      title: 'CONFIRM REDEMPTION',
-      component: (
-        <ConfirmationOption
-          text="Confirm the details below, then click submit to proceed with
-          your redemption."
-          leftTitle="Redeeming"
-          leftSubtitle={tokenSymbol}
-          leftValue={amount}
-          rightTitle="Receiving"
-          rightSubtitle="stkLYRA"
-          rightValue={formatReceive(receive)}
-          onBack={onBack}
-          onNext={() => {
-            deposit();
-            onNext();
-          }}
-        />
-      ),
-    },
-    {
-      title: 'TRANSACTION DETAILS',
-      component: (
-        <TransactionOption
-          data={data}
-          error={error}
-          isError={isError}
-          isSuccess={isSuccess}
-          onBack={onBack}
-          onNext={deposit}
-        />
-      ),
-    },
-  ];
+  }, [address, activeStep, amount]);
 
   return (
     <Stepper activeStep={activeStep}>
-      {steps.map((step, index) => {
-        const isCurrentStep = activeStep === index;
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            INPUT AMOUNT
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 0)}>
+          <InputOption
+            text="How much would you like to redeem?"
+            inputError={errorMsg}
+            inputLabel="Amount"
+            inputValue={amount}
+            inputOnChange={inputOnChange}
+            inputOnClick={inputOnClick}
+            formHelperText={`Balance: ${
+              balance ? balance.formatted : '0'
+            } ${tokenSymbol}`}
+            onBack={onBack}
+            onNext={() => {
+              const _errorMsg = validateAmount(amount, balance.value);
 
-        return (
-          <Step key={step.title}>
-            <StepLabel StepIconComponent={StepIcon}>
-              <Typography
-                sx={{ ml: 2 }}
-                variant="overline"
-              >
-                {step.title}
-              </Typography>
-            </StepLabel>
-            <StepContent
-              sx={{
-                borderLeftColor: 'divider',
-                borderLeftWidth: 2,
-                ml: '20px',
-                ...(isCurrentStep && {
-                  py: 4,
-                }),
-              }}
-            >
-              {step.component}
-            </StepContent>
-          </Step>
-        );
-      })}
+              if (_errorMsg) {
+                return dispatch(setErrorMsg(_errorMsg));
+              }
+
+              onNext();
+            }}
+          />
+        </StepContent>
+      </Step>
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            CONFIRM REDEMPTION
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 1)}>
+          <ConfirmationOption
+            text="Confirm the details below, then click submit to proceed with
+          your redemption."
+            leftTitle="Redeeming"
+            leftSubtitle={tokenSymbol}
+            leftValue={amount}
+            rightTitle="Receiving"
+            rightSubtitle="stkLYRA"
+            rightValue={formatReceive(receive)}
+            onBack={onBack}
+            onNext={() => {
+              deposit();
+              onNext();
+            }}
+          />
+        </StepContent>
+      </Step>
+      <Step>
+        <StepLabel StepIconComponent={StepIcon}>
+          <Typography
+            sx={{ ml: 2 }}
+            variant="overline"
+          >
+            TRANSACTION DETAILS
+          </Typography>
+        </StepLabel>
+        <StepContent sx={getStepContentStyle(activeStep, 2)}>
+          <TransactionOption
+            data={data}
+            error={error}
+            isError={isError}
+            isSuccess={isSuccess}
+            onBack={onBack}
+            onNext={deposit}
+          />
+        </StepContent>
+      </Step>
     </Stepper>
   );
 };

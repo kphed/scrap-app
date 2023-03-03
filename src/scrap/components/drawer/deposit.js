@@ -18,7 +18,7 @@ import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import {
   depositTokens,
-  useBalanceParams,
+  useDepositBalanceParams,
   useContractReadAllowanceParams,
   usePrepareContractWriteDepositParams,
   callStaticDeposit,
@@ -57,7 +57,9 @@ const Deposit = () => {
 
   // Wagmi
   const { address } = useAccount();
-  const { data: balance } = useBalance(useBalanceParams(tokenIndex, address));
+  const { data: balance } = useBalance(
+    useDepositBalanceParams(tokenIndex, address)
+  );
   const { data: allowance } = useContractRead(
     useContractReadAllowanceParams(tokenIndex, address)
   );
