@@ -14,9 +14,9 @@ function descendingComparator(a, b, sortBy) {
 }
 
 function getComparator(sortDir, sortBy) {
-  return (sortDir === 'desc'
+  return sortDir === 'desc'
     ? (a, b) => descendingComparator(a, b, sortBy)
-    : (a, b) => -descendingComparator(a, b, sortBy));
+    : (a, b) => -descendingComparator(a, b, sortBy);
 }
 
 export function applySort(documents, sortBy, sortDir) {
@@ -24,17 +24,14 @@ export function applySort(documents, sortBy, sortDir) {
   const stabilizedThis = documents.map((el, index) => [el, index]);
 
   stabilizedThis.sort((a, b) => {
-    // @ts-ignore
     const newOrder = comparator(a[0], b[0]);
 
     if (newOrder !== 0) {
       return newOrder;
     }
 
-    // @ts-ignore
     return a[1] - b[1];
   });
 
-  // @ts-ignore
   return stabilizedThis.map((el) => el[0]);
 }

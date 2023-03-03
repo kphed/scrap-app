@@ -4,14 +4,22 @@ import { alpha, useTheme } from '@mui/material/styles';
 export const Toaster = () => {
   const theme = useTheme();
 
+  const isDark = theme.palette.mode === 'dark';
+  const background = isDark
+    ? theme.palette.neutral[50]
+    : theme.palette.neutral[900];
+  const color = isDark
+    ? theme.palette.common.black
+    : theme.palette.common.white;
+
   return (
     <HotToaster
-      position="bottom-right"
+      position="top-center"
       toastOptions={{
         style: {
+          color,
+          background,
           backdropFilter: 'blur(6px)',
-          background: alpha(theme.palette.neutral[900], 0.8),
-          color: theme.palette.common.white,
           boxShadow: theme.shadows[16],
         },
       }}

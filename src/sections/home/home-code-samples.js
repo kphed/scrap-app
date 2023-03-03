@@ -232,10 +232,11 @@ export const HomeCodeSamples = () => {
         }}
       >
         <SyntaxHighlighter
-          children={code}
           language={currentLang}
           style={codeStyle}
-        />
+        >
+          {code}
+        </SyntaxHighlighter>
       </Box>
     </Box>
   );

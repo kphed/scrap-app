@@ -25565,7 +25565,7 @@ const EcommerceWorldMap = (props) => {
 };
 
 EcommerceWorldMap.propTypes = {
-  markerColor: PropTypes.string.isRequired
+  markerColor: PropTypes.string.isRequired,
 };
 
 const memoized = memo(EcommerceWorldMap);

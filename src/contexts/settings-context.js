@@ -5,7 +5,6 @@ import {
   useMemo,
   useState,
 } from 'react';
-import PropTypes from 'prop-types';
 import isEqual from 'lodash.isequal';
 
 const STORAGE_KEY = 'app.settings';
@@ -57,10 +56,10 @@ const initialState = {
 
 export const SettingsContext = createContext({
   ...initialState,
-  // handleDrawerClose: () => {},
-  // handleDrawerOpen: () => {},
-  // handleReset: () => {},
-  // handleUpdate: () => {},
+  handleDrawerClose: null,
+  handleDrawerOpen: null,
+  handleReset: null,
+  handleUpdate: null,
   isCustom: false,
 });
 
@@ -72,7 +71,7 @@ export const SettingsProvider = (props) => {
     if (showSplash && state.isInitialized) {
       setShowSplash(false);
     }
-  }, [showSplash, state.isInitialized]);
+  }, [showSplash, state.isInitialized, setShowSplash]);
 
   useEffect(() => {
     const restored = restoreSettings();
@@ -154,10 +153,6 @@ export const SettingsProvider = (props) => {
       {children}
     </SettingsContext.Provider>
   );
-};
-
-SettingsProvider.propTypes = {
-  children: PropTypes.node.isRequired,
 };
 
 export const SettingsConsumer = SettingsContext.Consumer;

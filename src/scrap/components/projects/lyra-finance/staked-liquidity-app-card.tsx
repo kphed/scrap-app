@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -9,10 +10,6 @@ import {
   Divider,
   Button,
 } from '@mui/material';
-import LiquidIcon from 'public/icons/liquid.png';
-import ProviderIcon from 'public/icons/provider.png';
-import PoolTokensIcon from 'public/icons/pool-tokens.png';
-import ExchangeIcon from 'public/icons/exchange.png';
 import CardOption from '../card-option';
 
 const styles = {
@@ -37,7 +34,7 @@ const StakedLiquidityAppCard = ({
           sx={styles.cardHeaderIcon}
         >
           <Image
-            src={LiquidIcon}
+            src="/icons/liquid.png"
             height={27.5}
             width={27.5}
             alt="Staked Liquidity"
@@ -61,7 +58,7 @@ const StakedLiquidityAppCard = ({
             subtitle="Curve Finance"
             icon={
               <Image
-                src={ProviderIcon}
+                src="/icons/provider.png"
                 height={24}
                 width={24}
                 alt="Provider icon"
@@ -73,7 +70,7 @@ const StakedLiquidityAppCard = ({
             subtitle={`${poolLyraBalance} LYRA / ${poolWsLyraBalance} wsLYRA`}
             icon={
               <Image
-                src={PoolTokensIcon}
+                src="/icons/pool-tokens.png"
                 height={24}
                 width={24}
                 alt="Pool Tokens icon"
@@ -85,7 +82,7 @@ const StakedLiquidityAppCard = ({
             subtitle={`1 LYRA <=> ${lyraToWsLyraExchangeRate} wsLYRA`}
             icon={
               <Image
-                src={ExchangeIcon}
+                src="/icons/exchange.png"
                 height={24}
                 width={24}
                 alt="Exchange icon"
@@ -115,4 +112,4 @@ const StakedLiquidityAppCard = ({
   </Card>
 );
 
-export default StakedLiquidityAppCard;
+export default memo(StakedLiquidityAppCard);

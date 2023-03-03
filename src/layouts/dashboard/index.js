@@ -1,11 +1,9 @@
-import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import PropTypes from 'prop-types';
+import { memo } from 'react';
 import { useSettings } from '../../hooks/use-settings';
 import { VerticalLayout } from './vertical-layout';
 import { getSections } from './config';
 
-export const Layout = (props) => {
+const Layout = (props) => {
   const settings = useSettings();
   const sections = getSections();
 
@@ -24,6 +22,4 @@ export const Layout = (props) => {
   );
 };
 
-Layout.propTypes = {
-  children: PropTypes.node,
-};
+export default memo(Layout);

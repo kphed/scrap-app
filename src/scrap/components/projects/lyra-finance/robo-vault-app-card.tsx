@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Image from 'next/image';
 import {
   Card,
@@ -7,10 +8,6 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
-import RobotIcon from 'public/icons/robot.png';
-import ShieldIcon from 'public/icons/shield.png';
-import RewardsIcon from 'public/icons/rewards.png';
-import DepositsIcon from 'public/icons/deposits.png';
 import CardOption from '../card-option';
 import CardButton from '../card-button';
 
@@ -37,7 +34,7 @@ const RoboVaultAppCard = ({
           sx={styles.cardHeaderIcon}
         >
           <Image
-            src={RobotIcon}
+            src="/icons/robot.png"
             height={27.5}
             width={27.5}
             alt="Robo Vault icon"
@@ -61,7 +58,7 @@ const RoboVaultAppCard = ({
             subtitle="In-Progress"
             icon={
               <Image
-                src={ShieldIcon}
+                src="/icons/shield.png"
                 height={24}
                 width={24}
                 alt="Shield icon"
@@ -73,7 +70,7 @@ const RoboVaultAppCard = ({
             subtitle={`${rewardRate}%`}
             icon={
               <Image
-                src={RewardsIcon}
+                src="/icons/rewards.png"
                 height={24}
                 width={24}
                 alt="Rewards icon"
@@ -85,7 +82,7 @@ const RoboVaultAppCard = ({
             subtitle={`${totalDeposits} stkLYRA`}
             icon={
               <Image
-                src={DepositsIcon}
+                src="/icons/deposits.png"
                 height={24}
                 width={24}
                 alt="Deposits icon"
@@ -118,4 +115,4 @@ const RoboVaultAppCard = ({
   </Card>
 );
 
-export default RoboVaultAppCard;
+export default memo(RoboVaultAppCard);

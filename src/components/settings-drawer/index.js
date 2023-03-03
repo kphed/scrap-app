@@ -2,7 +2,15 @@ import { useCallback } from 'react';
 import PropTypes from 'prop-types';
 import RefreshCcw01Icon from '@untitled-ui/icons-react/build/esm/RefreshCcw01';
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
-import { Badge, badgeClasses, Drawer, IconButton, Stack, SvgIcon, Typography } from '@mui/material';
+import {
+  Badge,
+  badgeClasses,
+  Drawer,
+  IconButton,
+  Stack,
+  SvgIcon,
+  Typography,
+} from '@mui/material';
 import { Scrollbar } from '../scrollbar';
 import { OptionsColorPreset } from './options-color-preset';
 import { OptionsContrast } from './options-contrast';
@@ -13,13 +21,24 @@ import { OptionsColorScheme } from './options-color-scheme';
 import { OptionsStretch } from './options-stretch';
 
 export const SettingsDrawer = (props) => {
-  const { canReset, onClose, onUpdate, onReset, open, values = {}, ...other } = props;
+  const {
+    canReset,
+    onClose,
+    onUpdate,
+    onReset,
+    open,
+    values = {},
+    ...other
+  } = props;
 
-  const handleFieldUpdate = useCallback((field, value) => {
-    onUpdate?.({
-      [field]: value
-    });
-  }, [onUpdate]);
+  const handleFieldUpdate = useCallback(
+    (field, value) => {
+      onUpdate?.({
+        [field]: value,
+      });
+    },
+    [onUpdate]
+  );
 
   return (
     <Drawer
@@ -29,27 +48,28 @@ export const SettingsDrawer = (props) => {
       open={open}
       ModalProps={{
         BackdropProps: {
-          invisible: true
+          invisible: true,
         },
-        sx: { zIndex: 1400 }
+        sx: { zIndex: 1400 },
       }}
       PaperProps={{
         elevation: 24,
         sx: {
           maxWidth: '100%',
-          width: 440
-        }
+          width: 440,
+        },
       }}
-      {...other}>
+      {...other}
+    >
       <Scrollbar
         sx={{
           height: '100%',
           '& .simplebar-content': {
-            height: '100%'
+            height: '100%',
           },
           '& .simplebar-scrollbar:before': {
-            background: 'var(--nav-scrollbar-color)'
-          }
+            background: 'var(--nav-scrollbar-color)',
+          },
         }}
       >
         <Stack
@@ -59,12 +79,10 @@ export const SettingsDrawer = (props) => {
           spacing={3}
           sx={{
             px: 3,
-            pt: 2
+            pt: 2,
           }}
         >
-          <Typography variant="h6">
-            App Settings
-          </Typography>
+          <Typography variant="h6">App Settings</Typography>
           <Stack
             alignItems="center"
             direction="row"
@@ -73,7 +91,7 @@ export const SettingsDrawer = (props) => {
             <Badge
               anchorOrigin={{
                 horizontal: 'right',
-                vertical: 'top'
+                vertical: 'top',
               }}
               color="error"
               sx={{
@@ -81,9 +99,9 @@ export const SettingsDrawer = (props) => {
                   top: 6,
                   right: 6,
                   ...(!canReset && {
-                    display: 'none'
-                  })
-                }
+                    display: 'none',
+                  }),
+                },
               }}
               variant="dot"
             >
@@ -150,6 +168,5 @@ SettingsDrawer.propTypes = {
   onReset: PropTypes.func,
   onUpdate: PropTypes.func,
   open: PropTypes.bool,
-  // @ts-ignore
-  values: PropTypes.object
+  values: PropTypes.object,
 };

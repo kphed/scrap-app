@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { useDispatch } from 'react-redux';
 import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { BigNumber } from 'bignumber.js';
 import { Box, Container, Stack } from '@mui/material';
 import drawerSlice from 'src/store/reducers/drawer';
-import { Layout } from 'layouts/dashboard';
+import Layout from 'src/layouts/dashboard';
 import Hero from 'src/scrap/components/projects/lyra-finance/hero';
 import RoboVaultAppCard from 'src/scrap/components/projects/lyra-finance/robo-vault-app-card';
 import StakedLiquidityAppCard from 'src/scrap/components/projects/lyra-finance/staked-liquidity-app-card';
@@ -62,7 +63,7 @@ const LyraFinance = () => {
     dispatch(drawerSlice.actions.setDrawer(setDrawerParams.redeem));
 
   return (
-    <>
+    <Layout>
       <Box
         component="main"
         sx={{
@@ -102,10 +103,8 @@ const LyraFinance = () => {
         </Container>
       </Box>
       <Drawer />
-    </>
+    </Layout>
   );
 };
 
-LyraFinance.getLayout = (page) => <Layout>{page}</Layout>;
-
-export default LyraFinance;
+export default memo(LyraFinance);

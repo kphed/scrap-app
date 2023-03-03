@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import PlusIcon from '@untitled-ui/icons-react/build/esm/Plus';
 import {
   Box,
@@ -9,7 +10,7 @@ import {
   Unstable_Grid2 as Grid,
 } from '@mui/material';
 import { useSettings } from 'src/hooks/use-settings';
-import { Layout as DashboardLayout } from 'src/layouts/dashboard';
+import Layout from 'src/layouts/dashboard';
 import { LogisticsDeviatedVehicles } from 'src/sections/dashboard/logistics/logistics-deviated-vehicles';
 import { LogisticsErrorVehicles } from 'src/sections/dashboard/logistics/logistics-error-vehicles';
 import { LogisticsLateVehicles } from 'src/sections/dashboard/logistics/logistics-late-vehicles';
@@ -18,11 +19,11 @@ import { LogisticsVehiclesCondition } from 'src/sections/dashboard/logistics/log
 import { LogisticsVehiclesList } from 'src/sections/dashboard/logistics/logistics-vehicles-list';
 import { LogisticsVehiclesOverview } from 'src/sections/dashboard/logistics/logistics-vehicles-overview';
 
-const Page = () => {
+const Dashboard = () => {
   const settings = useSettings();
 
   return (
-    <>
+    <Layout>
       <Box
         component="main"
         sx={{
@@ -152,10 +153,8 @@ const Page = () => {
           </Grid>
         </Container>
       </Box>
-    </>
+    </Layout>
   );
 };
 
-Page.getLayout = (page) => <DashboardLayout>{page}</DashboardLayout>;
-
-export default Page;
+export default memo(Dashboard);

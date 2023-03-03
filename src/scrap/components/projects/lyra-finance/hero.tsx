@@ -1,7 +1,7 @@
+import { memo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button, Typography, Unstable_Grid2 as Grid } from '@mui/material';
-import lyraFinance from 'public/logos/lyra-finance.png';
 
 const Hero = () => (
   <Grid
@@ -56,7 +56,7 @@ const Hero = () => (
       }}
     >
       <Image
-        src={lyraFinance}
+        src="/logos/lyra-finance.png"
         height={200}
         width={200}
         alt="Lyra Finance logo"
@@ -66,4 +66,4 @@ const Hero = () => (
   </Grid>
 );
 
-export default Hero;
+export default memo(Hero);

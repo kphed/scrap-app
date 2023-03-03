@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Stack, Typography, Button } from '@mui/material';
 
 const ButtonsOption = ({ text, onBack, onNext, onNextText }) => {
@@ -29,4 +30,4 @@ const ButtonsOption = ({ text, onBack, onNext, onNextText }) => {
   );
 };
 
-export default ButtonsOption;
+export default memo(ButtonsOption);

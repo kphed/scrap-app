@@ -1,3 +1,5 @@
+import { memo } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import LightningIcon from '@untitled-ui/icons-react/build/esm/Lightning02';
 import {
@@ -18,7 +20,7 @@ const Home = () => {
       sx={{
         backgroundRepeat: 'no-repeat',
         backgroundPosition: 'top center',
-        backgroundImage: 'url("/assets/gradient-bg.svg")',
+        backgroundImage: 'url("/images/gradient-bg.svg")',
         pt: '120px',
       }}
     >
@@ -90,12 +92,13 @@ const Home = () => {
               },
             }}
           >
-            <img
+            <Image
               src={
                 theme.palette.mode === 'dark'
-                  ? '/assets/home-thumbnail-dark.png'
-                  : '/assets/home-thumbnail-light.png'
+                  ? '/images/home-thumbnail-dark.png'
+                  : '/images/home-thumbnail-light.png'
               }
+              alt="Thumbnail"
             />
           </Box>
           <Box
@@ -120,4 +123,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default memo(Home);

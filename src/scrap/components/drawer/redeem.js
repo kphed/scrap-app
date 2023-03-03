@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useAccount, useBalance } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
-import drawerRedeemSlice from 'store/reducers/drawer/redeem';
+import drawerRedeemSlice from 'src/store/reducers/drawer/redeem';
 import { validateAmount } from 'src/scrap/data/drawer';
 import {
   useRedeemBalanceParams,
@@ -146,4 +146,4 @@ const Redeem = ({ activeStep, onNext, onBack }) => {
   );
 };
 
-export default Redeem;
+export default memo(Redeem);

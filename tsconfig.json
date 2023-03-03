@@ -18,59 +18,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "paths": {
-      "api/*": [
-        "./src/api/*"
-      ],
-      "components/*": [
-        "./src/components/*"
-      ],
-      "contexts/*": [
-        "./src/contexts/*"
-      ],
-      "guards/*": [
-        "./src/guards/*"
-      ],
-      "hocs/*": [
-        "./src/hocs/*"
-      ],
-      "hooks/*": [
-        "./src/hooks/*"
-      ],
-      "icons/*": [
-        "./src/icons/*"
-      ],
-      "layouts/*": [
-        "./src/layouts/*"
-      ],
-      "libs/*": [
-        "./src/libs/*"
-      ],
-      "locales/*": [
-        "./src/locales/*"
-      ],
-      "pages/*": [
-        "./src/pages/*"
-      ],
-      "sections/*": [
-        "./src/sections/*"
-      ],
-      "store/*": [
-        "./src/store/*"
-      ],
-      "utils/*": [
-        "./src/utils/*"
-      ],
-      "src/*": [
-        "./src/*"
-      ],
-      "scrap/*": [
-        "./src/scrap/*"
-      ],
-      "icons/*": [
-        "./public/icons/*"
-      ]
-    }
   },
   "include": [
     "next-env.d.ts",

@@ -1,9 +1,6 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { usePrepareContractWrite, useContractWrite } from 'wagmi';
 import Image from 'next/image';
-import ErrorIcon from 'public/icons/error.png';
-import PendingIcon from 'public/icons/pending.png';
-import SuccessIcon from 'public/icons/check.png';
 import { Avatar, Stack, Typography } from '@mui/material';
 import StepperButtons from 'src/scrap/components/stepper/buttons';
 
@@ -14,18 +11,18 @@ const interpretErrorCode = (errorCode) => {
 };
 
 const TransactionIcon = ({ isError, isSuccess }) => {
-  let icon = PendingIcon;
+  let icon = '/icons/pending.png';
   let iconBackgroundColor = 'warning.main';
   let iconHeight = 22.5;
   let iconWidth = 22.5;
 
   if (isError) {
-    icon = ErrorIcon;
+    icon = '/icons/error.png';
     iconBackgroundColor = 'error.main';
     iconHeight = 20;
     iconWidth = 20;
   } else if (isSuccess) {
-    icon = SuccessIcon;
+    icon = '/icons/check.png';
     iconBackgroundColor = 'success.main';
     iconHeight = 22.5;
     iconWidth = 22.5;
@@ -133,4 +130,4 @@ const TransactionOption = ({
   );
 };
 
-export default TransactionOption;
+export default memo(TransactionOption);

@@ -12,7 +12,7 @@ export const DropdownMenu = (props) => {
       anchorEl={anchorEl || ctx.anchorEl}
       anchorOrigin={{
         horizontal: 'left',
-        vertical: 'bottom'
+        vertical: 'bottom',
       }}
       open={ctx.open}
       PaperProps={{
@@ -21,15 +21,16 @@ export const DropdownMenu = (props) => {
         onMouseLeave: ctx.onMenuLeave,
         sx: {
           ...PaperProps?.sx,
-          pointerEvents: 'auto'
-        }
+          pointerEvents: 'auto',
+        },
       }}
       sx={{ pointerEvents: 'none' }}
       transformOrigin={{
         horizontal: 'left',
-        vertical: 'top'
+        vertical: 'top',
       }}
-      {...other}>
+      {...other}
+    >
       {children}
     </Popover>
   );
@@ -37,11 +38,9 @@ export const DropdownMenu = (props) => {
 
 DropdownMenu.propTypes = {
   anchorEl: PropTypes.any,
-  // @ts-ignore
   anchorOrigin: PropTypes.object,
   children: PropTypes.any,
   disableScrollLock: PropTypes.bool,
   PaperProps: PropTypes.object,
-  // @ts-ignore
-  transformOrigin: PropTypes.object
+  transformOrigin: PropTypes.object,
 };

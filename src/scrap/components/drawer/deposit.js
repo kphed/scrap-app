@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
-import drawerDepositSlice from 'store/reducers/drawer/deposit';
+import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
 import { validateAmount, needsApproval } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
@@ -207,4 +207,4 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
   );
 };
 
-export default Deposit;
+export default memo(Deposit);

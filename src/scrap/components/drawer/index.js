@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import {
   Drawer as MuiDrawer,
@@ -7,10 +8,10 @@ import {
   Typography,
 } from '@mui/material';
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
-import { Scrollbar } from 'components/scrollbar';
-import drawerSlice from 'store/reducers/drawer';
-import drawerDepositSlice from 'store/reducers/drawer/deposit';
-import drawerRedeemSlice from 'store/reducers/drawer/redeem';
+import { Scrollbar } from 'src/components/scrollbar';
+import drawerSlice from 'src/store/reducers/drawer';
+import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
+import drawerRedeemSlice from 'src/store/reducers/drawer/redeem';
 import DepositStepper from './deposit';
 import RedeemStepper from './redeem';
 
@@ -140,4 +141,4 @@ const Drawer = () => {
   );
 };
 
-export default Drawer;
+export default memo(Drawer);
