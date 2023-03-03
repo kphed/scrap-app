@@ -14,6 +14,7 @@ const InputOption = ({
   inputValue,
   inputOnChange,
   inputOnClick,
+  inputOnBlur,
   formHelperText,
   onBack,
   onNext,
@@ -33,6 +34,7 @@ const InputOption = ({
           value={inputValue}
           onChange={inputOnChange}
           onClick={inputOnClick}
+          onBlur={inputOnBlur}
         />
         <FormHelperText sx={{ mt: '8px' }}>{formHelperText}</FormHelperText>
       </FormControl>

@@ -1,41 +1,42 @@
-import { Card, Stack, Typography, Divider } from '@mui/material';
+import { Card, Stack, Typography } from '@mui/material';
 import StepperButtons from 'src/scrap/components/stepper/buttons';
 
-const ConfirmationDetails = ({ title, value, subtitle }) => (
-  <Stack
-    alignItems="center"
-    justifyContent="center"
-    spacing={0.1}
+const ConfirmationDetails = ({ title, subtitle, value }) => (
+  <Card
+    variant="outlined"
+    style={{ padding: '8px', height: '85px' }}
   >
-    <Typography
-      variant="subtitle1"
-      style={{ fontSize: '14px' }}
+    <Stack
+      alignItems="center"
+      justifyContent="center"
+      spacing={0.1}
+      style={{ height: '100%' }}
     >
-      {title}
-    </Typography>
-    <Typography
-      color="text.secondary"
-      variant="caption"
-    >
-      {value}
-    </Typography>
-    <Typography
-      color="text.secondary"
-      variant="caption"
-    >
-      {subtitle}
-    </Typography>
-  </Stack>
+      <Typography
+        variant="subtitle1"
+        style={{ fontSize: '14px' }}
+      >
+        {`${title} (${subtitle}):`}
+      </Typography>
+      <Typography
+        color="text.secondary"
+        variant="subtitle1"
+        style={{ fontSize: '14px' }}
+      >
+        {value}
+      </Typography>
+    </Stack>
+  </Card>
 );
 
 const ConfirmationOption = ({
   text,
-  leftTitle,
-  leftSubtitle,
-  leftValue,
-  rightTitle,
-  rightSubtitle,
-  rightValue,
+  topTitle,
+  topSubtitle,
+  topValue,
+  bottomTitle,
+  bottomSubtitle,
+  bottomValue,
   onBack,
   onNext,
 }) => (
@@ -54,34 +55,16 @@ const ConfirmationOption = ({
         {text}
       </Typography>
     </div>
-    <Card variant="outlined">
-      <Stack
-        spacing={2}
-        justifyContent="center"
-        style={{ padding: '8px', height: '105px' }}
-      >
-        <Stack
-          direction="row"
-          justifyContent="center"
-          style={{ width: '100%' }}
-          spacing={5.25}
-        >
-          <ConfirmationDetails
-            title={leftTitle}
-            value={leftValue}
-            subtitle={leftSubtitle}
-          />
-          <Stack>
-            <Divider orientation="vertical" />
-          </Stack>
-          <ConfirmationDetails
-            title={rightTitle}
-            value={rightValue}
-            subtitle={rightSubtitle}
-          />
-        </Stack>
-      </Stack>
-    </Card>
+    <ConfirmationDetails
+      title={topTitle}
+      value={topValue}
+      subtitle={topSubtitle}
+    />
+    <ConfirmationDetails
+      title={bottomTitle}
+      value={bottomValue}
+      subtitle={bottomSubtitle}
+    />
     <StepperButtons
       onBack={onBack}
       onNext={onNext}

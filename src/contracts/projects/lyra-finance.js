@@ -113,3 +113,21 @@ export const validateCallStaticRedeem = (
 
   return true;
 };
+
+export const formatInputValue = (value) => {
+  const valueBN =
+    typeof value === 'string' || typeof value === 'number'
+      ? new BigNumber(value)
+      : new BigNumber(value.toString());
+
+  return valueBN.isNaN() ? '0' : valueBN.toFixed(18);
+};
+
+export const formatDisplayValue = (value) => {
+  const valueBN =
+    typeof value === 'string' || typeof value === 'number'
+      ? new BigNumber(value)
+      : new BigNumber(value.toString());
+
+  return valueBN.isNaN() ? '0' : valueBN.dividedBy('1e18').toFixed(18);
+};

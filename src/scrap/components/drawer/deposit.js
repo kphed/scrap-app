@@ -9,11 +9,7 @@ import {
 } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'store/reducers/drawer/deposit';
-import {
-  validateAmount,
-  needsApproval,
-  formatReceive,
-} from 'src/scrap/data/drawer';
+import { validateAmount, needsApproval } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
 import {
@@ -23,6 +19,8 @@ import {
   usePrepareContractWriteDepositParams,
   callStaticDeposit,
   validateCallStaticDeposit,
+  formatInputValue,
+  formatDisplayValue,
 } from 'src/contracts/projects/lyra-finance';
 import SelectorOption from './options/selector';
 import InputOption from './options/input';
@@ -80,6 +78,7 @@ const Deposit = () => {
   const onNext = () => dispatch(incrementActiveStep());
   const onBack = () => dispatch(decrementActiveStep());
   const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
+  const inputOnBlur = () => dispatch(setAmount(formatInputValue(amount)));
   const inputOnClick = () => {
     if (errorMsg) return dispatch(setErrorMsg(''));
   };
@@ -136,6 +135,7 @@ const Deposit = () => {
             inputValue={amount}
             inputOnChange={inputOnChange}
             inputOnClick={inputOnClick}
+            inputOnBlur={inputOnBlur}
             formHelperText={`Balance: ${
               balance ? balance.formatted : '0'
             } ${tokenSymbol}`}
@@ -188,12 +188,12 @@ const Deposit = () => {
           <ConfirmationOption
             text="Confirm the details below, then click submit to proceed with
           your deposit."
-            leftTitle="Depositing"
-            leftSubtitle={tokenSymbol}
-            leftValue={amount}
-            rightTitle="Receiving"
-            rightSubtitle="wsLYRA"
-            rightValue={formatReceive(receive)}
+            topTitle="Depositing"
+            topSubtitle={tokenSymbol}
+            topValue={amount}
+            bottomTitle="Receiving"
+            bottomSubtitle="wsLYRA"
+            bottomValue={formatDisplayValue(receive)}
             onBack={onBack}
             onNext={() => {
               deposit();

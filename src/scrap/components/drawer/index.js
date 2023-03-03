@@ -12,17 +12,12 @@ import drawerSlice from 'store/reducers/drawer';
 import DepositStepper from './deposit';
 import RedeemStepper from './redeem';
 
-const DrawerContents = ({ project, app, action }) => {
+const DrawerContents = ({ action }) => {
   switch (action) {
     case 'deposit':
       return <DepositStepper />;
     case 'redeem':
-      return (
-        <RedeemStepper
-          project={project}
-          app={app}
-        />
-      );
+      return <RedeemStepper />;
     default:
       return null;
   }
@@ -30,9 +25,7 @@ const DrawerContents = ({ project, app, action }) => {
 
 const Drawer = () => {
   const dispatch = useDispatch();
-  const { title, description, project, app, action } = useSelector(
-    ({ drawer }) => drawer
-  );
+  const { title, description, action } = useSelector(({ drawer }) => drawer);
   const closeDrawer = () => dispatch(drawerSlice.actions.clearState());
 
   return (
@@ -100,11 +93,7 @@ const Drawer = () => {
             </Stack>
           </Stack>
           <Stack sx={{ mt: 3 }}>
-            <DrawerContents
-              project={project}
-              app={app}
-              action={action}
-            />
+            <DrawerContents action={action} />
           </Stack>
         </Stack>
       </Scrollbar>

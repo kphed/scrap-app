@@ -4,8 +4,6 @@ import { contents } from 'src/scrap/data/drawer';
 const initialState = {
   title: '',
   description: '',
-  project: '',
-  app: '',
   action: '',
 };
 
@@ -14,8 +12,6 @@ const reducers = {
     return {
       ...state,
       ...contents[project].apps[app].actions[action],
-      project,
-      app,
       action,
     };
   },
