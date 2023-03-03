@@ -1,7 +1,8 @@
-import ErrorIcon from 'icons/error.svg';
-import PendingIcon from 'icons/pending.svg';
-import SuccessIcon from 'icons/confetti.svg';
-import { Avatar, Stack, SvgIcon, Typography } from '@mui/material';
+import Image from 'next/image';
+import ErrorIcon from 'public/icons/error.png';
+import PendingIcon from 'public/icons/pending.png';
+import SuccessIcon from 'public/icons/check.png';
+import { Avatar, Stack, Typography } from '@mui/material';
 import StepperButtons from 'src/scrap/components/stepper/buttons';
 
 const interpretErrorCode = (errorCode) => {
@@ -11,32 +12,37 @@ const interpretErrorCode = (errorCode) => {
 };
 
 const TransactionIcon = ({ isError, isSuccess }) => {
-  let icon = <PendingIcon />;
+  let icon = PendingIcon;
   let iconBackgroundColor = 'warning.main';
-  let iconColor = 'warning.contrastText';
-  let fontSize = 'medium';
+  let iconHeight = 22.5;
+  let iconWidth = 22.5;
 
   if (isError) {
-    icon = <ErrorIcon />;
+    icon = ErrorIcon;
     iconBackgroundColor = 'error.main';
-    iconColor = 'error.contrastText';
-    fontSize = 'large';
+    iconHeight = 20;
+    iconWidth = 20;
   } else if (isSuccess) {
-    icon = <SuccessIcon />;
+    icon = SuccessIcon;
     iconBackgroundColor = 'success.main';
-    iconColor = 'success.contrastText';
+    iconHeight = 22.5;
+    iconWidth = 22.5;
   }
 
   return (
     <Avatar
       sx={{
         backgroundColor: iconBackgroundColor,
-        color: iconColor,
         height: 50,
         width: 50,
       }}
     >
-      <SvgIcon fontSize={fontSize}>{icon}</SvgIcon>
+      <Image
+        src={icon}
+        height={iconHeight}
+        width={iconWidth}
+        alt=""
+      />
     </Avatar>
   );
 };
