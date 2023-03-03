@@ -7,7 +7,7 @@ import {
   useContractWrite,
 } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
-import drawerRedeemSlice from 'src/scrap/store/reducers/drawer/redeem';
+import drawerRedeemSlice from 'store/reducers/drawer/redeem';
 import {
   VAULT_PARAMS,
   getRedeemTokens,

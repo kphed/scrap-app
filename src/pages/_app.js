@@ -22,8 +22,8 @@ import { Toaster } from 'components/toaster';
 import { SettingsConsumer, SettingsProvider } from 'contexts/settings-context';
 import { createEmotionCache } from 'utils/create-emotion-cache';
 import { createTheme } from '../theme';
-import store from 'src/scrap/store';
-import contracts from 'src/scrap/contracts';
+import store from 'src/store';
+import contracts from 'src/contracts';
 
 contracts.INIT_BASE();
 

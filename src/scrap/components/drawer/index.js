@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import { Scrollbar } from 'components/scrollbar';
-import drawerSlice from 'src/scrap/store/reducers/drawer';
+import drawerSlice from 'store/reducers/drawer';
 import DepositStepper from './deposit';
 import RedeemStepper from './redeem';
 

@@ -8,7 +8,7 @@ import {
   useContractWrite,
 } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
-import drawerDepositSlice from 'src/scrap/store/reducers/drawer/deposit';
+import drawerDepositSlice from 'store/reducers/drawer/deposit';
 import {
   ALLOWANCE_PARAMS,
   VAULT_PARAMS,

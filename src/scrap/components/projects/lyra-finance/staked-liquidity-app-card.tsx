@@ -40,7 +40,7 @@ const StakedLiquidityAppCard = ({
             src={LiquidIcon}
             height={27.5}
             width={27.5}
-            alt="Staked Liquidity icon"
+            alt="Staked Liquidity"
           />
         </Avatar>
       }

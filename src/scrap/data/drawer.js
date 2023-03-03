@@ -1,7 +1,7 @@
 import { BigNumber } from 'bignumber.js';
-import ERC20_ABI from 'src/scrap/contracts/abi/erc20.json';
-import VAULT_ABI from 'src/scrap/contracts/abi/vault.json';
-import contracts from 'src/scrap/contracts';
+import ERC20_ABI from 'src/contracts/abi/erc20.json';
+import VAULT_ABI from 'src/contracts/abi/vault.json';
+import contracts from 'src/contracts';
 
 const { LYRA_FINANCE, INIT_LYRA_FINANCE } = contracts;
 

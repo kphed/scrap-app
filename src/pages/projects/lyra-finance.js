@@ -2,13 +2,13 @@ import { useDispatch } from 'react-redux';
 import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { BigNumber } from 'bignumber.js';
 import { Box, Container, Stack } from '@mui/material';
-import drawerSlice from 'src/scrap/store/reducers/drawer';
+import drawerSlice from 'src/store/reducers/drawer';
 import { Layout } from 'layouts/dashboard';
 import Hero from 'src/scrap/components/projects/lyra-finance/hero';
 import RoboVaultAppCard from 'src/scrap/components/projects/lyra-finance/robo-vault-app-card';
 import StakedLiquidityAppCard from 'src/scrap/components/projects/lyra-finance/staked-liquidity-app-card';
 import Drawer from 'src/scrap/components/drawer';
-import contracts from 'src/scrap/contracts';
+import contracts from 'src/contracts';
 const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 
 INIT_LYRA_FINANCE();
