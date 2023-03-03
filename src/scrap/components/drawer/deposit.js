@@ -1,12 +1,6 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import {
-  useAccount,
-  useBalance,
-  useContractRead,
-  usePrepareContractWrite,
-  useContractWrite,
-} from 'wagmi';
+import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'store/reducers/drawer/deposit';
 import { validateAmount, needsApproval } from 'src/scrap/data/drawer';
@@ -55,16 +49,6 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
   const { data: allowance } = useContractRead(
     useContractReadAllowanceParams(tokenIndex, address)
   );
-  const { config: depositConfig } = usePrepareContractWrite(
-    usePrepareContractWriteDepositParams(tokenIndex, amount, address)
-  );
-  const {
-    data,
-    error,
-    isError,
-    isSuccess,
-    write: deposit,
-  } = useContractWrite(depositConfig);
 
   // Store
   const onSelect = (index) => dispatch(setTokenIndex(index));
@@ -193,10 +177,7 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
 
               onBack();
             }}
-            onNext={() => {
-              deposit();
-              onNext();
-            }}
+            onNext={onNext}
           />
         </StepContent>
       </Step>
@@ -211,12 +192,14 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
         </StepLabel>
         <StepContent sx={getStepContentStyle(activeStep, 4)}>
           <TransactionOption
-            data={data}
-            error={error}
-            isError={isError}
-            isSuccess={isSuccess}
+            isReady={activeStep === 4}
+            prepareContractWriteParams={usePrepareContractWriteDepositParams(
+              tokenIndex,
+              amount,
+              address
+            )}
             onBack={onBack}
-            onNext={deposit}
+            onNext={null}
           />
         </StepContent>
       </Step>

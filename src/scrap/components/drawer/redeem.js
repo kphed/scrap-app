@@ -1,11 +1,6 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import {
-  useAccount,
-  useBalance,
-  usePrepareContractWrite,
-  useContractWrite,
-} from 'wagmi';
+import { useAccount, useBalance } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerRedeemSlice from 'store/reducers/drawer/redeem';
 import { validateAmount } from 'src/scrap/data/drawer';
@@ -23,13 +18,7 @@ import InputOption from './options/input';
 import ConfirmationOption from './options/confirmation';
 import TransactionOption from './options/transaction';
 
-const {
-  setAmount,
-  setReceive,
-  incrementActiveStep,
-  decrementActiveStep,
-  setErrorMsg,
-} = drawerRedeemSlice.actions;
+const { setAmount, setReceive, setErrorMsg } = drawerRedeemSlice.actions;
 
 const getStepContentStyle = (activeStep, step) => ({
   borderLeftColor: 'divider',
@@ -50,16 +39,6 @@ const Redeem = ({ activeStep, onNext, onBack }) => {
   // Wagmi
   const { address } = useAccount();
   const { data: balance } = useBalance(useRedeemBalanceParams(address));
-  const { config: redeemConfig } = usePrepareContractWrite(
-    usePrepareContractWriteRedeemParams(amount, address)
-  );
-  const {
-    data,
-    error,
-    isError,
-    isSuccess,
-    write: deposit,
-  } = useContractWrite(redeemConfig);
 
   // Store
   const inputOnChange = ({ target }) => dispatch(setAmount(target.value));
@@ -138,10 +117,7 @@ const Redeem = ({ activeStep, onNext, onBack }) => {
             bottomSubtitle="stkLYRA"
             bottomValue={formatDisplayValue(receive)}
             onBack={onBack}
-            onNext={() => {
-              deposit();
-              onNext();
-            }}
+            onNext={onNext}
           />
         </StepContent>
       </Step>
@@ -156,12 +132,13 @@ const Redeem = ({ activeStep, onNext, onBack }) => {
         </StepLabel>
         <StepContent sx={getStepContentStyle(activeStep, 2)}>
           <TransactionOption
-            data={data}
-            error={error}
-            isError={isError}
-            isSuccess={isSuccess}
+            isReady={activeStep === 2}
+            prepareContractWriteParams={usePrepareContractWriteRedeemParams(
+              amount,
+              address
+            )}
             onBack={onBack}
-            onNext={deposit}
+            onNext={null}
           />
         </StepContent>
       </Step>

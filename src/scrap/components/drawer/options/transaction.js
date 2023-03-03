@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { usePrepareContractWrite, useContractWrite } from 'wagmi';
 import Image from 'next/image';
 import ErrorIcon from 'public/icons/error.png';
 import PendingIcon from 'public/icons/pending.png';
@@ -86,23 +88,18 @@ const TransactionSubtitle = ({ isError, isSuccess, errorMsg }) => {
 };
 
 const TransactionOption = ({
-  data,
-  error,
-  isError,
-  isSuccess,
+  isReady,
+  prepareContractWriteParams,
   onBack,
   onNext,
 }) => {
-  if (isError) {
-    console.log('ERROR\n');
-    console.log(error.cause.code);
-    console.log('ERROR\n');
-  } else if (isSuccess) {
-    console.log('SUCCESS\n');
-    console.log(JSON.stringify(data));
-    console.log(data);
-    console.log('SUCCESS\n');
-  }
+  const { config } = usePrepareContractWrite(prepareContractWriteParams);
+  const { data, isLoading, error, isError, isSuccess, write } =
+    useContractWrite(config);
+
+  useEffect(() => {
+    if (isReady && write && !isLoading && !isError && !isSuccess) write();
+  }, [isReady, isLoading, isError, isSuccess, write]);
 
   return (
     <Stack spacing={2}>
