@@ -6,7 +6,6 @@ import {
   useState,
 } from 'react';
 import PropTypes from 'prop-types';
-// @ts-ignore
 import isEqual from 'lodash.isequal';
 
 const STORAGE_KEY = 'app.settings';
@@ -58,10 +57,10 @@ const initialState = {
 
 export const SettingsContext = createContext({
   ...initialState,
-  handleDrawerClose: () => {},
-  handleDrawerOpen: () => {},
-  handleReset: () => {},
-  handleUpdate: () => {},
+  // handleDrawerClose: () => {},
+  // handleDrawerOpen: () => {},
+  // handleReset: () => {},
+  // handleUpdate: () => {},
   isCustom: false,
 });
 

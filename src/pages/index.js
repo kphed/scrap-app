@@ -9,7 +9,6 @@ import {
   Typography,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { HomeCodeSamples } from '../sections/home/home-code-samples';
 
 const Home = () => {
   const theme = useTheme();
@@ -113,7 +112,7 @@ const Home = () => {
               },
             }}
           >
-            <HomeCodeSamples />
+            {/* <HomeCodeSamples /> */}
           </Box>
         </Box>
       </Container>

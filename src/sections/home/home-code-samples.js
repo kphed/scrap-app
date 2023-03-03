@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-// @ts-ignore
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { codeStyle } from '../../utils/code-style';
@@ -12,14 +11,11 @@ const samples = [
     icon: '/assets/logos/logo-javascript.svg',
     code: `
 import { useState } from 'react';
-import { usePageView } from '../hooks/use-page-view';
 import { useUser } from '../hooks/use-user';
 
 const Page = () => {
   const user = useUser();
   const [currentTab, setCurrentTab] = useState('general');
-
-  usePageView();
 
   return (
     <Box
@@ -58,7 +54,7 @@ const Page = () => {
     </Box>
   );
 };
-`
+`,
   },
   {
     lang: 'tsx',
@@ -67,7 +63,6 @@ const Page = () => {
     code: `
 import { useState } from 'react';
 import type { NextPage } from 'next';
-import { usePageView } from '../hooks/use-page-view';
 import { useUser } from '../hooks/use-user';
 
 const Page: NextPage = () => {
@@ -113,8 +108,8 @@ const Page: NextPage = () => {
     </Box>
   );
 };
-`
-  }
+`,
+  },
 ];
 
 export const HomeCodeSamples = () => {
@@ -125,14 +120,16 @@ export const HomeCodeSamples = () => {
   }, []);
 
   const code = useMemo(() => {
-    return samples.find((sample) => sample.lang === currentLang)?.code.trim() || '';
+    return (
+      samples.find((sample) => sample.lang === currentLang)?.code.trim() || ''
+    );
   }, [currentLang]);
 
   return (
     <Box
       sx={{
         display: 'flex',
-        flexDirection: 'column'
+        flexDirection: 'column',
       }}
     >
       <Stack
@@ -141,7 +138,7 @@ export const HomeCodeSamples = () => {
         spacing={2}
         sx={{
           backdropFilter: 'blur(6px)',
-          backgroundColor: (theme) => alpha(theme.palette.neutral[800], .95),
+          backgroundColor: (theme) => alpha(theme.palette.neutral[800], 0.95),
           borderBottomColor: 'neutral.700',
           borderBottomStyle: 'solid',
           borderBottomWidth: 1,
@@ -150,7 +147,7 @@ export const HomeCodeSamples = () => {
           boxShadow: 24,
           flex: '0 0 auto',
           overflow: 'hidden',
-          px: 2
+          px: 2,
         }}
       >
         <Stack
@@ -163,8 +160,8 @@ export const HomeCodeSamples = () => {
               backgroundColor: 'rgba(255, 255, 255, 0.16)',
               borderRadius: '50%',
               height: 10,
-              width: 10
-            }
+              width: 10,
+            },
           }}
         >
           <div />
@@ -178,32 +175,34 @@ export const HomeCodeSamples = () => {
           {samples.map((sample) => (
             <Tab
               key={sample.lang}
-              label={<Stack
-                alignItems="center"
-                direction="row"
-                spacing={1}
-              >
-                <Box
-                  sx={{
-                    borderRadius: '4px',
-                    flex: '0 0 auto',
-                    height: 20,
-                    overflow: 'hidden',
-                    width: 20,
-                    '& img': {
-                      width: '100%'
-                    }
-                  }}
+              label={
+                <Stack
+                  alignItems="center"
+                  direction="row"
+                  spacing={1}
                 >
-                  <img src={sample.icon} />
-                </Box>
-                <Typography
-                  sx={{ color: 'neutral.300' }}
-                  variant="body2"
-                >
-                  {sample.label}
-                </Typography>
-              </Stack>}
+                  <Box
+                    sx={{
+                      borderRadius: '4px',
+                      flex: '0 0 auto',
+                      height: 20,
+                      overflow: 'hidden',
+                      width: 20,
+                      '& img': {
+                        width: '100%',
+                      },
+                    }}
+                  >
+                    <img src={sample.icon} />
+                  </Box>
+                  <Typography
+                    sx={{ color: 'neutral.300' }}
+                    variant="body2"
+                  >
+                    {sample.label}
+                  </Typography>
+                </Stack>
+              }
               value={sample.lang}
             />
           ))}
@@ -212,7 +211,7 @@ export const HomeCodeSamples = () => {
       <Box
         sx={{
           backdropFilter: 'blur(6px)',
-          backgroundColor: (theme) => alpha(theme.palette.neutral[800], .9),
+          backgroundColor: (theme) => alpha(theme.palette.neutral[800], 0.9),
           borderBottomLeftRadius: (theme) => theme.shape.borderRadius,
           borderBottomRightRadius: (theme) => theme.shape.borderRadius,
           flex: '1 1 auto',
@@ -225,11 +224,11 @@ export const HomeCodeSamples = () => {
             height: '100%',
             m: '0 !important',
             overflow: 'hidden !important',
-            p: '0 !important'
+            p: '0 !important',
           },
           '& code': {
-            fontSize: '12px !important'
-          }
+            fontSize: '12px !important',
+          },
         }}
       >
         <SyntaxHighlighter

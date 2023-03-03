@@ -8,10 +8,9 @@ import {
   Stack,
   SvgIcon,
   Typography,
-  Unstable_Grid2 as Grid
+  Unstable_Grid2 as Grid,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { usePageView } from '../../hooks/use-page-view';
 import { useSettings } from '../../hooks/use-settings';
 import { Layout as DashboardLayout } from '../../layouts/dashboard';
 import { CryptoCards } from '../../sections/dashboard/crypto/crypto-cards';
@@ -27,20 +26,16 @@ const Page = () => {
   const settings = useSettings();
   const theme = useTheme();
 
-  usePageView();
-
   return (
     <>
       <Head>
-        <title>
-          Dashboard: Crypto | Devias Kit PRO
-        </title>
+        <title>Dashboard: Crypto | Devias Kit PRO</title>
       </Head>
       <Box
         component="main"
         sx={{
           flexGrow: 1,
-          py: 8
+          py: 8,
         }}
       >
         <Container maxWidth={settings.stretch ? false : 'xl'}>
@@ -49,7 +44,7 @@ const Page = () => {
             disableEqualOverflow
             spacing={{
               xs: 3,
-              lg: 4
+              lg: 4,
             }}
           >
             <Grid xs={12}>
@@ -59,9 +54,7 @@ const Page = () => {
                 spacing={4}
               >
                 <div>
-                  <Typography variant="h4">
-                    Crypto
-                  </Typography>
+                  <Typography variant="h4">Crypto</Typography>
                 </div>
                 <Stack
                   alignItems="center"
@@ -69,11 +62,11 @@ const Page = () => {
                   spacing={2}
                 >
                   <Button
-                    startIcon={(
+                    startIcon={
                       <SvgIcon>
                         <PlusIcon />
                       </SvgIcon>
-                    )}
+                    }
                     variant="contained"
                   >
                     Add Wallet
@@ -95,16 +88,17 @@ const Page = () => {
                     {
                       name: 'BTC',
                       data: [
-                        56, 61, 64, 60, 63, 61, 60, 68, 66, 64, 77, 60, 65, 51, 72, 80,
-                        74, 67, 77, 83, 94, 95, 89, 100, 94, 104, 101, 105, 104, 103, 107, 120
-                      ]
-                    }
+                        56, 61, 64, 60, 63, 61, 60, 68, 66, 64, 77, 60, 65, 51,
+                        72, 80, 74, 67, 77, 83, 94, 95, 89, 100, 94, 104, 101,
+                        105, 104, 103, 107, 120,
+                      ],
+                    },
                   ]}
                   coinAmount={0.7568}
                   currency="BTC"
                   rate={0.56}
                   sx={{ flexBasis: '50%' }}
-                  usdValue={16213.20}
+                  usdValue={16213.2}
                 />
                 <CryptoWallet
                   chartColor={theme.palette.info.main}
@@ -112,16 +106,17 @@ const Page = () => {
                     {
                       name: 'ETH',
                       data: [
-                        65, 64, 32, 45, 54, 76, 82, 80, 85, 78, 82, 95, 93, 80, 112, 102,
-                        105, 95, 98, 102, 104, 99, 101, 100, 109, 106, 111, 105, 108, 112, 108, 111
-                      ]
-                    }
+                        65, 64, 32, 45, 54, 76, 82, 80, 85, 78, 82, 95, 93, 80,
+                        112, 102, 105, 95, 98, 102, 104, 99, 101, 100, 109, 106,
+                        111, 105, 108, 112, 108, 111,
+                      ],
+                    },
                   ]}
                   coinAmount={2.0435}
                   currency="ETH"
                   rate={-0.32}
                   sx={{ flexBasis: '50%' }}
-                  usdValue={9626.80}
+                  usdValue={9626.8}
                 />
               </Stack>
             </Grid>
@@ -136,15 +131,15 @@ const Page = () => {
                     brand: 'Mastercard',
                     cardNumber: '5823 4492 2385 1102',
                     expiryDate: '05/28',
-                    holderName: 'John Carter'
+                    holderName: 'John Carter',
                   },
                   {
                     id: '99f231b1c079b810ba66bef1',
                     brand: 'VISA',
                     cardNumber: '3455 4562 7710 3507',
                     expiryDate: '02/30',
-                    holderName: 'John Carter'
-                  }
+                    holderName: 'John Carter',
+                  },
                 ]}
               />
             </Grid>
@@ -155,11 +150,11 @@ const Page = () => {
               <Stack
                 spacing={{
                   xs: 3,
-                  lg: 4
+                  lg: 4,
                 }}
               >
                 <CryptoCurrentBalance
-                  chartSeries={[16213.20, 9626.80, 10076.81]}
+                  chartSeries={[16213.2, 9626.8, 10076.81]}
                   labels={['Bitcoin', 'Ethereum', 'US Dollars']}
                 />
                 <CryptoTransactions
@@ -169,19 +164,25 @@ const Page = () => {
                       amount: 0.1337,
                       balance: 4805,
                       coin: 'BTC',
-                      createdAt: subDays(subHours(subMinutes(now, 43), 5), 3).getTime(),
+                      createdAt: subDays(
+                        subHours(subMinutes(now, 43), 5),
+                        3
+                      ).getTime(),
                       operation: 'add',
-                      title: 'Buy BTC'
+                      title: 'Buy BTC',
                     },
                     {
                       id: '6442793e96a90d4e584a19f7',
                       amount: 0.2105,
                       balance: 2344,
                       coin: 'BTC',
-                      createdAt: subDays(subHours(subMinutes(now, 32), 54), 6).getTime(),
+                      createdAt: subDays(
+                        subHours(subMinutes(now, 32), 54),
+                        6
+                      ).getTime(),
                       operation: 'sub',
-                      title: 'Sell BTC'
-                    }
+                      title: 'Sell BTC',
+                    },
                   ]}
                 />
               </Stack>
@@ -193,7 +194,7 @@ const Page = () => {
               <Stack
                 spacing={{
                   xs: 3,
-                  lg: 4
+                  lg: 4,
                 }}
               >
                 <CryptoOperation />
@@ -207,10 +208,6 @@ const Page = () => {
   );
 };
 
-Page.getLayout = (page) => (
-  <DashboardLayout>
-    {page}
-  </DashboardLayout>
-);
+Page.getLayout = (page) => <DashboardLayout>{page}</DashboardLayout>;
 
 export default Page;

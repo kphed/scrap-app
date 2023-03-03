@@ -1,8 +1,4 @@
 import { Chip, SvgIcon } from '@mui/material';
-import BarChartSquare02Icon from '../../icons/untitled-ui/duocolor/bar-chart-square-02';
-import CurrencyBitcoinCircleIcon from '../../icons/untitled-ui/duocolor/currency-bitcoin-circle';
-import HomeSmileIcon from '../../icons/untitled-ui/duocolor/home-smile';
-import LineChartUp04Icon from '../../icons/untitled-ui/duocolor/line-chart-up-04';
 import { paths } from '../../paths';
 
 export const getSections = () => [
@@ -11,36 +7,26 @@ export const getSections = () => [
       {
         title: 'Overview',
         path: paths.dashboard.index,
-        icon: (
-          <SvgIcon fontSize="small">
-            <HomeSmileIcon />
-          </SvgIcon>
-        ),
+        icon: <SvgIcon fontSize="small">{/* <HomeSmileIcon /> */}</SvgIcon>,
       },
       {
         title: 'Analytics',
         path: paths.dashboard.analytics,
         icon: (
-          <SvgIcon fontSize="small">
-            <BarChartSquare02Icon />
-          </SvgIcon>
+          <SvgIcon fontSize="small">{/* <BarChartSquare02Icon /> */}</SvgIcon>
         ),
       },
       {
         title: 'E-Commerce',
         path: paths.dashboard.ecommerce,
-        icon: (
-          <SvgIcon fontSize="small">
-            <LineChartUp04Icon />
-          </SvgIcon>
-        ),
+        icon: <SvgIcon fontSize="small">{/* <LineChartUp04Icon /> */}</SvgIcon>,
       },
       {
         title: 'Crypto',
         path: paths.dashboard.crypto,
         icon: (
           <SvgIcon fontSize="small">
-            <CurrencyBitcoinCircleIcon />
+            {/* <CurrencyBitcoinCircleIcon /> */}
           </SvgIcon>
         ),
         label: (
@@ -54,11 +40,7 @@ export const getSections = () => [
       {
         title: 'Account',
         path: paths.dashboard.account,
-        icon: (
-          <SvgIcon fontSize="small">
-            <HomeSmileIcon />
-          </SvgIcon>
-        ),
+        icon: <SvgIcon fontSize="small">{/* <HomeSmileIcon /> */}</SvgIcon>,
       },
     ],
   },

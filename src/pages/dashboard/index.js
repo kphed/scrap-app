@@ -8,9 +8,8 @@ import {
   Stack,
   SvgIcon,
   Typography,
-  Unstable_Grid2 as Grid
+  Unstable_Grid2 as Grid,
 } from '@mui/material';
-import { usePageView } from '../../hooks/use-page-view';
 import { useSettings } from '../../hooks/use-settings';
 import { Layout as DashboardLayout } from '../../layouts/dashboard';
 import { OverviewBanner } from '../../sections/dashboard/overview/overview-banner';
@@ -30,20 +29,16 @@ const now = new Date();
 const Page = () => {
   const settings = useSettings();
 
-  usePageView();
-
   return (
     <>
       <Head>
-        <title>
-          Dashboard: Overview | Devias Kit PRO
-        </title>
+        <title>Dashboard: Overview | Devias Kit PRO</title>
       </Head>
       <Box
         component="main"
         sx={{
           flexGrow: 1,
-          py: 8
+          py: 8,
         }}
       >
         <Container maxWidth={settings.stretch ? false : 'xl'}>
@@ -52,7 +47,7 @@ const Page = () => {
             disableEqualOverflow
             spacing={{
               xs: 3,
-              lg: 4
+              lg: 4,
             }}
           >
             <Grid xs={12}>
@@ -62,9 +57,7 @@ const Page = () => {
                 spacing={4}
               >
                 <div>
-                  <Typography variant="h4">
-                    Overview
-                  </Typography>
+                  <Typography variant="h4">Overview</Typography>
                 </div>
                 <div>
                   <Stack
@@ -72,11 +65,11 @@ const Page = () => {
                     spacing={4}
                   >
                     <Button
-                      startIcon={(
+                      startIcon={
                         <SvgIcon>
                           <PlusIcon />
                         </SvgIcon>
-                      )}
+                      }
                       variant="contained"
                     >
                       New Dashboard
@@ -118,16 +111,17 @@ const Page = () => {
                 tips={[
                   {
                     title: 'New fresh design.',
-                    content: 'Your favorite template has a new trendy look, more customization options, screens & more.'
+                    content:
+                      'Your favorite template has a new trendy look, more customization options, screens & more.',
                   },
                   {
                     title: 'Tip 2.',
-                    content: 'Tip content'
+                    content: 'Tip content',
                   },
                   {
                     title: 'Tip 3.',
-                    content: 'Tip content'
-                  }
+                    content: 'Tip content',
+                  },
                 ]}
               />
             </Grid>
@@ -139,12 +133,12 @@ const Page = () => {
                 chartSeries={[
                   {
                     name: 'This year',
-                    data: [40, 37, 41, 42, 45, 42, 36, 45, 40, 44, 38, 41]
+                    data: [40, 37, 41, 42, 45, 42, 36, 45, 40, 44, 38, 41],
                   },
                   {
                     name: 'Last year',
-                    data: [26, 22, 19, 22, 24, 28, 23, 25, 24, 21, 17, 19]
-                  }
+                    data: [26, 22, 19, 22, 24, 28, 23, 25, 24, 21, 17, 19],
+                  },
                 ]}
               />
             </Grid>
@@ -160,7 +154,7 @@ const Page = () => {
                     createdAt: subMinutes(now, 2),
                     senderAvatar: '/assets/avatars/avatar-alcides-antonio.png',
                     senderName: 'Alcides Antonio',
-                    senderOnline: true
+                    senderOnline: true,
                   },
                   {
                     id: 'de0eb1ac517aae1aa57c0b7e',
@@ -168,7 +162,7 @@ const Page = () => {
                     createdAt: subMinutes(now, 56),
                     senderAvatar: '/assets/avatars/avatar-marcus-finn.png',
                     senderName: 'Marcus Finn',
-                    senderOnline: false
+                    senderOnline: false,
                   },
                   {
                     id: '38e2b0942c90d0ad724e6f40',
@@ -176,7 +170,7 @@ const Page = () => {
                     createdAt: subHours(subMinutes(now, 23), 3),
                     senderAvatar: '/assets/avatars/avatar-carson-darrin.png',
                     senderName: 'Carson Darrin',
-                    senderOnline: true
+                    senderOnline: true,
                   },
                   {
                     id: '467505f3356f25a69f4c4890',
@@ -184,7 +178,7 @@ const Page = () => {
                     createdAt: subHours(subMinutes(now, 6), 8),
                     senderAvatar: '/assets/avatars/avatar-fran-perez.png',
                     senderName: 'Fran Perez',
-                    senderOnline: true
+                    senderOnline: true,
                   },
                   {
                     id: '7e6af808e801a8361ce4cf8b',
@@ -192,8 +186,8 @@ const Page = () => {
                     createdAt: subHours(subMinutes(now, 18), 10),
                     senderAvatar: '/assets/avatars/avatar-jie-yan-song.png',
                     senderName: 'Jie Yan Song',
-                    senderOnline: false
-                  }
+                    senderOnline: false,
+                  },
                 ]}
               />
             </Grid>
@@ -210,7 +204,7 @@ const Page = () => {
                     currency: 'usd',
                     sender: 'Devias',
                     status: 'on_hold',
-                    type: 'receive'
+                    type: 'receive',
                   },
                   {
                     id: 'b4b19b21656e44b487441c50',
@@ -219,7 +213,7 @@ const Page = () => {
                     currency: 'usd',
                     sender: 'Zimbru',
                     status: 'confirmed',
-                    type: 'send'
+                    type: 'send',
                   },
                   {
                     id: '56c09ad91f6d44cb313397db',
@@ -228,7 +222,7 @@ const Page = () => {
                     currency: 'usd',
                     sender: 'Vertical Jelly',
                     status: 'failed',
-                    type: 'send'
+                    type: 'send',
                   },
                   {
                     id: 'aaeb96c5a131a55d9623f44d',
@@ -237,8 +231,8 @@ const Page = () => {
                     currency: 'usd',
                     sender: 'Devias',
                     status: 'confirmed',
-                    type: 'receive'
-                  }
+                    type: 'receive',
+                  },
                 ]}
               />
             </Grid>
@@ -252,26 +246,26 @@ const Page = () => {
                     id: '3bfa0bc6cbc99bf747c94d51',
                     createdAt: addDays(now, 1),
                     description: '17:00 to 18:00',
-                    title: 'Meeting with Partners'
+                    title: 'Meeting with Partners',
                   },
                   {
                     id: 'dd6c8ce8655ac222b01f24f9',
                     createdAt: addDays(now, 4),
                     description: '17:00 to 18:00',
-                    title: 'Weekly Meeting'
+                    title: 'Weekly Meeting',
                   },
                   {
                     id: 'f274902e2bf226865b3cf947',
                     createdAt: addDays(now, 4),
                     description: '17:00 to 18:00',
-                    title: 'Weekly Meeting'
+                    title: 'Weekly Meeting',
                   },
                   {
                     id: 'd2a66e24110f52acb0cd0b9f',
                     createdAt: addDays(now, 7),
                     description: '17:00 to 18:00',
-                    title: 'Weekly Meeting'
-                  }
+                    title: 'Weekly Meeting',
+                  },
                 ]}
               />
             </Grid>
@@ -288,10 +282,6 @@ const Page = () => {
   );
 };
 
-Page.getLayout = (page) => (
-  <DashboardLayout>
-    {page}
-  </DashboardLayout>
-);
+Page.getLayout = (page) => <DashboardLayout>{page}</DashboardLayout>;
 
 export default Page;

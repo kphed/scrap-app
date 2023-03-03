@@ -79,14 +79,24 @@ const LyraFinance = () => {
             <RoboVaultAppCard
               address={address}
               rewardRate={0}
-              totalDeposits={formatBalance(vaultBalance.value)}
+              totalDeposits={
+                vaultBalance ? formatBalance(vaultBalance.value) : '0'
+              }
               depositOnClick={depositOnClick}
               redeemOnClick={redeemOnClick}
             />
             <StakedLiquidityAppCard
-              poolLyraBalance={formatBalance(poolLyraBalance.value)}
-              poolWsLyraBalance={formatBalance(poolWsLyraBalance.value)}
-              lyraToWsLyraExchangeRate={formatDecimal(lyraToWsLyraExchangeRate)}
+              poolLyraBalance={
+                poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
+              }
+              poolWsLyraBalance={
+                poolWsLyraBalance ? formatBalance(poolWsLyraBalance.value) : '0'
+              }
+              lyraToWsLyraExchangeRate={
+                lyraToWsLyraExchangeRate
+                  ? formatDecimal(lyraToWsLyraExchangeRate)
+                  : '0'
+              }
             />
           </Stack>
         </Container>
