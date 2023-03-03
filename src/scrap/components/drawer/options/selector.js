@@ -13,7 +13,7 @@ const SelectorOption = ({
       <Typography variant="h6">{text}</Typography>
     </div>
     <Stack spacing={2}>
-      {options.map(({ symbol }, index) => (
+      {options.map((symbol, index) => (
         <Card
           key={symbol}
           sx={{

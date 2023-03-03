@@ -10,18 +10,19 @@ import {
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'store/reducers/drawer/deposit';
 import {
-  ALLOWANCE_PARAMS,
-  VAULT_PARAMS,
-  getDepositTokens,
   validateAmount,
   needsApproval,
-  formatAmount,
   formatReceive,
-  callStaticDepositLYRA,
-  callStaticDepositStkLYRA,
 } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/components/stepper';
 import StepIcon from 'src/scrap/components/stepper/step-icon';
+import {
+  tokens,
+  useBalanceParams,
+  useContractReadAllowanceParams,
+  usePrepareContractWriteDepositParams,
+  callStaticDeposit,
+} from 'src/contracts/projects/lyra-finance';
 import SelectorOption from './options/selector';
 import InputOption from './options/input';
 import ButtonsOption from './options/buttons';
@@ -38,37 +39,22 @@ const {
   setErrorMsg,
 } = drawerDepositSlice.actions;
 
-const Deposit = ({ project, app }) => {
+const Deposit = () => {
   const { activeStep, tokenIndex, amount, receive, errorMsg } = useSelector(
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
-  const tokens = getDepositTokens(project, app);
-  const {
-    symbol: tokenSymbol,
-    address: tokenAddress,
-    depositFunctionName,
-  } = tokens[tokenIndex];
+  const tokenSymbol = tokens[tokenIndex];
 
   // Wagmi
   const { address } = useAccount();
-  const { data: balance } = useBalance({
-    address,
-    token: tokenAddress,
-    watch: true,
-  });
-  const { data: allowance } = useContractRead({
-    address: tokenAddress,
-    abi: ALLOWANCE_PARAMS.ERC20_ABI,
-    args: [address, ALLOWANCE_PARAMS.VAULT_ADDRESS],
-    functionName: 'allowance',
-  });
-  const { config: depositConfig } = usePrepareContractWrite({
-    address: VAULT_PARAMS.VAULT_ADDRESS,
-    abi: VAULT_PARAMS.VAULT_ABI,
-    functionName: depositFunctionName,
-    args: [formatAmount(amount), address],
-  });
+  const { data: balance } = useBalance(useBalanceParams(tokenIndex, address));
+  const { data: allowance } = useContractRead(
+    useContractReadAllowanceParams(tokenIndex, address)
+  );
+  const { config: depositConfig } = usePrepareContractWrite(
+    usePrepareContractWriteDepositParams(tokenIndex, amount, address)
+  );
   const {
     data,
     error,
@@ -88,17 +74,11 @@ const Deposit = ({ project, app }) => {
 
   useEffect(() => {
     if (address && activeStep === 1 && amount !== '0') {
-      const formattedAmount = formatAmount(amount);
+      (async function () {
+        const shares = await callStaticDeposit(tokenIndex, amount, address);
 
-      if (tokenSymbol === 'LYRA') {
-        callStaticDepositLYRA(formattedAmount, address).then((shares) =>
-          dispatch(setReceive(shares.toString()))
-        );
-      } else {
-        callStaticDepositStkLYRA(formattedAmount, address).then((shares) =>
-          dispatch(setReceive(shares.toString()))
-        );
-      }
+        dispatch(setReceive(shares));
+      })();
     }
   }, [address, activeStep, amount, receive]);
 

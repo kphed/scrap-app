@@ -15,12 +15,7 @@ import RedeemStepper from './redeem';
 const DrawerContents = ({ project, app, action }) => {
   switch (action) {
     case 'deposit':
-      return (
-        <DepositStepper
-          project={project}
-          app={app}
-        />
-      );
+      return <DepositStepper />;
     case 'redeem':
       return (
         <RedeemStepper

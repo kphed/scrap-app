@@ -1,5 +1,4 @@
 import { ethers } from 'ethers';
-import { BigNumber } from 'bignumber.js';
 import VAULT_ABI from './abi/vault.json';
 import ERC20_ABI from './abi/erc20.json';
 import CRYPTO_POOL_ABI from './abi/crypto-pool.json';
@@ -61,48 +60,17 @@ const INIT_LYRA_FINANCE = () => {
 
   if (!LYRA_FINANCE.INITIALIZED) {
     LYRA_FINANCE.INITIALIZED = true;
-
-    const LYRA_TOKEN = NEW_CONTRACT(LYRA_FINANCE.LYRA_TOKEN);
-    const STK_LYRA_TOKEN = NEW_CONTRACT(LYRA_FINANCE.STK_LYRA_TOKEN);
-    const VAULT = NEW_CONTRACT(LYRA_FINANCE.VAULT);
-
-    LYRA_FINANCE.LYRA_TOKEN.CONTRACT = LYRA_TOKEN;
-    LYRA_FINANCE.STK_LYRA_TOKEN.CONTRACT = STK_LYRA_TOKEN;
-    LYRA_FINANCE.VAULT.CONTRACT = VAULT;
+    LYRA_FINANCE.LYRA_TOKEN.CONTRACT = NEW_CONTRACT(LYRA_FINANCE.LYRA_TOKEN);
+    LYRA_FINANCE.STK_LYRA_TOKEN.CONTRACT = NEW_CONTRACT(
+      LYRA_FINANCE.STK_LYRA_TOKEN
+    );
+    LYRA_FINANCE.VAULT.CONTRACT = NEW_CONTRACT(LYRA_FINANCE.VAULT);
     LYRA_FINANCE.WS_LYRA_POOL.CONTRACT = NEW_CONTRACT(
       LYRA_FINANCE.WS_LYRA_POOL
     );
-    LYRA_FINANCE.LYRA_TOKEN.METHODS = {
-      ALLOWANCE: ALLOWANCE(LYRA_TOKEN, LYRA_FINANCE.VAULT.ADDRESS),
-      BALANCE_OF: BALANCE_OF(LYRA_TOKEN),
-    };
-    LYRA_FINANCE.STK_LYRA_TOKEN.METHODS = {
-      ALLOWANCE: ALLOWANCE(STK_LYRA_TOKEN, LYRA_FINANCE.VAULT.ADDRESS),
-      BALANCE_OF: BALANCE_OF(STK_LYRA_TOKEN),
-    };
   }
 
   return LYRA_FINANCE;
-};
-
-const ALLOWANCE = (contract, spender) => async (user) => {
-  if (!BASE.INITIALIZED) {
-    throw new Error('Contracts not initialized');
-  }
-
-  const allowance = await contract.allowance(user, spender);
-
-  return new BigNumber(allowance.toString());
-};
-
-const BALANCE_OF = (contract) => async (user) => {
-  if (!BASE.INITIALIZED) {
-    throw new Error('Contracts not initialized');
-  }
-
-  const balance = await contract.balanceOf(user);
-
-  return new BigNumber(balance.toString());
 };
 
 export default {
