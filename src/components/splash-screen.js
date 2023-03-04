@@ -1,7 +1,8 @@
+import { memo } from 'react';
 import { Box } from '@mui/material';
 import { Logo } from './logo';
 
-export const SplashScreen = () => (
+const SplashScreen = () => (
   <Box
     sx={{
       alignItems: 'center',
@@ -15,17 +16,19 @@ export const SplashScreen = () => (
       position: 'fixed',
       top: 0,
       width: '100vw',
-      zIndex: 1400
+      zIndex: 1400,
     }}
   >
     <Box
       sx={{
         display: 'inline-flex',
         height: 48,
-        width: 48
+        width: 48,
       }}
     >
       <Logo />
     </Box>
   </Box>
 );
+
+export default memo(SplashScreen);

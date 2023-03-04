@@ -23,7 +23,6 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    "src/scrap/components/drawer/index.js"
   ],
   "exclude": [
     "node_modules"

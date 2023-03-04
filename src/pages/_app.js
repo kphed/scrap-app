@@ -16,7 +16,7 @@ import {
   darkTheme,
   lightTheme,
 } from '@rainbow-me/rainbowkit';
-import { SplashScreen } from 'src/components/splash-screen';
+import SplashScreen from 'src/components/splash-screen';
 import { Toaster } from 'src/components/toaster';
 import {
   SettingsConsumer,

@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Card, Radio, Stack, Typography } from '@mui/material';
-import StepperButtons from 'src/scrap/components/stepper/buttons';
+import StepperButtons from 'src/scrap/stepper/buttons';
 
 const SelectorOption = ({
   selectedOption,

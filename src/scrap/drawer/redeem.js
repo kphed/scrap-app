@@ -12,8 +12,8 @@ import {
   formatInputValue,
   formatDisplayValue,
 } from 'src/contracts/projects/lyra-finance';
-import Stepper from 'src/scrap/components/stepper';
-import StepIcon from 'src/scrap/components/stepper/step-icon';
+import Stepper from 'src/scrap/stepper';
+import StepIcon from 'src/scrap/stepper/step-icon';
 import InputOption from './options/input';
 import ConfirmationOption from './options/confirmation';
 import TransactionOption from './options/transaction';

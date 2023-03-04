@@ -2,7 +2,7 @@ import { memo, useEffect } from 'react';
 import { usePrepareContractWrite, useContractWrite } from 'wagmi';
 import Image from 'next/image';
 import { Avatar, Stack, Typography } from '@mui/material';
-import StepperButtons from 'src/scrap/components/stepper/buttons';
+import StepperButtons from 'src/scrap/stepper/buttons';
 
 const interpretErrorCode = (errorCode) => {
   if (errorCode === 'ACTION_REJECTED') {

@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Card, Stack, Typography } from '@mui/material';
-import StepperButtons from 'src/scrap/components/stepper/buttons';
+import StepperButtons from 'src/scrap/stepper/buttons';
 
 const ConfirmationDetails = ({ title, subtitle, value }) => (
   <Card

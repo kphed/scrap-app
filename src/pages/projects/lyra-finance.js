@@ -5,10 +5,10 @@ import { BigNumber } from 'bignumber.js';
 import { Box, Container, Stack } from '@mui/material';
 import drawerSlice from 'src/store/reducers/drawer';
 import Layout from 'src/layouts/dashboard';
-import Hero from 'src/scrap/components/projects/lyra-finance/hero';
-import RoboVaultAppCard from 'src/scrap/components/projects/lyra-finance/robo-vault-app-card';
-import StakedLiquidityAppCard from 'src/scrap/components/projects/lyra-finance/staked-liquidity-app-card';
-import Drawer from 'src/scrap/components/drawer';
+import Hero from 'src/scrap/projects/lyra-finance/hero';
+import RoboVaultAppCard from 'src/scrap/projects/lyra-finance/robo-vault-app-card';
+import StakedLiquidityAppCard from 'src/scrap/projects/lyra-finance/staked-liquidity-app-card';
+import Drawer from 'src/scrap/drawer';
 import contracts from 'src/contracts';
 const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 

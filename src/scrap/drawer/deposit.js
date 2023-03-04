@@ -4,8 +4,8 @@ import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
 import { validateAmount, needsApproval } from 'src/scrap/data/drawer';
-import Stepper from 'src/scrap/components/stepper';
-import StepIcon from 'src/scrap/components/stepper/step-icon';
+import Stepper from 'src/scrap/stepper';
+import StepIcon from 'src/scrap/stepper/step-icon';
 import {
   depositTokens,
   useDepositBalanceParams,
