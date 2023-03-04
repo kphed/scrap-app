@@ -41,20 +41,28 @@ const LyraFinance = () => {
   const { data: vaultBalance } = useBalance({
     address: VAULT.ADDRESS,
     token: STK_LYRA_TOKEN.ADDRESS,
+    watch: true,
+    cacheTime: 10_000,
   });
   const { data: poolLyraBalance } = useBalance({
     address: WS_LYRA_POOL.ADDRESS,
     token: LYRA_TOKEN.ADDRESS,
+    watch: true,
+    cacheTime: 10_000,
   });
   const { data: poolWsLyraBalance } = useBalance({
     address: WS_LYRA_POOL.ADDRESS,
     token: VAULT.ADDRESS,
+    watch: true,
+    cacheTime: 10_000,
   });
   const { data: lyraToWsLyraExchangeRate } = useContractRead({
     address: WS_LYRA_POOL.ADDRESS,
     abi: WS_LYRA_POOL.ABI,
     functionName: 'get_dy',
     args: [0, 1, '1000000000000000000'],
+    watch: true,
+    cacheTime: 10_000,
   });
 
   const depositOnClick = () =>
