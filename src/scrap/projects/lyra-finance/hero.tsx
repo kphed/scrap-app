@@ -23,26 +23,41 @@ const Hero = () => (
         color="inherit"
         variant="h3"
       >
-        Lyra Finance
+        Wrap BETA
       </Typography>
       <Typography
         color="neutral.500"
-        sx={{ mt: 2 }}
+        sx={{ mt: 2, color: '#A0AEC0', fontSize: '18px' }}
         variant="body1"
       >
-        A decentralized options exchange native to Ethereum L2.
+        Boosted rewards and instant liquidity for your staked DeFi tokens.
+      </Typography>
+      <Typography
+        color="neutral.500"
+        sx={{ mt: 2, color: '#A0AEC0', fontSize: '18px' }}
+        variant="body1"
+      >
+        Zero deposit fees. Zero withdrawal fees.
       </Typography>
       <Button
+        startIcon={
+          <Image
+            src="/logos/twitter.png"
+            height={16}
+            width={16}
+            alt="Twitter icon"
+          />
+        }
         color="primary"
         component={Link}
-        href="https://www.lyra.finance/"
+        href="https://twitter.com/ppmoon69"
         size="large"
         sx={{ mt: 3 }}
         variant="outlined"
         target="_blank"
         rel="noreferrer noopener"
       >
-        Learn More
+        Follow Us
       </Button>
     </Grid>
     <Grid
@@ -56,7 +71,7 @@ const Hero = () => (
       }}
     >
       <Image
-        src="/logos/lyra-finance.png"
+        src="/logos/logo-white.png"
         height={200}
         width={200}
         alt="Lyra Finance logo"

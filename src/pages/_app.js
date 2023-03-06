@@ -16,8 +16,7 @@ import {
   darkTheme,
   lightTheme,
 } from '@rainbow-me/rainbowkit';
-import SplashScreen from 'src/components/splash-screen';
-import { Toaster } from 'src/components/toaster';
+import SplashScreen from 'src/splash-screen';
 import {
   SettingsConsumer,
   SettingsProvider,
@@ -36,7 +35,7 @@ const { chains, provider } = configureChains(
   ]
 );
 const { connectors } = getDefaultWallets({
-  appName: 'Wrap.sh',
+  appName: 'Wrap',
   chains,
 });
 const wagmiClient = createClient({
@@ -59,7 +58,7 @@ const App = (props) => {
   return (
     <WagmiConfig client={wagmiClient}>
       <Head>
-        <title>Wrap.sh</title>
+        <title>Wrap | Boosted rewards and instant liquidity</title>
         <meta
           name="viewport"
           content="initial-scale=1, width=device-width"
@@ -102,7 +101,6 @@ const App = (props) => {
                       </main>
                     </RainbowKitProvider>
                   )}
-                  <Toaster />
                 </ThemeProvider>
               );
             }}

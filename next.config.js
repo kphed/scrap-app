@@ -34,8 +34,6 @@ const nextConfig = {
     exportPathMap: async () => {
       return {
         '/': { page: '/' },
-        '/projects': { page: '/projects/lyra-finance' },
-        '/projects/lyra-finance': { page: '/projects/lyra-finance' },
       };
     },
     headers: async () => {

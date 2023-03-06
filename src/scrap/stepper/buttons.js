@@ -30,7 +30,7 @@ const StepperButtons = ({
         color={nextColor}
         onClick={onNext}
         variant={nextVariant}
-        style={{ height: '40px', width: '125px' }}
+        style={{ height: 40, width: 125 }}
       >
         {nextText}
       </Button>

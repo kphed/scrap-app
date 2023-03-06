@@ -29,12 +29,11 @@ export const contents = {
           deposit: {
             title: 'Deposit',
             description:
-              'Deposit stkLYRA or LYRA and receive wsLYRA, which automatically claims your rewards and is exchangeable for LYRA.',
+              'Deposit stkLYRA or LYRA and receive wsLYRA, which boosts your APR and is instantly exchangeable for LYRA (no 14-day delay).',
           },
           redeem: {
             title: 'Redeem',
-            description:
-              'Redeem wsLYRA and receive stkLYRA from the Robo Vault.',
+            description: 'Redeem wsLYRA for stkLYRA.',
           },
         },
       },

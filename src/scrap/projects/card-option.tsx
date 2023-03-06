@@ -1,5 +1,5 @@
 import { Stack, Typography } from '@mui/material';
-import { Scrollbar } from 'src/components/scrollbar';
+import { Scrollbar } from 'src/scrollbar';
 
 const styles = {
   container: {

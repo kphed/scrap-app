@@ -25,6 +25,8 @@ export const createComponents = () => {
       styleOverrides: {
         root: {
           borderRadius: '8px',
+          fontSize: '16px',
+          height: '45px',
           textTransform: 'none',
         },
         sizeSmall: {

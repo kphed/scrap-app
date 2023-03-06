@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   Card,
@@ -8,6 +8,7 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
+import { getLyraStakingApy } from 'src/contracts/projects/lyra-finance';
 import CardOption from '../card-option';
 import CardButton from '../card-button';
 
@@ -20,99 +21,110 @@ const styles = {
 
 const RoboVaultAppCard = ({
   address,
-  rewardRate,
   totalDeposits,
   depositOnClick,
   redeemOnClick,
-}) => (
-  <Card>
-    <CardHeader
-      style={styles.cardHeader}
-      avatar={
-        <Avatar
-          variant="rounded"
-          sx={styles.cardHeaderIcon}
+}) => {
+  const [rewardRate, setRewardRate] = useState(0);
+
+  useEffect(() => {
+    if (!rewardRate) {
+      (async () => {
+        setRewardRate(await getLyraStakingApy());
+      })();
+    }
+  }, [rewardRate]);
+
+  return (
+    <Card>
+      <CardHeader
+        style={styles.cardHeader}
+        avatar={
+          <Avatar
+            variant="rounded"
+            sx={styles.cardHeaderIcon}
+          >
+            <Image
+              src="/logos/lyra-finance-white.png"
+              height={35}
+              width={35}
+              alt="Lyra Finance logo"
+            />
+          </Avatar>
+        }
+        titleTypographyProps={{
+          sx: { fontSize: '18px', fontWeight: 600, paddingBottom: '2px' },
+        }}
+        title="Lyra Finance: Staking Vault"
+        subheader="Our vault increases your stkLYRA reward rate by automatically claiming rewards and compounding the principal daily."
+      />
+      <CardContent style={styles.cardContent}>
+        <Card
+          variant="outlined"
+          sx={styles.cardOptions}
         >
-          <Image
-            src="/icons/robot.png"
-            height={27.5}
-            width={27.5}
-            alt="Robo Vault icon"
+          <Stack divider={<Divider />}>
+            <CardOption
+              title="Contract Audit Status"
+              subtitle="Pending"
+              icon={
+                <Image
+                  src="/icons/shield.png"
+                  height={24}
+                  width={24}
+                  alt="Shield icon"
+                />
+              }
+            />
+            <CardOption
+              title="Boosted Reward Rate"
+              subtitle={`${rewardRate}% APR`}
+              icon={
+                <Image
+                  src="/icons/rewards.png"
+                  height={24}
+                  width={24}
+                  alt="Rewards icon"
+                />
+              }
+            />
+            <CardOption
+              title="Total Deposits"
+              subtitle={`${totalDeposits} stkLYRA`}
+              icon={
+                <Image
+                  src="/icons/deposits.png"
+                  height={24}
+                  width={24}
+                  alt="Deposits icon"
+                />
+              }
+            />
+          </Stack>
+        </Card>
+        <Stack
+          direction="row"
+          justifyContent="end"
+          spacing={1.5}
+        >
+          <CardButton
+            text="Deposit"
+            color="primary"
+            variant="contained"
+            action={depositOnClick}
+            disabled={!address}
           />
-        </Avatar>
-      }
-      titleTypographyProps={{
-        sx: { fontSize: '18px', fontWeight: 600, paddingBottom: '2px' },
-      }}
-      title="Robo Vault"
-      subheader="Safely boosts your staked LYRA reward rate by automatically claiming rewards and compounding the principal."
-    />
-    <CardContent style={styles.cardContent}>
-      <Card
-        variant="outlined"
-        sx={styles.cardOptions}
-      >
-        <Stack divider={<Divider />}>
-          <CardOption
-            title="Contract Audit Status"
-            subtitle="In-Progress"
-            icon={
-              <Image
-                src="/icons/shield.png"
-                height={24}
-                width={24}
-                alt="Shield icon"
-              />
-            }
-          />
-          <CardOption
-            title="Annual Reward Rate"
-            subtitle={`${rewardRate}%`}
-            icon={
-              <Image
-                src="/icons/rewards.png"
-                height={24}
-                width={24}
-                alt="Rewards icon"
-              />
-            }
-          />
-          <CardOption
-            title="Total Deposits"
-            subtitle={`${totalDeposits} stkLYRA`}
-            icon={
-              <Image
-                src="/icons/deposits.png"
-                height={24}
-                width={24}
-                alt="Deposits icon"
-              />
-            }
+          <CardButton
+            text="Redeem"
+            color="primary"
+            variant="outlined"
+            action={redeemOnClick}
+            disabled={!address}
           />
         </Stack>
-      </Card>
-      <Stack
-        direction="row"
-        justifyContent="end"
-        spacing={1.5}
-      >
-        <CardButton
-          text="Deposit"
-          color="primary"
-          variant="contained"
-          action={depositOnClick}
-          disabled={!address}
-        />
-        <CardButton
-          text="Redeem"
-          color="primary"
-          variant="outlined"
-          action={redeemOnClick}
-          disabled={!address}
-        />
-      </Stack>
-    </CardContent>
-  </Card>
-);
+      </CardContent>
+    </Card>
+  );
+};
 
 export default memo(RoboVaultAppCard);

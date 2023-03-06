@@ -1,125 +1,116 @@
 import { memo } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import LightningIcon from '@untitled-ui/icons-react/build/esm/Lightning02';
-import {
-  Box,
-  Button,
-  Container,
-  Stack,
-  SvgIcon,
-  Typography,
-} from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { useDispatch } from 'react-redux';
+import { useAccount, useBalance, useContractRead } from 'wagmi';
+import { BigNumber } from 'bignumber.js';
+import { Box, Container, Stack } from '@mui/material';
+import drawerSlice from 'src/store/reducers/drawer';
+import TopNav from 'src/layouts/top-nav';
+import Hero from 'src/scrap/projects/lyra-finance/hero';
+import RoboVaultAppCard from 'src/scrap/projects/lyra-finance/robo-vault-app-card';
+import StakedLiquidityAppCard from 'src/scrap/projects/lyra-finance/staked-liquidity-app-card';
+import Drawer from 'src/scrap/drawer';
+import contracts from 'src/contracts';
+const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
+
+INIT_LYRA_FINANCE();
+
+const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } = LYRA_FINANCE;
+
+const formatBalance = (balance) =>
+  new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
+
+const formatDecimal = (value) =>
+  new BigNumber(value.toString()).dividedBy('1e18').toFixed(6);
+
+const setDrawerParams = {
+  deposit: {
+    project: 'lyraFinance',
+    app: 'roboVault',
+    action: 'deposit',
+  },
+  redeem: {
+    project: 'lyraFinance',
+    app: 'roboVault',
+    action: 'redeem',
+  },
+};
 
 const Home = () => {
-  const theme = useTheme();
+  const dispatch = useDispatch();
+  const { address } = useAccount();
+  const { data: vaultBalance } = useBalance({
+    address: VAULT.ADDRESS,
+    token: STK_LYRA_TOKEN.ADDRESS,
+    watch: true,
+    cacheTime: 10_000,
+  });
+  const { data: poolLyraBalance } = useBalance({
+    address: WS_LYRA_POOL.ADDRESS,
+    token: LYRA_TOKEN.ADDRESS,
+    watch: true,
+    cacheTime: 10_000,
+  });
+  const { data: poolWsLyraBalance } = useBalance({
+    address: WS_LYRA_POOL.ADDRESS,
+    token: VAULT.ADDRESS,
+    watch: true,
+    cacheTime: 10_000,
+  });
+  const { data: lyraToWsLyraExchangeRate } = useContractRead({
+    address: WS_LYRA_POOL.ADDRESS,
+    abi: WS_LYRA_POOL.ABI,
+    functionName: 'get_dy',
+    args: [0, 1, '1000000000000000000'],
+    watch: true,
+    cacheTime: 10_000,
+  });
+
+  const depositOnClick = () =>
+    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
+  const redeemOnClick = () =>
+    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.redeem));
 
   return (
-    <Box
-      sx={{
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'top center',
-        backgroundImage: 'url("/images/gradient-bg.svg")',
-        pt: '120px',
-      }}
-    >
-      <Container maxWidth="lg">
-        <Box maxWidth="sm">
-          <Typography
-            variant="h1"
-            sx={{ mb: 2 }}
-          >
-            Supercharge Your Favorite DeFi Apps
-          </Typography>
-          <Typography
-            color="text.secondary"
-            sx={{
-              fontSize: 20,
-              fontWeight: 500,
-            }}
-          >
-            Wrap injects your DeFi tokens with new utility; getting you higher
-            reward rates, liquidity for staked tokens, and more.
-          </Typography>
+    <TopNav>
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          py: 8,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Hero />
           <Stack
-            alignItems="center"
-            direction="row"
-            spacing={2}
-            style={{ marginTop: 20 }}
+            spacing={4}
+            sx={{ mt: 4 }}
           >
-            <Button
-              component={Link}
-              href=""
-              startIcon={
-                <SvgIcon fontSize="small">
-                  <LightningIcon />
-                </SvgIcon>
+            <RoboVaultAppCard
+              address={address}
+              totalDeposits={
+                vaultBalance ? formatBalance(vaultBalance.value) : '0'
               }
-              sx={{
-                backgroundColor: 'primary.main',
-                color: 'neutral.50',
-                '&:hover': {
-                  color: 'neutral.900',
-                },
-              }}
-              variant="contained"
-            >
-              Use Wrap
-            </Button>
-          </Stack>
-        </Box>
-        <Box
-          sx={{
-            pt: '120px',
-            position: 'relative',
-          }}
-        >
-          <Box
-            sx={{
-              overflow: 'hidden',
-              width: '90%',
-              fontSize: 0,
-              mt: -2,
-              mx: -2,
-              pt: 2,
-              px: 2,
-              '& img': {
-                borderTopLeftRadius: (theme) => theme.shape.borderRadius * 2.5,
-                borderTopRightRadius: (theme) => theme.shape.borderRadius * 2.5,
-                boxShadow: 16,
-                width: '100%',
-              },
-            }}
-          >
-            <Image
-              src={
-                theme.palette.mode === 'dark'
-                  ? '/images/home-thumbnail-dark.png'
-                  : '/images/home-thumbnail-light.png'
-              }
-              alt="Thumbnail"
+              depositOnClick={depositOnClick}
+              redeemOnClick={redeemOnClick}
             />
-          </Box>
-          <Box
-            sx={{
-              maxHeight: '100%',
-              maxWidth: '100%',
-              overflow: 'hidden',
-              position: 'absolute',
-              right: 0,
-              top: 40,
-              '& > div': {
-                height: 460,
-                width: 560,
-              },
-            }}
-          >
-            {/* <HomeCodeSamples /> */}
-          </Box>
-        </Box>
-      </Container>
-    </Box>
+            <StakedLiquidityAppCard
+              poolLyraBalance={
+                poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
+              }
+              poolWsLyraBalance={
+                poolWsLyraBalance ? formatBalance(poolWsLyraBalance.value) : '0'
+              }
+              lyraToWsLyraExchangeRate={
+                lyraToWsLyraExchangeRate
+                  ? formatDecimal(lyraToWsLyraExchangeRate)
+                  : '0'
+              }
+            />
+          </Stack>
+        </Container>
+      </Box>
+      <Drawer />
+    </TopNav>
   );
 };
 

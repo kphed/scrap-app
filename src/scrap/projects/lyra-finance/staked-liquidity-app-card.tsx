@@ -34,18 +34,18 @@ const StakedLiquidityAppCard = ({
           sx={styles.cardHeaderIcon}
         >
           <Image
-            src="/icons/liquid.png"
-            height={27.5}
-            width={27.5}
-            alt="Staked Liquidity"
+            src="/logos/lyra-finance-white.png"
+            height={35}
+            width={35}
+            alt="Lyra Finance logo"
           />
         </Avatar>
       }
       titleTypographyProps={{
         sx: { fontSize: '18px', fontWeight: 600, paddingBottom: '2px' },
       }}
-      title="Staked Liquidity"
-      subheader="Exchange your wsLYRA (Robo Vault tokens) for LYRA without waiting the 14-day stkLYRA unstaking period."
+      title="Lyra Finance: Staking Liquidity"
+      subheader="Our Curve pool allows you to convert your wsLYRA into LYRA without waiting the 14-day stkLYRA unstaking period."
     />
     <CardContent style={styles.cardContent}>
       <Card

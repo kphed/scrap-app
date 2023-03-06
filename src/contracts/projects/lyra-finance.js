@@ -1,3 +1,5 @@
+import { ethers } from 'ethers';
+import Lyra, { Chain } from '@lyrafinance/lyra-js';
 import { BigNumber } from 'bignumber.js';
 import contracts from '../';
 import erc20Abi from '../abi/erc20.json';
@@ -5,6 +7,8 @@ import vaultAbi from '../abi/vault.json';
 import { toWei } from '../bn.js';
 
 contracts.INIT_LYRA_FINANCE();
+
+let LYRA;
 
 const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT } = contracts.LYRA_FINANCE;
 
@@ -130,4 +134,31 @@ export const formatDisplayValue = (value) => {
       : new BigNumber(value.toString());
 
   return valueBN.isNaN() ? '0' : valueBN.dividedBy('1e18').toFixed(18);
+};
+
+export const getLyraStakingApy = async () => {
+  const config = {
+    provider: new ethers.providers.JsonRpcProvider(
+      'https://opt-mainnet.g.alchemy.com/v2/9AHP5NcgEOc1hMkT9sERVbsgVjgjo-d3',
+      10
+    ),
+    optimismProvider: new ethers.providers.JsonRpcProvider(
+      'https://opt-mainnet.g.alchemy.com/v2/9AHP5NcgEOc1hMkT9sERVbsgVjgjo-d3',
+      10
+    ),
+    ethereumProvider: new ethers.providers.JsonRpcProvider(
+      'https://eth-mainnet.g.alchemy.com/v2/hVpwavOXLN3dxNI--2iMNKGIsFmUXEUv',
+      1
+    ),
+  };
+  const lyra = new Lyra(config);
+  const globalRewardEpochs = await lyra.globalRewardEpochs();
+  const stakingApy =
+    globalRewardEpochs[globalRewardEpochs.length - 1].stakingApy[0].amount;
+  const principal = 100;
+  const n = 365;
+
+  return new BigNumber(
+    principal * Math.pow(1 + stakingApy / n, n * 1) - principal
+  ).toFixed(2);
 };
