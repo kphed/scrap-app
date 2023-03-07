@@ -8,7 +8,7 @@ import {
   Typography,
 } from '@mui/material';
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
-import { Scrollbar } from 'src/scrollbar';
+import { Scrollbar } from 'src/components/scrollbar';
 import drawerSlice from 'src/store/reducers/drawer';
 import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
 import drawerRedeemSlice from 'src/store/reducers/drawer/redeem';

@@ -1,5 +1,6 @@
+import { memo } from 'react';
 import { Stack, Typography } from '@mui/material';
-import { Scrollbar } from 'src/scrollbar';
+import { Scrollbar } from 'src/components/scrollbar';
 
 const styles = {
   container: {
@@ -43,4 +44,4 @@ const CardOption = ({ icon, title, subtitle }) => {
   );
 };
 
-export default CardOption;
+export default memo(CardOption);

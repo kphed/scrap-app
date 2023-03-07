@@ -4,10 +4,10 @@ import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { BigNumber } from 'bignumber.js';
 import { Box, Container, Stack } from '@mui/material';
 import drawerSlice from 'src/store/reducers/drawer';
-import TopNav from 'src/top-nav';
-import Hero from 'src/scrap/projects/lyra-finance/hero';
-import RoboVaultAppCard from 'src/scrap/projects/lyra-finance/robo-vault-app-card';
-import StakedLiquidityAppCard from 'src/scrap/projects/lyra-finance/staked-liquidity-app-card';
+import TopNav from 'src/components/top-nav';
+import Hero from 'src/components/hero';
+import VaultCard from 'src/components/vault-card';
+import LiquidityCard from 'src/components/liquidity-card';
 import Drawer from 'src/scrap/drawer';
 import contracts from 'src/contracts';
 const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
@@ -85,7 +85,7 @@ const Home = () => {
             spacing={4}
             sx={{ mt: 4 }}
           >
-            <RoboVaultAppCard
+            <VaultCard
               address={address}
               totalDeposits={
                 vaultBalance ? formatBalance(vaultBalance.value) : '0'
@@ -93,7 +93,7 @@ const Home = () => {
               depositOnClick={depositOnClick}
               redeemOnClick={redeemOnClick}
             />
-            <StakedLiquidityAppCard
+            <LiquidityCard
               poolLyraBalance={
                 poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
               }

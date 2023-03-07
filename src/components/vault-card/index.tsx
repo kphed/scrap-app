@@ -9,8 +9,8 @@ import {
   Divider,
 } from '@mui/material';
 import { getLyraStakingApy } from 'src/contracts/projects/lyra-finance';
-import CardOption from '../card-option';
-import CardButton from '../card-button';
+import CardOption from './option';
+import CardButton from './button';
 
 const styles = {
   cardHeader: { paddingBottom: 0 },
@@ -19,11 +19,16 @@ const styles = {
   cardOptions: { mt: 3, mb: 3 },
 };
 
-const RoboVaultAppCard = ({
+const VaultCard = ({
   address,
   totalDeposits,
-  depositOnClick,
-  redeemOnClick,
+  openDepositDrawer,
+  openRedeemDrawer,
+}: {
+  address: string;
+  totalDeposits: string;
+  openDepositDrawer: () => void;
+  openRedeemDrawer: () => void;
 }) => {
   const [rewardRate, setRewardRate] = useState(0);
 
@@ -111,14 +116,14 @@ const RoboVaultAppCard = ({
             text="Deposit"
             color="primary"
             variant="contained"
-            action={depositOnClick}
+            action={openDepositDrawer}
             disabled={!address}
           />
           <CardButton
             text="Redeem"
             color="primary"
             variant="outlined"
-            action={redeemOnClick}
+            action={openRedeemDrawer}
             disabled={!address}
           />
         </Stack>
@@ -127,4 +132,4 @@ const RoboVaultAppCard = ({
   );
 };
 
-export default memo(RoboVaultAppCard);
+export default memo(VaultCard);

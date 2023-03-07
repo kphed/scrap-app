@@ -74,7 +74,7 @@ const Hero = () => (
         src="/logos/logo-white.png"
         height={200}
         width={200}
-        alt="Lyra Finance logo"
+        alt="Wrap logo"
         priority
       />
     </Grid>

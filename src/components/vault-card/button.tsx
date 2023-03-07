@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Button } from '@mui/material';
 
 const styles = {
@@ -16,4 +17,4 @@ const CardButton = ({ text, color, variant, action, disabled }) => (
   </Button>
 );
 
-export default CardButton;
+export default memo(CardButton);

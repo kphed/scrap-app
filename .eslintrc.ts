@@ -1,22 +1,20 @@
 module.exports = {
-  env: {
-    node: true,
-    browser: true,
-    es2021: true,
-  },
   extends: [
-    'next/core-web-vitals',
     'eslint:recommended',
     'plugin:react/recommended',
+    'next/core-web-vitals',
     'plugin:@typescript-eslint/recommended',
   ],
   overrides: [],
   parser: '@typescript-eslint/parser',
+  plugins: ['react', '@typescript-eslint'],
   parserOptions: {
+    ecmaFeatures: {
+      jsx: true,
+    },
     ecmaVersion: 'latest',
     sourceType: 'module',
   },
-  plugins: ['react', '@typescript-eslint'],
   rules: {
     'react/prop-types': 'off',
     'react/react-in-jsx-scope': 'off',

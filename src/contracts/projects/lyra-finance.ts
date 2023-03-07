@@ -1,10 +1,10 @@
 import { ethers } from 'ethers';
 import Lyra, { Chain } from '@lyrafinance/lyra-js';
 import { BigNumber } from 'bignumber.js';
-import contracts from '../';
+import contracts from '..';
 import erc20Abi from '../abi/erc20.json';
 import vaultAbi from '../abi/vault.json';
-import { toWei } from '../bn.js';
+import { toWei } from '../bn';
 
 contracts.INIT_LYRA_FINANCE();
 
