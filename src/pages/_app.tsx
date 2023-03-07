@@ -16,7 +16,7 @@ import {
   darkTheme,
   lightTheme,
 } from '@rainbow-me/rainbowkit';
-import SplashScreen from 'src/components/splash-screen';
+import Splash from 'src/components/splash';
 import {
   SettingsConsumer,
   SettingsProvider,
@@ -80,7 +80,7 @@ const App = (props) => {
                 <ThemeProvider theme={theme}>
                   <CssBaseline enableColorScheme />
                   {showSplash ? (
-                    <SplashScreen />
+                    <Splash />
                   ) : (
                     <RainbowKitProvider
                       chains={chains}

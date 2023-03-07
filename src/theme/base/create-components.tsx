@@ -3,9 +3,9 @@ import {
   inputLabelClasses,
   tableCellClasses,
 } from '@mui/material';
-import { CheckboxIcon } from '../../components/checkbox-icon';
-import { CheckboxCheckedIcon } from '../../components/checkbox-checked-icon';
-import { CheckboxIntermediateIcon } from '../../components/checkbox-intermediate-icon';
+import Icon from '../../components/checkbox/icon';
+import CheckedIcon from '../../components/checkbox/checked-icon';
+import IntermediateIcon from '../../components/checkbox/intermediate-icon';
 
 // Used only to create transitions
 const muiTheme = createTheme();
@@ -83,10 +83,10 @@ export const createComponents = () => {
     },
     MuiCheckbox: {
       defaultProps: {
-        checkedIcon: <CheckboxCheckedIcon />,
+        checkedIcon: <CheckedIcon />,
         color: 'primary',
-        icon: <CheckboxIcon />,
-        indeterminateIcon: <CheckboxIntermediateIcon />,
+        icon: <Icon />,
+        indeterminateIcon: <IntermediateIcon />,
       },
     },
     MuiChip: {

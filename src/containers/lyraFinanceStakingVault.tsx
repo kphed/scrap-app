@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { BigNumber } from 'bignumber.js';
 import { useBalance } from 'wagmi';
@@ -62,4 +62,4 @@ const LyraFinanceStakingVaultContainer = ({
   );
 };
 
-export default LyraFinanceStakingVaultContainer;
+export default memo(LyraFinanceStakingVaultContainer);

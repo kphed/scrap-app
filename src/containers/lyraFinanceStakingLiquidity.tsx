@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { BigNumber } from 'bignumber.js';
 import { useBalance, useContractRead } from 'wagmi';
 import { lyra, wsLyra, wsLyraPool } from '../contracts/lyraFinance';
@@ -44,4 +45,4 @@ const LyraFinanceStakingLiquidityContainer = () => {
   );
 };
 
-export default LyraFinanceStakingLiquidityContainer;
+export default memo(LyraFinanceStakingLiquidityContainer);

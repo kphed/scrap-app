@@ -1,6 +1,6 @@
 import { memo, ReactNode } from 'react';
 import { Stack, Typography } from '@mui/material';
-import { Scrollbar } from 'src/components/scrollbar';
+import Scrollbar from 'src/components/scrollbar';
 
 const styles = {
   container: {

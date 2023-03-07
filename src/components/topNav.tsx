@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, ReactNode } from 'react';
 import { Box, IconButton, Stack, SvgIcon } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { useSettings } from 'src/hooks/use-settings';
@@ -9,7 +9,7 @@ import Moon01Icon from '@untitled-ui/icons-react/build/esm/Moon01';
 const TOP_NAV_HEIGHT = 64;
 const SIDE_NAV_WIDTH = 280;
 
-const TopNav = ({ children }) => {
+const TopNav = ({ children }: { children: ReactNode }) => {
   const { paletteMode, handleUpdate } = useSettings();
   const togglePaletteMode = () =>
     handleUpdate({

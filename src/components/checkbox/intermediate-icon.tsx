@@ -1,4 +1,6 @@
-export const CheckboxIntermediateIcon = () => (
+import { memo } from 'react';
+
+const IntermediateIcon = () => (
   <svg
     fill="none"
     height="24"
@@ -14,3 +16,5 @@ export const CheckboxIntermediateIcon = () => (
     />
   </svg>
 );
+
+export default memo(IntermediateIcon);

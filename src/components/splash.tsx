@@ -2,7 +2,7 @@ import { memo } from 'react';
 import Image from 'next/image';
 import { Box } from '@mui/material';
 
-const SplashScreen = () => (
+const Splash = () => (
   <Box
     sx={{
       alignItems: 'center',
@@ -36,4 +36,4 @@ const SplashScreen = () => (
   </Box>
 );
 
-export default memo(SplashScreen);
+export default memo(Splash);
