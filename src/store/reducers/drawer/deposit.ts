@@ -1,6 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = {
+interface DrawerDepositState {
+  tokenIndex: number;
+  amount: string;
+  receive: string;
+  allowance: string;
+  errorMsg: string;
+}
+
+const initialState: DrawerDepositState = {
   tokenIndex: 0,
   amount: '0',
   receive: '0',
@@ -9,23 +17,23 @@ const initialState = {
 };
 
 const reducers = {
-  setTokenIndex: (state, action) => ({
+  setTokenIndex: (state: DrawerDepositState, action: { payload: number }) => ({
     ...state,
     tokenIndex: action.payload,
   }),
-  setAmount: (state, action) => ({
+  setAmount: (state: DrawerDepositState, action: { payload: string }) => ({
     ...state,
     amount: action.payload,
   }),
-  setReceive: (state, action) => ({
+  setReceive: (state: DrawerDepositState, action: { payload: string }) => ({
     ...state,
     receive: action.payload,
   }),
-  setAllowance: (state, action) => ({
+  setAllowance: (state: DrawerDepositState, action: { payload: string }) => ({
     ...state,
     allowance: action.payload,
   }),
-  setErrorMsg: (state, action) => ({
+  setErrorMsg: (state: DrawerDepositState, action: { payload: string }) => ({
     ...state,
     errorMsg: action.payload,
   }),
@@ -33,7 +41,7 @@ const reducers = {
 };
 
 export default createSlice({
-  name: 'drawerDeposit',
+  name: 'depositDrawer',
   initialState,
   reducers,
 });

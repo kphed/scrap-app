@@ -6,26 +6,6 @@ export const DEPOSIT_INPUT_ERRORS = {
   INSUFFICIENT_BALANCE: 'Amount exceeds balance',
 };
 
-export const contents = {
-  lyraFinance: {
-    apps: {
-      vault: {
-        actions: {
-          deposit: {
-            title: 'Deposit',
-            description:
-              'Deposit stkLYRA or LYRA and receive wsLYRA, which boosts your APR and is instantly exchangeable for LYRA (no 14-day delay).',
-          },
-          redeem: {
-            title: 'Redeem',
-            description: 'Redeem wsLYRA for stkLYRA.',
-          },
-        },
-      },
-    },
-  },
-};
-
 export const validateAmount = (amount: string, balance: string) => {
   const amountBN = new BigNumber(amount).multipliedBy('1e18');
   const balanceBN = new BigNumber(balance.toString());

@@ -1,21 +1,27 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = {
+interface DrawerRedeemState {
+  amount: string;
+  receive: string;
+  errorMsg: string;
+}
+
+const initialState: DrawerRedeemState = {
   amount: '0',
   receive: '0',
   errorMsg: '',
 };
 
 const reducers = {
-  setAmount: (state, action) => ({
+  setAmount: (state: DrawerRedeemState, action: { payload: string }) => ({
     ...state,
     amount: action.payload,
   }),
-  setReceive: (state, action) => ({
+  setReceive: (state: DrawerRedeemState, action: { payload: string }) => ({
     ...state,
     receive: action.payload,
   }),
-  setErrorMsg: (state, action) => ({
+  setErrorMsg: (state: DrawerRedeemState, action: { payload: string }) => ({
     ...state,
     errorMsg: action.payload,
   }),
@@ -23,7 +29,7 @@ const reducers = {
 };
 
 export default createSlice({
-  name: 'drawerRedeem',
+  name: 'redeemDrawer',
   initialState,
   reducers,
 });

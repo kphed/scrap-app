@@ -1,30 +1,71 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { contents } from 'src/scrap/data/drawer';
+
+const drawerDetails: {
+  lyraFinance: {
+    vault: {
+      deposit: { title: string; description: string };
+      redeem: { title: string; description: string };
+    };
+  };
+} = {
+  lyraFinance: {
+    vault: {
+      deposit: {
+        title: 'Deposit',
+        description:
+          'Deposit stkLYRA or LYRA and receive wsLYRA, which boosts your APR and is instantly exchangeable for LYRA (no 14-day delay).',
+      },
+      redeem: {
+        title: 'Redeem',
+        description: 'Redeem wsLYRA for stkLYRA.',
+      },
+    },
+  },
+};
+
+interface DrawerState {
+  activeStep: number;
+  title: string;
+  description: string;
+}
 
 const initialState = {
   activeStep: 0,
   title: '',
   description: '',
-  action: '',
 };
 
 const reducers = {
-  setDrawer: (state, { payload: { project, app, action } }) => {
+  setDrawer: (
+    state: DrawerState,
+    {
+      payload: { project, app, action },
+    }: {
+      payload: {
+        project: string;
+        app: string;
+        action: string;
+      };
+    }
+  ) => {
+    const { title, description } =
+      drawerDetails[project].apps[app].actions[action];
+
     return {
       ...state,
-      ...contents[project].apps[app].actions[action],
-      action,
+      title,
+      description,
     };
   },
-  setActiveStep: (state, action) => ({
+  setActiveStep: (state: DrawerState, action: { payload: number }) => ({
     ...state,
     activeStep: action.payload,
   }),
-  incrementActiveStep: (state) => ({
+  incrementActiveStep: (state: DrawerState) => ({
     ...state,
     activeStep: state.activeStep + 1,
   }),
-  decrementActiveStep: (state) => ({
+  decrementActiveStep: (state: DrawerState) => ({
     ...state,
     activeStep: state.activeStep && state.activeStep - 1,
   }),
