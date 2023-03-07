@@ -1,8 +1,16 @@
-import { memo } from 'react';
-import CheckIcon from '@untitled-ui/icons-react/build/esm/Check';
+import { memo, ReactNode } from 'react';
 import { Avatar, SvgIcon } from '@mui/material';
+import CheckIcon from '@untitled-ui/icons-react/build/esm/Check';
 
-const StepIcon = ({ active, completed, icon }) => (
+const Icon = ({
+  active,
+  completed,
+  icon,
+}: {
+  active: boolean;
+  completed: boolean;
+  icon: ReactNode;
+}) => (
   <Avatar
     sx={{
       height: 40,
@@ -24,4 +32,4 @@ const StepIcon = ({ active, completed, icon }) => (
   </Avatar>
 );
 
-export default memo(StepIcon);
+export default memo(Icon);

@@ -2,16 +2,26 @@ import { memo } from 'react';
 import { Button, Stack, SvgIcon } from '@mui/material';
 import ArrowRightIcon from '@untitled-ui/icons-react/build/esm/ArrowRight';
 
-const StepperButtons = ({
+const Buttons = ({
   onBack,
   onNext,
   backText = 'Back',
   nextText = 'Continue',
-  backVariant = null,
-  nextVariant = 'contained',
-  backColor = 'inherit',
-  nextColor = 'primary',
   showNextIcon = true,
+  backColor = 'info',
+  nextColor = 'primary',
+  backVariant = 'text',
+  nextVariant = 'contained',
+}: {
+  onBack: any;
+  onNext: any;
+  backText: string;
+  nextText: string;
+  showNextIcon: boolean;
+  backColor: 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
+  nextColor: 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
+  backVariant?: 'contained' | 'text' | 'outlined';
+  nextVariant?: 'contained' | 'text' | 'outlined';
 }) => (
   <Stack
     alignItems="center"
@@ -47,4 +57,4 @@ const StepperButtons = ({
   </Stack>
 );
 
-export default memo(StepperButtons);
+export default memo(Buttons);

@@ -16,7 +16,7 @@ import Stepper from 'src/scrap/stepper';
 import StepIcon from 'src/scrap/stepper/step-icon';
 import InputOption from './options/input';
 import ConfirmationOption from './options/confirmation';
-import TransactionOption from './options/transaction';
+import TransactionOption from './options/deposit';
 
 const { setAmount, setReceive, setErrorMsg } = drawerRedeemSlice.actions;
 

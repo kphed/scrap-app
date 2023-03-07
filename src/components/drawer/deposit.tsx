@@ -6,23 +6,11 @@ import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
 import { validateAmount, needsApproval } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/stepper';
 import StepIcon from 'src/scrap/stepper/step-icon';
-import {
-  depositTokenSymbols,
-  depositTokenAddresses,
-  useBalanceParams,
-  useContractReadAllowanceParams,
-  usePrepareContractWriteDepositParams,
-  usePrepareContractWriteApproveParams,
-  callStaticDeposit,
-  validateCallStaticDeposit,
-  formatInputValue,
-  formatDisplayValue,
-} from 'src/contracts/projects/lyra-finance';
 import SelectorOption from './options/selector';
 import InputOption from './options/input';
 import ConfirmationOption from './options/confirmation';
 import ApprovalOption from './options/approval';
-import TransactionOption from './options/transaction';
+import TransactionOption from './options/deposit';
 
 const { setTokenIndex, setAmount, setReceive, setErrorMsg } =
   drawerDepositSlice.actions;

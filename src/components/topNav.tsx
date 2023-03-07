@@ -11,10 +11,15 @@ const SIDE_NAV_WIDTH = 280;
 
 const TopNav = ({ children }: { children: ReactNode }) => {
   const { paletteMode, handleUpdate } = useSettings();
-  const togglePaletteMode = () =>
+  const togglePaletteMode = () => {
+    if (!handleUpdate) {
+      return;
+    }
+
     handleUpdate({
       paletteMode: paletteMode === 'dark' ? 'light' : 'dark',
     });
+  };
 
   return (
     <>
@@ -57,7 +62,6 @@ const TopNav = ({ children }: { children: ReactNode }) => {
             <ConnectButton />
             <IconButton
               onClick={togglePaletteMode}
-              variant="contained"
               sx={{ border: '2px solid', borderColor: '#757575' }}
             >
               <SvgIcon

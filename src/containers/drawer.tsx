@@ -12,8 +12,8 @@ import Scrollbar from 'src/components/scrollbar';
 import drawerSlice from 'src/store/reducers/drawer';
 import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
 import drawerRedeemSlice from 'src/store/reducers/drawer/redeem';
-import DepositStepper from './deposit';
-import RedeemStepper from './redeem';
+import Deposit from '../components/drawer/deposit';
+import Redeem from '../components/drawer/redeem';
 
 const DrawerContents = ({
   action,
@@ -25,7 +25,7 @@ const DrawerContents = ({
   switch (action) {
     case 'deposit':
       return (
-        <DepositStepper
+        <Deposit
           activeStep={activeStep}
           setActiveStep={setActiveStep}
           onNext={incrementActiveStep}
@@ -34,7 +34,7 @@ const DrawerContents = ({
       );
     case 'redeem':
       return (
-        <RedeemStepper
+        <Redeem
           activeStep={activeStep}
           onNext={incrementActiveStep}
           onBack={decrementActiveStep}
