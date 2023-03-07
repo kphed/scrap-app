@@ -54,7 +54,6 @@ const NEW_CONTRACT = ({ ADDRESS, ABI }) => {
 
 const INIT_LYRA_FINANCE = () => {
   if (!BASE.INITIALIZED) {
-    console.log('NOT INITIALIZED');
     INIT_BASE();
   }
 

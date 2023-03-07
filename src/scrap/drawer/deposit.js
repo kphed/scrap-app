@@ -11,6 +11,7 @@ import {
   useDepositBalanceParams,
   useContractReadAllowanceParams,
   usePrepareContractWriteDepositParams,
+  usePrepareContractWriteApproveParams,
   callStaticDeposit,
   validateCallStaticDeposit,
   formatInputValue,
@@ -20,6 +21,7 @@ import SelectorOption from './options/selector';
 import InputOption from './options/input';
 import ButtonsOption from './options/buttons';
 import ConfirmationOption from './options/confirmation';
+import ApprovalOption from './options/approval';
 import TransactionOption from './options/transaction';
 
 const { setTokenIndex, setAmount, setReceive, setErrorMsg } =
@@ -46,9 +48,10 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
   const { data: balance } = useBalance(
     useDepositBalanceParams(tokenIndex, address)
   );
-  const { data: allowance } = useContractRead(
-    useContractReadAllowanceParams(tokenIndex, address)
-  );
+  const { data: allowance } = useContractRead({
+    ...useContractReadAllowanceParams(tokenIndex, address),
+    watch: true,
+  });
 
   // Store
   const onSelect = (index) => dispatch(setTokenIndex(index));
@@ -62,6 +65,7 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
     if (
       address &&
       balance &&
+      !needsApproval(amount, allowance) &&
       validateCallStaticDeposit(address, activeStep, amount, balance.value)
     ) {
       (async function () {
@@ -70,7 +74,7 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
         dispatch(setReceive(shares));
       })();
     }
-  }, [address, activeStep, amount, balance]);
+  }, [address, activeStep, amount, allowance, balance, tokenIndex, dispatch]);
 
   return (
     <Stepper activeStep={activeStep}>
@@ -142,11 +146,13 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
           </Typography>
         </StepLabel>
         <StepContent sx={getStepContentStyle(activeStep, 2)}>
-          <ButtonsOption
-            text="Enable Robo Vault to deposit your tokens"
+          <ApprovalOption
+            isReady={activeStep === 2}
+            prepareContractWriteParams={usePrepareContractWriteApproveParams(
+              tokenIndex
+            )}
             onBack={onBack}
-            onNext={onNext}
-            onNextText="Approve"
+            onNext={() => setActiveStep(3)}
           />
         </StepContent>
       </Step>

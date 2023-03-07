@@ -33,6 +33,13 @@ export const useContractReadAllowanceParams = (tokenIndex, owner) => ({
   args: [owner, VAULT.ADDRESS],
 });
 
+export const usePrepareContractWriteApproveParams = (tokenIndex) => ({
+  address: tokenIndex === 0 ? STK_LYRA_TOKEN.ADDRESS : LYRA_TOKEN.ADDRESS,
+  abi: erc20Abi,
+  functionName: 'approve',
+  args: [VAULT.ADDRESS, ethers.constants.MaxUint256],
+});
+
 export const usePrepareContractWriteDepositParams = (
   tokenIndex,
   assets,
@@ -89,7 +96,7 @@ export const validateCallStaticDeposit = (
       : new BigNumber(balance.toString());
 
   if (!address) return false;
-  if (activeStep !== 1) return false;
+  if (activeStep < 1) return false;
   if (amountBN.isZero() || amountBN.isNaN()) return false;
   if (balanceBN.isZero() || balanceBN.isNaN()) return false;
   if (amountBN.isGreaterThan(balanceBN)) return false;
