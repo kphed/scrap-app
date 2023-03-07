@@ -26,12 +26,10 @@ const styles = {
 };
 
 const LiquidityCard = ({
-  tokenOneBalance,
-  tokenTwoBalance,
+  poolTokens,
   tokenExchangeRate,
 }: {
-  tokenOneBalance: string;
-  tokenTwoBalance: string;
+  poolTokens: string;
   tokenExchangeRate: string;
 }) => (
   <Card>
@@ -76,7 +74,7 @@ const LiquidityCard = ({
           />
           <CardOption
             title="Pool Tokens"
-            subtitle={`${tokenOneBalance} LYRA / ${tokenTwoBalance} wsLYRA`}
+            subtitle={poolTokens}
             icon={
               <Image
                 src="/icons/pool-tokens.png"
@@ -88,13 +86,13 @@ const LiquidityCard = ({
           />
           <CardOption
             title="Exchange Rate"
-            subtitle={`1 LYRA <=> ${tokenExchangeRate} wsLYRA`}
+            subtitle={tokenExchangeRate}
             icon={
               <Image
                 src="/icons/exchange.png"
                 height={24}
                 width={24}
-                alt="Exchange icon"
+                alt="Exchange Rate icon"
               />
             }
           />

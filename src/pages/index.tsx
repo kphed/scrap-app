@@ -1,75 +1,13 @@
 import { memo } from 'react';
-import { useDispatch } from 'react-redux';
-import { useAccount, useBalance, useContractRead } from 'wagmi';
-import { BigNumber } from 'bignumber.js';
-import { Box, Container, Stack } from '@mui/material';
-import drawerSlice from 'src/store/reducers/drawer';
+import { useAccount } from 'wagmi';
+import { Box, Container } from '@mui/material';
 import TopNav from 'src/components/top-nav';
 import Hero from 'src/components/hero';
-import VaultCard from 'src/components/vault-card';
-import LiquidityCard from 'src/components/liquidity-card';
 import Drawer from 'src/scrap/drawer';
-import contracts from 'src/contracts';
-const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
-
-INIT_LYRA_FINANCE();
-
-const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } =
-  LYRA_FINANCE.CONTRACTS;
-
-const formatBalance = (balance) =>
-  new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);
-
-const formatDecimal = (value) =>
-  new BigNumber(value.toString()).dividedBy('1e18').toFixed(6);
-
-const setDrawerParams = {
-  deposit: {
-    project: 'lyraFinance',
-    app: 'roboVault',
-    action: 'deposit',
-  },
-  redeem: {
-    project: 'lyraFinance',
-    app: 'roboVault',
-    action: 'redeem',
-  },
-};
+import LyraFinance from 'src/containers/lyraFinance';
 
 const Home = () => {
-  const dispatch = useDispatch();
   const { address } = useAccount();
-  const { data: vaultBalance } = useBalance({
-    address: VAULT.ADDRESS,
-    token: STK_LYRA_TOKEN.ADDRESS,
-    watch: true,
-    cacheTime: 10_000,
-  });
-  const { data: poolLyraBalance } = useBalance({
-    address: WS_LYRA_POOL.ADDRESS,
-    token: LYRA_TOKEN.ADDRESS,
-    watch: true,
-    cacheTime: 10_000,
-  });
-  const { data: poolWsLyraBalance } = useBalance({
-    address: WS_LYRA_POOL.ADDRESS,
-    token: VAULT.ADDRESS,
-    watch: true,
-    cacheTime: 10_000,
-  });
-  const { data: lyraToWsLyraExchangeRate } = useContractRead({
-    address: WS_LYRA_POOL.ADDRESS,
-    abi: WS_LYRA_POOL.ABI,
-    functionName: 'get_dy',
-    args: [0, 1, '1000000000000000000'],
-    watch: true,
-    cacheTime: 10_000,
-  });
-
-  const openDepositDrawer = () =>
-    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
-  const openRedeemDrawer = () =>
-    dispatch(drawerSlice.actions.setDrawer(setDrawerParams.redeem));
 
   return (
     <TopNav>
@@ -82,32 +20,7 @@ const Home = () => {
       >
         <Container maxWidth="lg">
           <Hero />
-          <Stack
-            spacing={4}
-            sx={{ mt: 4 }}
-          >
-            <VaultCard
-              address={address}
-              totalDeposits={
-                vaultBalance ? formatBalance(vaultBalance.value) : '0'
-              }
-              openDepositDrawer={openDepositDrawer}
-              openRedeemDrawer={openRedeemDrawer}
-            />
-            <LiquidityCard
-              tokenOneBalance={
-                poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
-              }
-              tokenTwoBalance={
-                poolWsLyraBalance ? formatBalance(poolWsLyraBalance.value) : '0'
-              }
-              tokenExchangeRate={
-                lyraToWsLyraExchangeRate
-                  ? formatDecimal(lyraToWsLyraExchangeRate)
-                  : '0'
-              }
-            />
-          </Stack>
+          <LyraFinance address={address} />
         </Container>
       </Box>
       <Drawer />

@@ -8,7 +8,6 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
-import { getLyraStakingApy } from 'src/contracts/projects/lyra-finance';
 import CardOption from '../card/option';
 import CardButton from '../card/button';
 
@@ -22,24 +21,16 @@ const styles = {
 const VaultCard = ({
   address,
   totalDeposits,
+  boostedRewardRate,
   openDepositDrawer,
   openRedeemDrawer,
 }: {
   address: `0x${string}` | undefined;
   totalDeposits: string;
+  boostedRewardRate: string;
   openDepositDrawer: () => void;
   openRedeemDrawer: () => void;
 }) => {
-  const [rewardRate, setRewardRate] = useState(0);
-
-  useEffect(() => {
-    if (!rewardRate) {
-      (async () => {
-        setRewardRate(await getLyraStakingApy());
-      })();
-    }
-  }, [rewardRate]);
-
   return (
     <Card>
       <CardHeader
@@ -83,7 +74,7 @@ const VaultCard = ({
             />
             <CardOption
               title="Boosted Reward Rate"
-              subtitle={`${rewardRate}% APR`}
+              subtitle={`${boostedRewardRate}% APR`}
               icon={
                 <Image
                   src="/icons/rewards.png"
@@ -95,7 +86,7 @@ const VaultCard = ({
             />
             <CardOption
               title="Total Deposits"
-              subtitle={`${totalDeposits} stkLYRA`}
+              subtitle={totalDeposits}
               icon={
                 <Image
                   src="/icons/deposits.png"

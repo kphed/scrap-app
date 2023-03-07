@@ -9,7 +9,7 @@ export const DEPOSIT_INPUT_ERRORS = {
 export const contents = {
   lyraFinance: {
     apps: {
-      roboVault: {
+      vault: {
         actions: {
           deposit: {
             title: 'Deposit',

@@ -22,10 +22,7 @@ import {
   SettingsProvider,
 } from 'src/contexts/settings-context';
 import store from 'src/store';
-import contracts from 'src/contracts';
 import { createTheme } from '../theme';
-
-contracts.INIT_BASE();
 
 const { chains, provider } = configureChains(
   [mainnet],
