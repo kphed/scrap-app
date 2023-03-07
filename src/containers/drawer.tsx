@@ -10,56 +10,29 @@ import {
 import XIcon from '@untitled-ui/icons-react/build/esm/X';
 import Scrollbar from 'src/components/scrollbar';
 import drawerSlice from 'src/store/reducers/drawer';
-import drawerDepositSlice from 'src/store/reducers/drawer/deposit';
-import drawerRedeemSlice from 'src/store/reducers/drawer/redeem';
-import Deposit from '../components/drawer/deposit';
-import Redeem from '../components/drawer/redeem';
+import depositDrawerSlice from 'src/store/reducers/drawer/deposit';
+import redeemDrawerSlice from 'src/store/reducers/drawer/redeem';
+import DepositDrawer from './lyraFinanceDepositDrawer';
 
-const DrawerContents = ({
-  action,
-  activeStep,
-  setActiveStep,
-  incrementActiveStep,
-  decrementActiveStep,
-}) => {
-  switch (action) {
-    case 'deposit':
-      return (
-        <Deposit
-          activeStep={activeStep}
-          setActiveStep={setActiveStep}
-          onNext={incrementActiveStep}
-          onBack={decrementActiveStep}
-        />
-      );
-    case 'redeem':
-      return (
-        <Redeem
-          activeStep={activeStep}
-          onNext={incrementActiveStep}
-          onBack={decrementActiveStep}
-        />
-      );
-    default:
-      return null;
-  }
-};
+const { clearState: clearDrawer } = drawerSlice.actions;
+const { clearState: clearDepositDrawer } = depositDrawerSlice.actions;
+const { clearState: clearRedeemDrawer } = redeemDrawerSlice.actions;
 
-const Drawer = () => {
+const Drawer = ({ address }: { address: `0x${string}` }) => {
   const dispatch = useDispatch();
-  const { title, description, action, activeStep } = useSelector(
-    ({ drawer }) => drawer
-  );
-  const setActiveStep = (step) =>
-    dispatch(drawerSlice.actions.setActiveStep(step));
-  const incrementActiveStep = () =>
-    dispatch(drawerSlice.actions.incrementActiveStep());
-  const decrementActiveStep = () =>
-    dispatch(drawerSlice.actions.decrementActiveStep());
+  const {
+    title,
+    description,
+    action,
+  }: {
+    title: string;
+    description: string;
+    action: string;
+  } = useSelector(({ drawer }: any) => drawer);
   const closeDrawer = () => {
-    dispatch(drawerSlice.actions.clearState());
-    dispatch(drawerDepositSlice.actions.clearState());
-    dispatch(drawerRedeemSlice.actions.clearState());
+    dispatch(clearDrawer());
+    dispatch(clearDepositDrawer());
+    dispatch(clearRedeemDrawer());
   };
 
   return (
@@ -99,7 +72,10 @@ const Drawer = () => {
             pt: 3,
           }}
         >
-          <Stack spacing={2}>
+          <Stack
+            spacing={2}
+            sx={{ mb: 3 }}
+          >
             <Stack
               alignItems="center"
               direction="row"
@@ -126,15 +102,7 @@ const Drawer = () => {
               <Typography variant="caption">{description}</Typography>
             </Stack>
           </Stack>
-          <Stack sx={{ mt: 3 }}>
-            <DrawerContents
-              action={action}
-              activeStep={activeStep}
-              setActiveStep={setActiveStep}
-              incrementActiveStep={incrementActiveStep}
-              decrementActiveStep={decrementActiveStep}
-            />
-          </Stack>
+          <DepositDrawer address={address} />
         </Stack>
       </Scrollbar>
     </MuiDrawer>

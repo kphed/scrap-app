@@ -1,4 +1,5 @@
 import { BigNumber } from 'bignumber.js';
+import { ethers } from 'ethers';
 
 export const DEPOSIT_INPUT_ERRORS = {
   INVALID_AMOUNT: 'Amount is invalid',
@@ -8,6 +9,25 @@ export const DEPOSIT_INPUT_ERRORS = {
 
 export const toWei: (n: string) => string = (n: string) =>
   new BigNumber(n).multipliedBy(1e18).toFixed(0);
+
+export const toDecimal = (n: string) => new BigNumber(n).toFormat(18);
+
+export const requireApproval = (
+  amount: string,
+  allowance: ethers.BigNumber | undefined
+) => {
+  const amountBN = new BigNumber(amount).multipliedBy(1e18);
+
+  if (amountBN.isZero()) return true;
+  if (!allowance) return true;
+
+  const allowanceBN = new BigNumber(allowance.toString());
+
+  if (allowanceBN.isZero()) return true;
+  if (allowanceBN.isLessThan(amountBN)) return true;
+
+  return false;
+};
 
 export const validateAmount = (amount: string, balance: string) => {
   const amountBN = new BigNumber(amount).multipliedBy('1e18');

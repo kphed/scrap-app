@@ -56,10 +56,10 @@ const initialState = {
 
 export const SettingsContext = createContext({
   ...initialState,
-  handleDrawerClose: null,
-  handleDrawerOpen: null,
-  handleReset: null,
-  handleUpdate: null,
+  handleDrawerClose: () => {},
+  handleDrawerOpen: () => {},
+  handleReset: () => {},
+  handleUpdate: ({ paletteMode }: { paletteMode: string }) => {},
   isCustom: false,
 });
 

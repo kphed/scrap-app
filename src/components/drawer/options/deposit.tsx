@@ -3,7 +3,7 @@ import { usePrepareContractWrite, useContractWrite } from 'wagmi';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Avatar, Stack, Typography, Button } from '@mui/material';
-import StepperButtons from 'src/scrap/stepper/buttons';
+import StepperButtons from '../../stepper/buttons';
 
 const interpretErrorCode = (errorCode) => {
   if (errorCode === 'ACTION_REJECTED') {

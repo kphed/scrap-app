@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useAccount, useBalance } from 'wagmi';
 import { Step, StepContent, StepLabel, Typography } from '@mui/material';
 import drawerRedeemSlice from 'src/store/reducers/drawer/redeem';
-import { validateAmount } from 'src/scrap/data/drawer';
+import { validateAmount } from '../../utils/contractNumbers';
 // import {
 //   useRedeemBalanceParams,
 //   usePrepareContractWriteRedeemParams,
@@ -12,8 +12,8 @@ import { validateAmount } from 'src/scrap/data/drawer';
 //   formatInputValue,
 //   formatDisplayValue,
 // } from 'src/contracts/projects/lyra-finance';
-import Stepper from 'src/scrap/stepper';
-import StepIcon from 'src/scrap/stepper/step-icon';
+import Stepper from '../../components/stepper';
+import StepIcon from '../../components/stepper/icon';
 import InputOption from './options/input';
 import ConfirmationOption from './options/confirmation';
 import TransactionOption from './options/deposit';

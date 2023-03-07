@@ -1,7 +1,7 @@
 import { memo, useEffect } from 'react';
 import { usePrepareContractWrite, useContractWrite } from 'wagmi';
 import { Stack } from '@mui/material';
-import StepperButtons from 'src/scrap/stepper/buttons';
+import StepperButtons from '../../stepper/buttons';
 import TransactionIcon from './transaction/icon';
 import TransactionTitle from './transaction/title';
 import TransactionSubtitle from './transaction/subtitle';

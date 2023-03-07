@@ -11,15 +11,10 @@ const SIDE_NAV_WIDTH = 280;
 
 const TopNav = ({ children }: { children: ReactNode }) => {
   const { paletteMode, handleUpdate } = useSettings();
-  const togglePaletteMode = () => {
-    if (!handleUpdate) {
-      return;
-    }
-
+  const togglePaletteMode = () =>
     handleUpdate({
       paletteMode: paletteMode === 'dark' ? 'light' : 'dark',
     });
-  };
 
   return (
     <>

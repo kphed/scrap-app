@@ -23,7 +23,7 @@ const Home = () => {
           <LyraFinance address={address} />
         </Container>
       </Box>
-      <Drawer />
+      {address ? <Drawer address={address} /> : null}
     </TopNav>
   );
 };

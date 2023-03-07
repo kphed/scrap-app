@@ -6,7 +6,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import StepperButtons from 'src/scrap/stepper/buttons';
+import StepperButtons from '../../stepper/buttons';
 
 const InputOption = ({
   text,
