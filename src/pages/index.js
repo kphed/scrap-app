@@ -4,7 +4,7 @@ import { useAccount, useBalance, useContractRead } from 'wagmi';
 import { BigNumber } from 'bignumber.js';
 import { Box, Container, Stack } from '@mui/material';
 import drawerSlice from 'src/store/reducers/drawer';
-import TopNav from 'src/layouts/top-nav';
+import TopNav from 'src/top-nav';
 import Hero from 'src/scrap/projects/lyra-finance/hero';
 import RoboVaultAppCard from 'src/scrap/projects/lyra-finance/robo-vault-app-card';
 import StakedLiquidityAppCard from 'src/scrap/projects/lyra-finance/staked-liquidity-app-card';
