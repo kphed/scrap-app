@@ -1,24 +1,9 @@
 import { BigNumber } from 'bignumber.js';
-import ERC20_ABI from 'src/contracts/abi/erc20.json';
-import VAULT_ABI from 'src/contracts/abi/vault.json';
-import contracts from 'src/contracts';
-
-const { LYRA_FINANCE, INIT_LYRA_FINANCE } = contracts;
 
 export const DEPOSIT_INPUT_ERRORS = {
   INVALID_AMOUNT: 'Amount is invalid',
   ZERO_AMOUNT: 'Amount cannot be zero',
   INSUFFICIENT_BALANCE: 'Amount exceeds balance',
-};
-
-export const ALLOWANCE_PARAMS = {
-  ERC20_ABI,
-  VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
-};
-
-export const VAULT_PARAMS = {
-  VAULT_ABI,
-  VAULT_ADDRESS: LYRA_FINANCE.VAULT.ADDRESS,
 };
 
 export const contents = {
@@ -41,47 +26,7 @@ export const contents = {
   },
 };
 
-export const depositContents = {
-  lyraFinance: {
-    apps: {
-      roboVault: {
-        actions: {
-          deposit: {
-            tokens: [
-              {
-                symbol: 'stkLYRA',
-                address: LYRA_FINANCE.STK_LYRA_TOKEN.ADDRESS,
-                depositFunctionName: 'deposit',
-              },
-              {
-                symbol: 'LYRA',
-                address: LYRA_FINANCE.LYRA_TOKEN.ADDRESS,
-                depositFunctionName: 'depositLYRA',
-              },
-            ],
-          },
-          redeem: {
-            tokens: [
-              {
-                symbol: 'wsLYRA',
-                address: LYRA_FINANCE.VAULT.ADDRESS,
-                redeemFunctionName: 'redeem',
-              },
-            ],
-          },
-        },
-      },
-    },
-  },
-};
-
-export const getDepositTokens = (project, app) =>
-  depositContents[project].apps[app].actions.deposit.tokens;
-
-export const getRedeemTokens = (project, app) =>
-  depositContents[project].apps[app].actions.redeem.tokens;
-
-export const validateAmount = (amount, balance) => {
+export const validateAmount = (amount: string, balance: string) => {
   const amountBN = new BigNumber(amount).multipliedBy('1e18');
   const balanceBN = new BigNumber(balance.toString());
 
@@ -98,47 +43,9 @@ export const validateAmount = (amount, balance) => {
   return amountError;
 };
 
-export const needsApproval = (amount, allowance) => {
+export const needsApproval = (amount: string, allowance: string) => {
   const amountBN = new BigNumber(amount).multipliedBy('1e18');
   const allowanceBN = new BigNumber(allowance.toString());
 
   return amountBN.isGreaterThan(allowanceBN);
-};
-
-export const formatAmount = (amount) => {
-  return new BigNumber(amount).multipliedBy('1e18').toFixed(0);
-};
-
-export const formatReceive = (receive) => {
-  return new BigNumber(receive).dividedBy('1e18').toFixed(4);
-};
-
-export const callStaticDepositLYRA = (amount, user) => {
-  if (!LYRA_FINANCE.VAULT.CONTRACT) {
-    INIT_LYRA_FINANCE();
-  }
-
-  return LYRA_FINANCE.VAULT.CONTRACT.callStatic.depositLYRA(amount, user, {
-    from: user,
-  });
-};
-
-export const callStaticDepositStkLYRA = (amount, user) => {
-  if (!LYRA_FINANCE.VAULT.CONTRACT) {
-    INIT_LYRA_FINANCE();
-  }
-
-  return LYRA_FINANCE.VAULT.CONTRACT.callStatic.deposit(amount, user, {
-    from: user,
-  });
-};
-
-export const callStaticRedeemWsLYRA = (amount, user) => {
-  if (!LYRA_FINANCE.VAULT.CONTRACT) {
-    INIT_LYRA_FINANCE();
-  }
-
-  return LYRA_FINANCE.VAULT.CONTRACT.callStatic.redeem(amount, user, user, {
-    from: user,
-  });
 };

@@ -1,39 +1,48 @@
 import { ethers } from 'ethers';
-import Lyra, { Chain } from '@lyrafinance/lyra-js';
+import Lyra from '@lyrafinance/lyra-js';
 import { BigNumber } from 'bignumber.js';
 import contracts from '..';
 import erc20Abi from '../abi/erc20.json';
 import vaultAbi from '../abi/vault.json';
-import { toWei } from '../bn';
+import { toWei } from '../../utils/contractNumbers';
 
 contracts.INIT_LYRA_FINANCE();
 
-let LYRA;
+const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT } = contracts.LYRA_FINANCE.CONTRACTS;
 
-const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT } = contracts.LYRA_FINANCE;
+export const depositTokenSymbols = ['stkLYRA', 'LYRA'];
 
-export const depositTokens = ['stkLYRA', 'LYRA'];
+export const depositTokenAddresses: `0x${string}`[] = [
+  STK_LYRA_TOKEN.ADDRESS,
+  LYRA_TOKEN.ADDRESS,
+];
 
-export const useDepositBalanceParams = (tokenIndex, address) => ({
+export const useBalanceParams = (
+  address: `0x${string}` | undefined,
+  token: `0x${string}` | undefined
+) => ({
   address,
-  token: tokenIndex === 0 ? STK_LYRA_TOKEN.ADDRESS : LYRA_TOKEN.ADDRESS,
+  token: token,
   watch: true,
 });
 
-export const useRedeemBalanceParams = (address) => ({
+export const useRedeemBalanceParams = (address: `0x${string}` | undefined) => ({
   address,
   token: VAULT.ADDRESS,
   watch: true,
 });
 
-export const useContractReadAllowanceParams = (tokenIndex, owner) => ({
+export const useContractReadAllowanceParams = (
+  tokenIndex: number,
+  address: `0x${string}` | undefined
+) => ({
   address: tokenIndex === 0 ? STK_LYRA_TOKEN.ADDRESS : LYRA_TOKEN.ADDRESS,
   abi: erc20Abi,
   functionName: 'allowance',
-  args: [owner, VAULT.ADDRESS],
+  args: [address, VAULT.ADDRESS],
 });
 
-export const usePrepareContractWriteApproveParams = (tokenIndex) => ({
+export const usePrepareContractWriteApproveParams = (tokenIndex: number) => ({
   address: tokenIndex === 0 ? STK_LYRA_TOKEN.ADDRESS : LYRA_TOKEN.ADDRESS,
   abi: erc20Abi,
   functionName: 'approve',
@@ -41,42 +50,52 @@ export const usePrepareContractWriteApproveParams = (tokenIndex) => ({
 });
 
 export const usePrepareContractWriteDepositParams = (
-  tokenIndex,
-  assets,
-  user
+  tokenIndex: number,
+  assets: string,
+  address: `0x${string}` | undefined
 ) => ({
   address: VAULT.ADDRESS,
   abi: vaultAbi,
   functionName: tokenIndex === 0 ? 'deposit' : 'depositLYRA',
-  args: [toWei(assets), user],
+  args: [toWei(assets), address],
 });
 
-export const usePrepareContractWriteRedeemParams = (shares, user) => ({
+export const usePrepareContractWriteRedeemParams = (
+  shares: string,
+  address: `0x${string}` | undefined
+) => ({
   address: VAULT.ADDRESS,
   abi: vaultAbi,
   functionName: 'redeem',
-  args: [toWei(shares), user, user],
+  args: [toWei(shares), address, address],
 });
 
-export const callStaticDeposit = async (tokenIndex, assets, user) => {
+export const callStaticDeposit = async (
+  tokenIndex: number,
+  assets: string,
+  address: `0x$string` | undefined
+) => {
   const callStatic =
     tokenIndex === 0
       ? VAULT.CONTRACT.callStatic.deposit
       : VAULT.CONTRACT.callStatic.depositLYRA;
-  const shares = await callStatic(toWei(assets), user, {
-    from: user,
+  const shares = await callStatic(toWei(assets), address, {
+    from: address,
   });
 
   return shares.toString();
 };
 
-export const callStaticRedeem = async (shares, user) => {
+export const callStaticRedeem = async (
+  shares: string,
+  address: `0x${string}` | undefined
+) => {
   const assets = await VAULT.CONTRACT.callStatic.redeem(
     toWei(shares),
-    user,
-    user,
+    address,
+    address,
     {
-      from: user,
+      from: address,
     }
   );
 
@@ -84,16 +103,13 @@ export const callStaticRedeem = async (shares, user) => {
 };
 
 export const validateCallStaticDeposit = (
-  address,
-  activeStep,
-  amount,
-  balance
+  address: `0x${string}` | undefined,
+  activeStep: number,
+  amount: string,
+  balance: string
 ) => {
   const amountBN = new BigNumber(toWei(amount));
-  const balanceBN =
-    typeof balance === 'string' || typeof balance === 'number'
-      ? new BigNumber(balance)
-      : new BigNumber(balance.toString());
+  const balanceBN = new BigNumber(balance);
 
   if (!address) return false;
   if (activeStep < 1) return false;
@@ -105,16 +121,13 @@ export const validateCallStaticDeposit = (
 };
 
 export const validateCallStaticRedeem = (
-  address,
-  activeStep,
-  amount,
-  balance
+  address: `0x${string}` | undefined,
+  activeStep: number,
+  amount: string,
+  balance: string
 ) => {
   const amountBN = new BigNumber(toWei(amount));
-  const balanceBN =
-    typeof balance === 'string' || typeof balance === 'number'
-      ? new BigNumber(balance)
-      : new BigNumber(balance.toString());
+  const balanceBN = new BigNumber(balance);
 
   if (!address) return false;
   if (activeStep !== 0) return false;
@@ -125,20 +138,14 @@ export const validateCallStaticRedeem = (
   return true;
 };
 
-export const formatInputValue = (value) => {
-  const valueBN =
-    typeof value === 'string' || typeof value === 'number'
-      ? new BigNumber(value)
-      : new BigNumber(value.toString());
+export const formatInputValue = (value: string) => {
+  const valueBN = new BigNumber(value);
 
   return valueBN.isNaN() ? '0' : valueBN.toFixed(18);
 };
 
-export const formatDisplayValue = (value) => {
-  const valueBN =
-    typeof value === 'string' || typeof value === 'number'
-      ? new BigNumber(value)
-      : new BigNumber(value.toString());
+export const formatDisplayValue = (value: string) => {
+  const valueBN = new BigNumber(value);
 
   return valueBN.isNaN() ? '0' : valueBN.dividedBy('1e18').toFixed(18);
 };

@@ -14,7 +14,8 @@ const { INIT_LYRA_FINANCE, LYRA_FINANCE } = contracts;
 
 INIT_LYRA_FINANCE();
 
-const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } = LYRA_FINANCE;
+const { LYRA_TOKEN, STK_LYRA_TOKEN, VAULT, WS_LYRA_POOL } =
+  LYRA_FINANCE.CONTRACTS;
 
 const formatBalance = (balance) =>
   new BigNumber(balance.toString()).dividedBy('1e18').toFormat(0);

@@ -7,8 +7,9 @@ import { validateAmount, needsApproval } from 'src/scrap/data/drawer';
 import Stepper from 'src/scrap/stepper';
 import StepIcon from 'src/scrap/stepper/step-icon';
 import {
-  depositTokens,
-  useDepositBalanceParams,
+  depositTokenSymbols,
+  depositTokenAddresses,
+  useBalanceParams,
   useContractReadAllowanceParams,
   usePrepareContractWriteDepositParams,
   usePrepareContractWriteApproveParams,
@@ -19,7 +20,6 @@ import {
 } from 'src/contracts/projects/lyra-finance';
 import SelectorOption from './options/selector';
 import InputOption from './options/input';
-import ButtonsOption from './options/buttons';
 import ConfirmationOption from './options/confirmation';
 import ApprovalOption from './options/approval';
 import TransactionOption from './options/transaction';
@@ -41,14 +41,18 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
     ({ drawerDeposit }) => drawerDeposit
   );
   const dispatch = useDispatch();
-  const tokenSymbol = depositTokens[tokenIndex];
+  const tokenSymbol = depositTokenSymbols[tokenIndex];
 
   // Wagmi
   const { address } = useAccount();
   const { data: balance } = useBalance(
-    useDepositBalanceParams(tokenIndex, address)
+    useBalanceParams(address, depositTokenAddresses[tokenIndex])
   );
-  const { data: allowance } = useContractRead({
+  const {
+    data: allowance,
+  }: {
+    data: any;
+  } = useContractRead({
     ...useContractReadAllowanceParams(tokenIndex, address),
     watch: true,
   });
@@ -65,7 +69,7 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
     if (
       address &&
       balance &&
-      !needsApproval(amount, allowance) &&
+      !needsApproval(amount, allowance.toString()) &&
       validateCallStaticDeposit(address, activeStep, amount, balance.value)
     ) {
       (async function () {
@@ -91,7 +95,7 @@ const Deposit = ({ activeStep, setActiveStep, onNext, onBack }) => {
           <SelectorOption
             selectedOption={tokenSymbol}
             text="Which token would you like to deposit?"
-            options={depositTokens}
+            options={depositTokenSymbols}
             onSelect={onSelect}
             onNext={onNext}
           />
