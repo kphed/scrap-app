@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, ReactNode } from 'react';
 import { Stack, Typography } from '@mui/material';
 import { Scrollbar } from 'src/components/scrollbar';
 
@@ -14,7 +14,15 @@ const styles = {
   },
 };
 
-const CardOption = ({ icon, title, subtitle }) => {
+const CardOption = ({
+  icon,
+  title,
+  subtitle,
+}: {
+  icon: ReactNode;
+  title: string;
+  subtitle: string;
+}) => {
   return (
     <Scrollbar>
       <Stack

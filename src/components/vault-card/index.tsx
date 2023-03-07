@@ -9,8 +9,8 @@ import {
   Divider,
 } from '@mui/material';
 import { getLyraStakingApy } from 'src/contracts/projects/lyra-finance';
-import CardOption from './option';
-import CardButton from './button';
+import CardOption from '../card/option';
+import CardButton from '../card/button';
 
 const styles = {
   cardHeader: { paddingBottom: 0 },
@@ -25,7 +25,7 @@ const VaultCard = ({
   openDepositDrawer,
   openRedeemDrawer,
 }: {
-  address: string;
+  address: `0x${string}` | undefined;
   totalDeposits: string;
   openDepositDrawer: () => void;
   openRedeemDrawer: () => void;

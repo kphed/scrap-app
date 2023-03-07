@@ -65,9 +65,9 @@ const Home = () => {
     cacheTime: 10_000,
   });
 
-  const depositOnClick = () =>
+  const openDepositDrawer = () =>
     dispatch(drawerSlice.actions.setDrawer(setDrawerParams.deposit));
-  const redeemOnClick = () =>
+  const openRedeemDrawer = () =>
     dispatch(drawerSlice.actions.setDrawer(setDrawerParams.redeem));
 
   return (
@@ -90,17 +90,17 @@ const Home = () => {
               totalDeposits={
                 vaultBalance ? formatBalance(vaultBalance.value) : '0'
               }
-              depositOnClick={depositOnClick}
-              redeemOnClick={redeemOnClick}
+              openDepositDrawer={openDepositDrawer}
+              openRedeemDrawer={openRedeemDrawer}
             />
             <LiquidityCard
-              poolLyraBalance={
+              tokenOneBalance={
                 poolLyraBalance ? formatBalance(poolLyraBalance.value) : '0'
               }
-              poolWsLyraBalance={
+              tokenTwoBalance={
                 poolWsLyraBalance ? formatBalance(poolWsLyraBalance.value) : '0'
               }
-              lyraToWsLyraExchangeRate={
+              tokenExchangeRate={
                 lyraToWsLyraExchangeRate
                   ? formatDecimal(lyraToWsLyraExchangeRate)
                   : '0'

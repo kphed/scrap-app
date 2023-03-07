@@ -10,24 +10,29 @@ import {
   Divider,
   Button,
 } from '@mui/material';
-import CardOption from './option';
+import CardOption from '../card/option';
 
 const styles = {
   cardHeader: { paddingBottom: 0 },
   cardHeaderIcon: { bgcolor: 'success.main' },
+  cardHeaderTitleTypographyProps: {
+    fontSize: '18px',
+    fontWeight: 600,
+    paddingBottom: '2px',
+  },
   cardContent: { paddingTop: 0 },
   cardOptions: { mt: 3, mb: 3 },
   button: { borderRadius: 8, width: 108, height: 42.5 },
 };
 
 const LiquidityCard = ({
-  poolLyraBalance,
-  poolWsLyraBalance,
-  lyraToWsLyraExchangeRate,
+  tokenOneBalance,
+  tokenTwoBalance,
+  tokenExchangeRate,
 }: {
-  poolLyraBalance: string;
-  poolWsLyraBalance: string;
-  lyraToWsLyraExchangeRate: string;
+  tokenOneBalance: string;
+  tokenTwoBalance: string;
+  tokenExchangeRate: string;
 }) => (
   <Card>
     <CardHeader
@@ -46,7 +51,7 @@ const LiquidityCard = ({
         </Avatar>
       }
       titleTypographyProps={{
-        sx: { fontSize: '18px', fontWeight: 600, paddingBottom: '2px' },
+        sx: styles.cardHeaderTitleTypographyProps,
       }}
       title="Lyra Finance: Staking Liquidity"
       subheader="Our Curve pool allows you to convert your wsLYRA into LYRA without waiting the 14-day stkLYRA unstaking period."
@@ -71,7 +76,7 @@ const LiquidityCard = ({
           />
           <CardOption
             title="Pool Tokens"
-            subtitle={`${poolLyraBalance} LYRA / ${poolWsLyraBalance} wsLYRA`}
+            subtitle={`${tokenOneBalance} LYRA / ${tokenTwoBalance} wsLYRA`}
             icon={
               <Image
                 src="/icons/pool-tokens.png"
@@ -83,7 +88,7 @@ const LiquidityCard = ({
           />
           <CardOption
             title="Exchange Rate"
-            subtitle={`1 LYRA <=> ${lyraToWsLyraExchangeRate} wsLYRA`}
+            subtitle={`1 LYRA <=> ${tokenExchangeRate} wsLYRA`}
             icon={
               <Image
                 src="/icons/exchange.png"

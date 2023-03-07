@@ -5,7 +5,19 @@ const styles = {
   button: { borderRadius: 8, width: 108, height: 42.5 },
 };
 
-const CardButton = ({ text, color, variant, action, disabled }) => (
+const CardButton = ({
+  text,
+  color,
+  variant,
+  action,
+  disabled,
+}: {
+  text: string;
+  color: 'primary' | 'secondary' | 'success' | 'error' | 'info' | 'warning';
+  variant: 'text' | 'outlined' | 'contained';
+  action: () => void;
+  disabled: boolean;
+}) => (
   <Button
     color={color}
     variant={variant}
