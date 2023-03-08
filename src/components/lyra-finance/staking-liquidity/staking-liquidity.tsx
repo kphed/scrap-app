@@ -10,7 +10,7 @@ import {
   Divider,
   Button,
 } from '@mui/material';
-import CardOption from '../card/option';
+import CardOption from '../../card/option';
 
 const styles = {
   cardHeader: { paddingBottom: 0 },
@@ -25,7 +25,7 @@ const styles = {
   button: { borderRadius: 8, width: 108, height: 42.5 },
 };
 
-const LiquidityCard = ({
+const StakingLiquidity = ({
   poolTokens,
   tokenExchangeRate,
 }: {
@@ -119,4 +119,4 @@ const LiquidityCard = ({
   </Card>
 );
 
-export default memo(LiquidityCard);
+export default memo(StakingLiquidity);

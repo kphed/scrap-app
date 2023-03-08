@@ -8,8 +8,8 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
-import CardOption from '../card/option';
-import CardButton from '../card/button';
+import CardOption from '../../card/option';
+import CardButton from '../../card/button';
 
 const styles = {
   cardHeader: { paddingBottom: 0 },
@@ -18,7 +18,7 @@ const styles = {
   cardOptions: { mt: 3, mb: 3 },
 };
 
-const VaultCard = ({
+const StakingVault = ({
   address,
   totalDeposits,
   boostedRewardRate,
@@ -123,4 +123,4 @@ const VaultCard = ({
   );
 };
 
-export default memo(VaultCard);
+export default memo(StakingVault);

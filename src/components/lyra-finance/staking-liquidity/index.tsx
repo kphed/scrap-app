@@ -1,11 +1,11 @@
 import { memo } from 'react';
 import { BigNumber } from 'bignumber.js';
 import { useBalance, useContractRead } from 'wagmi';
-import { lyra, wsLyra, wsLyraPool } from '../contracts/lyraFinance';
-import LiquidityCard from '../components/liquidity-card';
-import cryptoPoolAbi from '../contracts/abi/crypto-pool.json';
+import StakingLiquidity from './staking-liquidity';
+import { lyra, wsLyra, wsLyraPool } from '../../../contracts/lyraFinance';
+import cryptoPoolAbi from '../../../contracts/abi/crypto-pool.json';
 
-const LyraFinanceStakingLiquidityContainer = () => {
+const StakingLiquidityContainer = () => {
   const { data: tokenOneBalance } = useBalance({
     address: wsLyraPool.address,
     token: lyra.address,
@@ -38,11 +38,11 @@ const LyraFinanceStakingLiquidityContainer = () => {
     : 'Loading...';
 
   return (
-    <LiquidityCard
+    <StakingLiquidity
       poolTokens={formattedPoolTokens}
       tokenExchangeRate={formattedTokenExchangeRate}
     />
   );
 };
 
-export default memo(LyraFinanceStakingLiquidityContainer);
+export default memo(StakingLiquidityContainer);

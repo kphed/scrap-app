@@ -3,12 +3,15 @@ import { ethers } from 'ethers';
 import { BigNumber } from 'bignumber.js';
 import { useSelector, useDispatch } from 'react-redux';
 import { useBalance, useContractRead } from 'wagmi';
-import drawerSlice from '../store/reducers/drawer';
-import drawerDepositSlice from '../store/reducers/drawer/deposit';
-import { validateAmount, needsApproval } from '../utils/contractNumbers';
-import DepositDrawer from '../components/drawer/deposit';
-import { lyra, stkLyra, wsLyraVault } from '../contracts/lyraFinance';
-import erc20Abi from '../contracts/abi/erc20.json';
+import drawerSlice from '../../../../store/reducers/drawer';
+import drawerDepositSlice from '../../../../store/reducers/drawer/deposit';
+import {
+  validateAmount,
+  needsApproval,
+} from '../../../../utils/contractNumbers';
+import DepositDrawer from '../../../drawer/deposit';
+import { lyra, stkLyra, wsLyraVault } from '../../../../contracts/lyraFinance';
+import erc20Abi from '../../../../contracts/abi/erc20.json';
 
 const { setActiveStep, incrementActiveStep, decrementActiveStep } =
   drawerSlice.actions;

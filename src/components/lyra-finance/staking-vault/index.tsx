@@ -2,16 +2,16 @@ import { memo, useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { BigNumber } from 'bignumber.js';
 import { useBalance } from 'wagmi';
+import drawerSlice from '../../../store/reducers/drawer';
 import {
   getBoostedRewardRate,
   stkLyra,
   wsLyraVault,
-} from '../contracts/lyraFinance';
-import drawerSlice from '../store/reducers/drawer';
-import VaultCard from '../components/vault-card';
-import Drawer from './drawer';
+} from '../../../contracts/lyraFinance';
+import StakingVault from './staking-vault';
+import Drawer from './deposit-drawer';
 
-const LyraFinanceStakingVaultContainer = ({
+const StakingVaultContainer = ({
   address,
 }: {
   address: `0x${string}` | undefined;
@@ -54,7 +54,7 @@ const LyraFinanceStakingVaultContainer = ({
 
   return (
     <>
-      <VaultCard
+      <StakingVault
         address={address}
         totalDeposits={formattedTotalDeposits}
         boostedRewardRate={boostedRewardRate}
@@ -66,4 +66,4 @@ const LyraFinanceStakingVaultContainer = ({
   );
 };
 
-export default memo(LyraFinanceStakingVaultContainer);
+export default memo(StakingVaultContainer);

@@ -3,7 +3,7 @@ import { useAccount } from 'wagmi';
 import { Box, Container } from '@mui/material';
 import TopNav from 'src/components/topNav';
 import Hero from 'src/components/hero';
-import LyraFinance from 'src/components/lyraFinance';
+import LyraFinance from 'src/components/lyra-finance';
 
 const Home = () => {
   const { address } = useAccount();
