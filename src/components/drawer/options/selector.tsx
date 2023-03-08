@@ -1,14 +1,8 @@
 import { memo } from 'react';
 import { Card, Radio, Stack, Typography } from '@mui/material';
-import StepperButtons from '../../stepper/buttons';
+import StepperButtons from 'src/components/stepper/buttons';
 
-const SelectorOption = ({
-  selectedOption,
-  text,
-  options,
-  onSelect,
-  onNext,
-}) => (
+const SelectToken = ({ selectedOption, text, options, onSelect, onNext }) => (
   <Stack spacing={3}>
     <div>
       <Typography variant="h6">{text}</Typography>
@@ -55,4 +49,4 @@ const SelectorOption = ({
   </Stack>
 );
 
-export default memo(SelectorOption);
+export default memo(SelectToken);

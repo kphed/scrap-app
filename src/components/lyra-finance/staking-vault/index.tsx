@@ -9,7 +9,7 @@ import {
   wsLyraVault,
 } from '../../../contracts/lyraFinance';
 import StakingVault from './staking-vault';
-import Drawer from './deposit-drawer';
+import DepositDrawer from './deposit-drawer';
 
 const StakingVaultContainer = ({
   address,
@@ -61,7 +61,7 @@ const StakingVaultContainer = ({
         openDepositDrawer={openDepositDrawer}
         openRedeemDrawer={openRedeemDrawer}
       />
-      {!!address && <Drawer address={address} />}
+      {!!address && <DepositDrawer address={address} />}
     </>
   );
 };

@@ -9,9 +9,9 @@ import {
   validateAmount,
   needsApproval,
 } from '../../../../utils/contractNumbers';
-import DepositDrawer from '../../../drawer/deposit';
 import { lyra, stkLyra, wsLyraVault } from '../../../../contracts/lyraFinance';
 import erc20Abi from '../../../../contracts/abi/erc20.json';
+import DepositDrawer from './deposit-drawer';
 
 const { setActiveStep, incrementActiveStep, decrementActiveStep } =
   drawerSlice.actions;
@@ -75,31 +75,31 @@ const DepositDrawerContainer = ({ address }: { address: `0x${string}` }) => {
     onNext: incrementActiveStep,
   };
 
-  const inputOptionProps = {
-    text: 'How much would you like to deposit?',
-    inputError: errorMsg,
-    inputLabel: 'Amount',
-    inputValue: amount,
-    inputOnChange: ({ target: { value } }: { target: { value: string } }) =>
-      dispatch(setAmount(value)),
-    inputOnBlur: () => dispatch(setAmount()),
-    // inputOnClick = { inputOnClick },
-    // formHelperText={`Balance: ${
-    //   balance ? balance.formatted : '0'
-    // } ${tokenSymbol}`}
-    // onBack={onBack}
-    // onNext={() => {
-    //   const _errorMsg = validateAmount(amount, balance.value);
-    //   if (_errorMsg) {
-    //     return dispatch(setErrorMsg(_errorMsg));
-    //   }
-    //   // Skip approval step if allowance is sufficient
-    //   if (!needsApproval(amount, allowance)) {
-    //     return dispatch(setActiveStep(activeStep + 2));
-    //   }
-    //   onNext();
-    // }}
-  };
+  // const inputOptionProps = {
+  //   text: 'How much would you like to deposit?',
+  //   inputError: errorMsg,
+  //   inputLabel: 'Amount',
+  //   inputValue: amount,
+  //   inputOnChange: ({ target: { value } }: { target: { value: string } }) =>
+  //     dispatch(setAmount(value)),
+  //   inputOnBlur: () => dispatch(setAmount()),
+  //   // inputOnClick = { inputOnClick },
+  //   // formHelperText={`Balance: ${
+  //   //   balance ? balance.formatted : '0'
+  //   // } ${tokenSymbol}`}
+  //   // onBack={onBack}
+  //   // onNext={() => {
+  //   //   const _errorMsg = validateAmount(amount, balance.value);
+  //   //   if (_errorMsg) {
+  //   //     return dispatch(setErrorMsg(_errorMsg));
+  //   //   }
+  //   //   // Skip approval step if allowance is sufficient
+  //   //   if (!needsApproval(amount, allowance)) {
+  //   //     return dispatch(setActiveStep(activeStep + 2));
+  //   //   }
+  //   //   onNext();
+  //   // }}
+  // };
 
   //   useEffect(() => {
   //     if (
