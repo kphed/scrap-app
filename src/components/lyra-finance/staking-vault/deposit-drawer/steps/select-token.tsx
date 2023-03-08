@@ -2,7 +2,15 @@ import { memo } from 'react';
 import { Card, Radio, Stack, Typography } from '@mui/material';
 import StepperButtons from 'src/components/stepper/buttons';
 
-const SelectToken = ({ selectedTokenIndex, onSelect, onNext }) => {
+const SelectToken = ({
+  selectedTokenIndex,
+  onSelect,
+  onNext,
+}: {
+  selectedTokenIndex: number;
+  onSelect: any;
+  onNext: any;
+}) => {
   return (
     <Stack spacing={3}>
       <div>

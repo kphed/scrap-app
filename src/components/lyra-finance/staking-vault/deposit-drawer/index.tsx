@@ -8,11 +8,11 @@ import SelectToken from './steps/select-token';
 
 const DepositDrawerContainer = ({
   open,
-  onClose,
+  close,
   address,
 }: {
   open: boolean;
-  onClose: any;
+  close: any;
   address: `0x${string}`;
 }) => {
   const [activeStep, setActiveStep] = useState(0);
@@ -49,20 +49,25 @@ const DepositDrawerContainer = ({
   return (
     <DepositDrawer
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        setActiveStep(0);
+        setSelectedTokenIndex(0);
+        close();
+      }}
       activeStep={activeStep}
-    >
-      <SelectToken
-        selectedTokenIndex={selectedTokenIndex}
-        onSelect={setSelectedTokenIndex}
-        onNext={null}
-      />
-      <SelectToken
-        selectedTokenIndex={selectedTokenIndex}
-        onSelect={setSelectedTokenIndex}
-        onNext={null}
-      />
-    </DepositDrawer>
+      steps={[
+        {
+          title: 'Select Token',
+          component: (
+            <SelectToken
+              selectedTokenIndex={selectedTokenIndex}
+              onSelect={setSelectedTokenIndex}
+              onNext={() => setActiveStep(1)}
+            />
+          ),
+        },
+      ]}
+    />
   );
 };
 

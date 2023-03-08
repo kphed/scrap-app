@@ -52,7 +52,7 @@ const StakingVaultContainer = ({
       {!!address && (
         <DepositDrawer
           open={depositDrawerOpen}
-          onClose={() => setDepositDrawerOpen(false)}
+          close={() => setDepositDrawerOpen(false)}
           address={address}
         />
       )}

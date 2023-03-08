@@ -37,12 +37,15 @@ const DepositDrawer = ({
   open,
   onClose,
   activeStep,
-  children,
+  steps,
 }: {
   open: boolean;
   onClose: any;
   activeStep: number;
-  children: ReactNode[];
+  steps: {
+    title: string;
+    component: ReactNode;
+  }[];
 }) => (
   <Drawer
     disableScrollLock
@@ -122,13 +125,13 @@ const DepositDrawer = ({
               },
             }}
           >
-            {children.map((child, index) => (
+            {steps.map(({ title, component }, index) => (
               <Step key={index}>
                 <StepLabel StepIconComponent={StepIcon}>
-                  <Typography {...typographyProps}>SELECT TOKEN</Typography>
+                  <Typography {...typographyProps}>{title}</Typography>
                 </StepLabel>
                 <StepContent sx={getStepContentStyle(activeStep, index)}>
-                  {child}
+                  {component}
                 </StepContent>
               </Step>
             ))}
