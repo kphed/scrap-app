@@ -9,6 +9,7 @@ import {
 } from '../contracts/lyraFinance';
 import drawerSlice from '../store/reducers/drawer';
 import VaultCard from '../components/vault-card';
+import Drawer from './drawer';
 
 const LyraFinanceStakingVaultContainer = ({
   address,
@@ -52,13 +53,16 @@ const LyraFinanceStakingVaultContainer = ({
   }, [boostedRewardRate, setBoostedRewardRate]);
 
   return (
-    <VaultCard
-      address={address}
-      totalDeposits={formattedTotalDeposits}
-      boostedRewardRate={boostedRewardRate}
-      openDepositDrawer={openDepositDrawer}
-      openRedeemDrawer={openRedeemDrawer}
-    />
+    <>
+      <VaultCard
+        address={address}
+        totalDeposits={formattedTotalDeposits}
+        boostedRewardRate={boostedRewardRate}
+        openDepositDrawer={openDepositDrawer}
+        openRedeemDrawer={openRedeemDrawer}
+      />
+      {!!address && <Drawer address={address} />}
+    </>
   );
 };
 

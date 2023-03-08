@@ -55,7 +55,7 @@ const DepositDrawer = ({
         <SelectorOption {...selectorOptionProps} />
       </StepContent>
     </Step>
-    <Step>
+    {/* <Step>
       <StepLabel StepIconComponent={StepIcon}>
         <Typography {...typographyProps}>INPUT AMOUNT</Typography>
       </StepLabel>
@@ -142,7 +142,7 @@ const DepositDrawer = ({
           onNext={null}
         />
       </StepContent>
-    </Step>
+    </Step> */}
   </Stepper>
 );
 
