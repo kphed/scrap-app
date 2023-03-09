@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { useDispatch } from 'react-redux';
+import { useAccount } from 'wagmi';
 import Image from 'next/image';
 import {
   Card,
@@ -20,18 +20,18 @@ const styles = {
 };
 
 const StakingVault = ({
-  address,
   totalDeposits,
   boostedRewardRate,
   openDepositDrawer,
   openRedeemDrawer,
 }: {
-  address: `0x${string}` | undefined;
   totalDeposits: string;
   boostedRewardRate: string;
   openDepositDrawer: () => void;
   openRedeemDrawer: () => void;
 }) => {
+  const { address } = useAccount();
+
   return (
     <Card>
       <CardHeader

@@ -29,7 +29,7 @@ export const requireApproval = (
   return false;
 };
 
-export const validateAmount = (amount: string, balance: string) => {
+export const validateInputAmount = (amount: string, balance: string) => {
   const amountBN = new BigNumber(amount).multipliedBy('1e18');
   const balanceBN = new BigNumber(balance.toString());
 

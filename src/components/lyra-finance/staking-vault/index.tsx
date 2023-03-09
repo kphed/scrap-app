@@ -6,11 +6,7 @@ import StakingVault from './staking-vault';
 import DepositDrawer from './deposit';
 import useBoostedRewardRate from './useBoostedRewardRate';
 
-const StakingVaultContainer = ({
-  address,
-}: {
-  address: `0x${string}` | undefined;
-}) => {
+const StakingVaultContainer = () => {
   const [depositDrawerOpen, setDepositDrawerOpen] = useState(false);
   const boostedRewardRate = useBoostedRewardRate();
   const { data: totalDeposits } = useBalance({
@@ -26,19 +22,15 @@ const StakingVaultContainer = ({
   return (
     <>
       <StakingVault
-        address={address}
         totalDeposits={formattedTotalDeposits}
         boostedRewardRate={boostedRewardRate}
         openDepositDrawer={() => setDepositDrawerOpen(true)}
         openRedeemDrawer={() => {}}
       />
-      {!!address && (
-        <DepositDrawer
-          open={depositDrawerOpen}
-          close={() => setDepositDrawerOpen(false)}
-          address={address}
-        />
-      )}
+      <DepositDrawer
+        open={depositDrawerOpen}
+        close={() => setDepositDrawerOpen(false)}
+      />
     </>
   );
 };

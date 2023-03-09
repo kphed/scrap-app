@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { useAccount } from 'wagmi';
 import { lyra, stkLyra, wsLyraVault } from '../../../../contracts/lyraFinance';
 import DepositDrawer from './deposit';
 import SelectToken from './steps/select-token';
@@ -9,30 +10,20 @@ import useAllowance from './useAllowance';
 const DepositDrawerContainer = ({
   open,
   close,
-  address,
 }: {
   open: boolean;
   close: any;
-  address: `0x${string}`;
 }) => {
   const [activeStep, setActiveStep] = useState(0);
   const [selectedTokenIndex, setSelectedTokenIndex] = useState(0);
-  const lyraBalance = useFormattedBalance(
-    address,
-    lyra.address as `0x${string}`
-  );
-  const stkLyraBalance = useFormattedBalance(
-    address,
-    stkLyra.address as `0x${string}`
-  );
+  const lyraBalance = useFormattedBalance(lyra.address as `0x${string}`);
+  const stkLyraBalance = useFormattedBalance(stkLyra.address as `0x${string}`);
   const stkLyraAllowance = useAllowance(
     stkLyra.address as `0x${string}`,
-    address,
     wsLyraVault.address as `0x${string}`
   );
   const lyraAllowance = useAllowance(
     lyra.address as `0x${string}`,
-    address,
     wsLyraVault.address as `0x${string}`
   );
   const formattedStkLyraBalance = stkLyraBalance
