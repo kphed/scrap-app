@@ -7,6 +7,7 @@ import {
   Typography,
 } from '@mui/material';
 import StepperButtons from 'src/components/stepper/buttons';
+import { validateInputAmount } from 'src/utils/contractNumbers';
 
 const InputAmount = ({
   balance,
@@ -31,6 +32,7 @@ const InputAmount = ({
           fullWidth
           type="number"
           autoComplete="off"
+          helperText={`Balance: ${balance}`}
           inputProps={{ min: 0 }}
           label="Amount"
           value={amount}
@@ -38,11 +40,10 @@ const InputAmount = ({
           onClick={() => setAmount('0')}
           //   error={!!inputError}
           //   label={inputError || 'Amount'}
-          //   onBlur={inputOnBlur}
+          onBlur={() => {
+            console.log('BLUR');
+          }}
         />
-        <FormHelperText
-          sx={{ mt: '8px' }}
-        >{`Balance: ${balance}`}</FormHelperText>
       </FormControl>
       <StepperButtons
         onBack={onBack}

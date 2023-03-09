@@ -1,4 +1,5 @@
-import { memo, useState, useEffect } from 'react';
+import { memo } from 'react';
+import { useDispatch } from 'react-redux';
 import Image from 'next/image';
 import {
   Card,

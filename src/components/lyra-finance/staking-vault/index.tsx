@@ -1,27 +1,10 @@
-import { memo, useState, useEffect } from 'react';
+import { memo, useState } from 'react';
 import { BigNumber } from 'bignumber.js';
 import { useBalance } from 'wagmi';
-import {
-  getBoostedRewardRate,
-  stkLyra,
-  wsLyraVault,
-} from '../../../contracts/lyraFinance';
+import { stkLyra, wsLyraVault } from '../../../contracts/lyraFinance';
 import StakingVault from './staking-vault';
-import DepositDrawer from './deposit-drawer';
-
-const useBoostedRewardRate = () => {
-  const [boostedRewardRate, setBoostedRewardRate] = useState('0');
-
-  useEffect(() => {
-    if (boostedRewardRate === '0') {
-      (async () => {
-        setBoostedRewardRate(await getBoostedRewardRate());
-      })();
-    }
-  }, [boostedRewardRate, setBoostedRewardRate]);
-
-  return boostedRewardRate;
-};
+import DepositDrawer from './deposit';
+import useBoostedRewardRate from './useBoostedRewardRate';
 
 const StakingVaultContainer = ({
   address,
@@ -31,8 +14,8 @@ const StakingVaultContainer = ({
   const [depositDrawerOpen, setDepositDrawerOpen] = useState(false);
   const boostedRewardRate = useBoostedRewardRate();
   const { data: totalDeposits } = useBalance({
-    address: wsLyraVault.address,
-    token: stkLyra.address,
+    address: wsLyraVault.address as `0x${string}`,
+    token: stkLyra.address as `0x${string}`,
   });
   const formattedTotalDeposits = totalDeposits
     ? `${new BigNumber(totalDeposits.value.toString())

@@ -1,12 +1,10 @@
-import { memo, useState, useEffect } from 'react';
-import { ethers } from 'ethers';
-import { useBalance, useContractRead } from 'wagmi';
-import { BigNumber } from 'bignumber.js';
+import { memo, useState } from 'react';
 import { lyra, stkLyra, wsLyraVault } from '../../../../contracts/lyraFinance';
-import erc20Abi from '../../../../contracts/abi/erc20.json';
-import DepositDrawer from './deposit-drawer';
+import DepositDrawer from './deposit';
 import SelectToken from './steps/select-token';
 import InputAmount from './steps/input-amount';
+import useFormattedBalance from './useFormattedBalance';
+import useAllowance from './useAllowance';
 
 const DepositDrawerContainer = ({
   open,
@@ -19,37 +17,29 @@ const DepositDrawerContainer = ({
 }) => {
   const [activeStep, setActiveStep] = useState(0);
   const [selectedTokenIndex, setSelectedTokenIndex] = useState(0);
-  const { data: stkLyraBalance } = useBalance({
+  const lyraBalance = useFormattedBalance(
     address,
-    token: stkLyra.address,
-  });
-  const { data: lyraBalance } = useBalance({
+    lyra.address as `0x${string}`
+  );
+  const stkLyraBalance = useFormattedBalance(
     address,
-    token: lyra.address,
-  });
-  const { data: stkLyraAllowance }: { data: ethers.BigNumber | undefined } =
-    useContractRead({
-      address: stkLyra.address,
-      abi: erc20Abi,
-      functionName: 'allowance',
-      args: [address, wsLyraVault.address],
-    });
-  const { data: lyraAllowance }: { data: ethers.BigNumber | undefined } =
-    useContractRead({
-      address: lyra.address,
-      abi: erc20Abi,
-      functionName: 'allowance',
-      args: [address, wsLyraVault.address],
-    });
+    stkLyra.address as `0x${string}`
+  );
+  const stkLyraAllowance = useAllowance(
+    stkLyra.address as `0x${string}`,
+    address,
+    wsLyraVault.address as `0x${string}`
+  );
+  const lyraAllowance = useAllowance(
+    lyra.address as `0x${string}`,
+    address,
+    wsLyraVault.address as `0x${string}`
+  );
   const formattedStkLyraBalance = stkLyraBalance
-    ? `${new BigNumber(stkLyraBalance.value.toString())
-        .dividedBy(1e18)
-        .toFixed(18)} stkLYRA`
+    ? `${stkLyraBalance} stkLYRA`
     : 'Loading...';
   const formattedLyraBalance = lyraBalance
-    ? `${new BigNumber(lyraBalance.value.toString())
-        .dividedBy(1e18)
-        .toFixed(18)} LYRA`
+    ? `${lyraBalance} LYRA`
     : 'Loading...';
 
   return (
