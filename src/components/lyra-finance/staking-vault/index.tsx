@@ -7,7 +7,6 @@ import DepositDrawer from './deposit';
 import useBoostedRewardRate from './useBoostedRewardRate';
 
 const StakingVaultContainer = () => {
-  const [depositDrawerOpen, setDepositDrawerOpen] = useState(false);
   const boostedRewardRate = useBoostedRewardRate();
   const { data: totalDeposits } = useBalance({
     address: wsLyraVault.address as `0x${string}`,
@@ -24,13 +23,8 @@ const StakingVaultContainer = () => {
       <StakingVault
         totalDeposits={formattedTotalDeposits}
         boostedRewardRate={boostedRewardRate}
-        openDepositDrawer={() => setDepositDrawerOpen(true)}
-        openRedeemDrawer={() => {}}
       />
-      <DepositDrawer
-        open={depositDrawerOpen}
-        close={() => setDepositDrawerOpen(false)}
-      />
+      <DepositDrawer />
     </>
   );
 };

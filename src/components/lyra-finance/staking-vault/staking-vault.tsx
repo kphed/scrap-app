@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { useAccount } from 'wagmi';
+import { useDispatch } from 'react-redux';
 import Image from 'next/image';
 import {
   Card,
@@ -9,8 +10,11 @@ import {
   Stack,
   Divider,
 } from '@mui/material';
+import depositSlice from 'src/store/deposit';
 import CardOption from '../../card/option';
 import CardButton from '../../card/button';
+
+const { open } = depositSlice.actions;
 
 const styles = {
   cardHeader: { paddingBottom: 0 },
@@ -22,15 +26,12 @@ const styles = {
 const StakingVault = ({
   totalDeposits,
   boostedRewardRate,
-  openDepositDrawer,
-  openRedeemDrawer,
 }: {
   totalDeposits: string;
   boostedRewardRate: string;
-  openDepositDrawer: () => void;
-  openRedeemDrawer: () => void;
 }) => {
   const { address } = useAccount();
+  const dispatch = useDispatch();
 
   return (
     <Card>
@@ -108,14 +109,14 @@ const StakingVault = ({
             text="Deposit"
             color="primary"
             variant="contained"
-            action={openDepositDrawer}
+            action={() => dispatch(open())}
             disabled={!address}
           />
           <CardButton
             text="Redeem"
             color="primary"
             variant="outlined"
-            action={openRedeemDrawer}
+            action={() => dispatch(open())}
             disabled={!address}
           />
         </Stack>
