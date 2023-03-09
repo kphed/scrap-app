@@ -3,13 +3,12 @@ import { useSelector, useDispatch } from 'react-redux';
 import depositSlice from 'src/store/deposit';
 import { lyra, stkLyra, wsLyraVault } from '../../../../contracts/lyraFinance';
 import DepositDrawer from './deposit';
-import SelectToken from './steps/select-token';
-import InputAmount from './steps/input-amount';
+import SelectToken from './select-token';
+import InputAmount from './input-amount';
 import useFormattedBalance from './useFormattedBalance';
 import useAllowance from './useAllowance';
 
-const { close, selectTokenNext, inputAmountNext, inputAmountBack } =
-  depositSlice.actions;
+const { close, inputAmountNext, inputAmountBack } = depositSlice.actions;
 
 const DepositDrawerContainer = () => {
   const { activeStep, isOpen } = useSelector((state: any) => state.deposit);
@@ -40,13 +39,7 @@ const DepositDrawerContainer = () => {
       steps={[
         {
           title: 'Select Token',
-          component: (
-            <SelectToken
-              selectedTokenIndex={selectedTokenIndex}
-              onSelect={setSelectedTokenIndex}
-              onNext={() => dispatch(selectTokenNext())}
-            />
-          ),
+          component: <SelectToken />,
         },
         {
           title: 'Input Amount',

@@ -1,11 +1,5 @@
 import { memo, useState } from 'react';
-import {
-  Stack,
-  FormControl,
-  FormHelperText,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Stack, FormControl, TextField, Typography } from '@mui/material';
 import StepperButtons from 'src/components/stepper/buttons';
 import { validateInputAmount } from 'src/utils/contractNumbers';
 
