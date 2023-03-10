@@ -24,7 +24,7 @@ const typographyProps: { sx: { ml: number }; variant: 'overline' } = {
   variant: 'overline',
 };
 
-const getStepContentStyle = (activeStep, step) => ({
+const getStepContentStyle = (activeStep: number, step: number) => ({
   borderLeftColor: 'divider',
   borderLeftWidth: 2,
   ml: '20px',
@@ -126,7 +126,7 @@ const DepositDrawer = ({
             }}
           >
             {steps.map(({ title, component }, index) => (
-              <Step key={index}>
+              <Step key={title}>
                 <StepLabel StepIconComponent={StepIcon}>
                   <Typography {...typographyProps}>{title}</Typography>
                 </StepLabel>

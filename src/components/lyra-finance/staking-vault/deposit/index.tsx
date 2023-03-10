@@ -5,31 +5,15 @@ import { lyra, stkLyra, wsLyraVault } from '../../../../contracts/lyraFinance';
 import DepositDrawer from './deposit';
 import SelectToken from './select-token';
 import InputAmount from './input-amount';
-import useFormattedBalance from './useFormattedBalance';
-import useAllowance from './useAllowance';
+import useBalance from './useBalance';
 
 const { close, inputAmountNext, inputAmountBack } = depositSlice.actions;
 
 const DepositDrawerContainer = () => {
   const { activeStep, isOpen } = useSelector((state: any) => state.deposit);
   const dispatch = useDispatch();
-  const [selectedTokenIndex, setSelectedTokenIndex] = useState(0);
-  const lyraBalance = useFormattedBalance(lyra.address as `0x${string}`);
-  const stkLyraBalance = useFormattedBalance(stkLyra.address as `0x${string}`);
-  const stkLyraAllowance = useAllowance(
-    stkLyra.address as `0x${string}`,
-    wsLyraVault.address as `0x${string}`
-  );
-  const lyraAllowance = useAllowance(
-    lyra.address as `0x${string}`,
-    wsLyraVault.address as `0x${string}`
-  );
-  const formattedStkLyraBalance = stkLyraBalance
-    ? `${stkLyraBalance} stkLYRA`
-    : 'Loading...';
-  const formattedLyraBalance = lyraBalance
-    ? `${lyraBalance} LYRA`
-    : 'Loading...';
+  const stkLyraBalance = useBalance(stkLyra.address as `0x${string}`);
+  const lyraBalance = useBalance(lyra.address as `0x${string}`);
 
   return (
     <DepositDrawer
@@ -43,17 +27,7 @@ const DepositDrawerContainer = () => {
         },
         {
           title: 'Input Amount',
-          component: (
-            <InputAmount
-              balance={
-                selectedTokenIndex === 0
-                  ? formattedStkLyraBalance
-                  : formattedLyraBalance
-              }
-              onBack={() => dispatch(inputAmountBack())}
-              onNext={() => dispatch(inputAmountNext())}
-            />
-          ),
+          component: <InputAmount balances={[stkLyraBalance, lyraBalance]} />,
         },
       ]}
     />
