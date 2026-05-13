@@ -52,7 +52,7 @@
     "lodash.isequal": "4.5.0",
     "lokijs": "^1.5.12",
     "mapbox-gl": "2.11.0",
-    "next": "13.2.3",
+    "next": "15.5.18",
     "nprogress": "0.2.0",
     "numeral": "2.0.6",
     "pino-pretty": "^9.4.0",
